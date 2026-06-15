@@ -1,0 +1,111 @@
+resources:
+- kind: ClusterSecretStore
+  group: external-secrets.io
+  version: v1alpha1
+  plural: clustersecretstores
+  scope: Cluster
+  shortNames:
+  - css
+  definitionKey: io.external-secrets.v1alpha1.ClusterSecretStore
+- kind: ExternalSecret
+  group: external-secrets.io
+  version: v1alpha1
+  plural: externalsecrets
+  scope: Namespaced
+  shortNames:
+  - es
+  definitionKey: io.external-secrets.v1alpha1.ExternalSecret
+- kind: PushSecret
+  group: external-secrets.io
+  version: v1alpha1
+  plural: pushsecrets
+  scope: Namespaced
+  definitionKey: io.external-secrets.v1alpha1.PushSecret
+- kind: SecretStore
+  group: external-secrets.io
+  version: v1alpha1
+  plural: secretstores
+  scope: Namespaced
+  shortNames:
+  - ss
+  definitionKey: io.external-secrets.v1alpha1.SecretStore
+- kind: ClusterExternalSecret
+  group: external-secrets.io
+  version: v1beta1
+  plural: clusterexternalsecrets
+  scope: Cluster
+  shortNames:
+  - ces
+  definitionKey: io.external-secrets.v1beta1.ClusterExternalSecret
+- kind: ClusterSecretStore
+  group: external-secrets.io
+  version: v1beta1
+  plural: clustersecretstores
+  scope: Cluster
+  shortNames:
+  - css
+  definitionKey: io.external-secrets.v1beta1.ClusterSecretStore
+- kind: ExternalSecret
+  group: external-secrets.io
+  version: v1beta1
+  plural: externalsecrets
+  scope: Namespaced
+  shortNames:
+  - es
+  definitionKey: io.external-secrets.v1beta1.ExternalSecret
+- kind: SecretStore
+  group: external-secrets.io
+  version: v1beta1
+  plural: secretstores
+  scope: Namespaced
+  shortNames:
+  - ss
+  definitionKey: io.external-secrets.v1beta1.SecretStore
+- kind: ACRAccessToken
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: acraccesstokens
+  scope: Namespaced
+  shortNames:
+  - acraccesstoken
+  definitionKey: io.external-secrets.generators.v1alpha1.ACRAccessToken
+- kind: ECRAuthorizationToken
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: ecrauthorizationtokens
+  scope: Namespaced
+  shortNames:
+  - ecrauthorizationtoken
+  definitionKey: io.external-secrets.generators.v1alpha1.ECRAuthorizationToken
+- kind: Fake
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: fakes
+  scope: Namespaced
+  shortNames:
+  - fake
+  definitionKey: io.external-secrets.generators.v1alpha1.Fake
+- kind: GCRAccessToken
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: gcraccesstokens
+  scope: Namespaced
+  shortNames:
+  - gcraccesstoken
+  definitionKey: io.external-secrets.generators.v1alpha1.GCRAccessToken
+- kind: Password
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: passwords
+  scope: Namespaced
+  shortNames:
+  - password
+  definitionKey: io.external-secrets.generators.v1alpha1.Password
+- kind: VaultDynamicSecret
+  group: generators.external-secrets.io
+  version: v1alpha1
+  plural: vaultdynamicsecrets
+  scope: Namespaced
+  shortNames:
+  - vaultdynamicsecret
+  definitionKey: io.external-secrets.generators.v1alpha1.VaultDynamicSecret

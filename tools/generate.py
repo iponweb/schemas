@@ -10,6 +10,7 @@ All pipeline parameters are read from config.yaml.
 """
 
 import json
+import copy
 import os
 import shutil
 import subprocess
@@ -47,9 +48,11 @@ def openapi_gen_uses_new_api():
     return "--input-dirs" not in help_text
 
 
-def run_capture(cmd, *, cwd=None, output_file):
+def run_capture(cmd, *, cwd=None, output_file, extra_env=None):
     """Run a command, writing stdout to output_file."""
     env = os.environ.copy()
+    if extra_env:
+        env.update(extra_env)
     print(f"+ {' '.join(str(c) for c in cmd)} > {output_file}", flush=True)
     with open(output_file, "w") as out:
         subprocess.run([str(c) for c in cmd], cwd=str(cwd) if cwd else None,
@@ -99,7 +102,15 @@ class _NoAnchorDumper(yaml.SafeDumper):
         return True
 
 
-def collect_crds(sources_root: Path, crd_path: str, crd_dir: Path, index_yaml: Path):
+def collect_crds(
+    sources_root: Path,
+    crd_path: str,
+    crd_dir: Path,
+    index_yaml: Path,
+    *,
+    allowed_crd_names=None,
+    allowed_crd_kinds=None,
+):
     """
     Recursively find CRD YAML files under sources_root/crd_path, copy them to
     crd_dir, and populate index_yaml with the resource list.
@@ -110,6 +121,9 @@ def collect_crds(sources_root: Path, crd_path: str, crd_dir: Path, index_yaml: P
         print(f"  warning: crd_path {search_root} does not exist — skipping CRD collection",
               file=sys.stderr)
         return
+
+    allowed_crd_names = set(allowed_crd_names or [])
+    allowed_crd_kinds = set(allowed_crd_kinds or [])
 
     crd_dir.mkdir(parents=True, exist_ok=True)
 
@@ -133,6 +147,19 @@ def collect_crds(sources_root: Path, crd_path: str, crd_dir: Path, index_yaml: P
             if not name:
                 continue
 
+            spec = doc.get('spec', {})
+            group = spec.get('group', '')
+            names = spec.get('names', {})
+            kind = names.get('kind', '')
+            plural = names.get('plural', '')
+            scope = spec.get('scope', 'Namespaced')
+            short_names = names.get('shortNames', [])
+
+            if allowed_crd_names and name not in allowed_crd_names:
+                continue
+            if allowed_crd_kinds and kind not in allowed_crd_kinds:
+                continue
+
             # Write the individual CRD document (not the whole source file,
             # which may be a multi-document YAML containing all CRDs).
             dest = crd_dir / f"{name}.yaml"
@@ -141,14 +168,6 @@ def collect_crds(sources_root: Path, crd_path: str, crd_dir: Path, index_yaml: P
                           allow_unicode=True)
             )
             copied += 1
-
-            spec = doc.get('spec', {})
-            group = spec.get('group', '')
-            names = spec.get('names', {})
-            kind = names.get('kind', '')
-            plural = names.get('plural', '')
-            scope = spec.get('scope', 'Namespaced')
-            short_names = names.get('shortNames', [])
 
             # One entry per served version
             for ver_info in spec.get('versions', []):
@@ -188,6 +207,120 @@ def collect_crds(sources_root: Path, crd_path: str, crd_dir: Path, index_yaml: P
     )
     print(f"  CRDs: copied {copied} files, {len(resources)} resource entries → {index_yaml}",
           flush=True)
+
+
+def merge_config_resources(index_yaml: Path, resources):
+    """
+    Merge statically configured resource metadata into index.yaml.
+
+    This is useful for API sources that expose Go OpenAPI types but do not
+    publish CRD YAML in the source tree.
+    """
+    if not resources:
+        return
+
+    existing = {}
+    if index_yaml.exists():
+        with open(index_yaml) as f:
+            existing = yaml.safe_load(f) or {}
+
+    combined = list(existing.get('resources', [])) + list(resources)
+    seen = set()
+    unique_resources = []
+    for r in combined:
+        key = (r.get('group', ''), r.get('version', ''), r.get('kind', ''))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique_resources.append(r)
+
+    unique_resources.sort(key=lambda r: (r.get('group', ''), r.get('version', ''), r.get('kind', '')))
+    existing['resources'] = unique_resources
+    index_yaml.parent.mkdir(parents=True, exist_ok=True)
+    index_yaml.write_text(
+        yaml.dump(existing, Dumper=_NoAnchorDumper, default_flow_style=False, sort_keys=False, allow_unicode=True)
+    )
+    print(f"  config resources: merged {len(resources)} entries → {index_yaml}", flush=True)
+
+
+def canonical_definition_key(group: str, version: str, kind: str) -> str:
+    if group:
+        return f"{'.'.join(reversed(group.split('.')))}.{version}.{kind}"
+    return f"{version}.{kind}"
+
+
+def schema_file_name(kind: str, group: str, version: str) -> str:
+    kind_lower = kind.lower()
+    if group:
+        return f"{kind_lower}-{group.split('.')[0]}-{version}.json"
+    return f"{kind_lower}-{version}.json"
+
+
+def inject_crd_yaml_schemas(index_yaml: Path, crd_dir: Path, json_schema_source_dir: Path):
+    """
+    Inject root JSON Schemas from CRD YAML when a resource has no source
+    definition from openapi-gen.
+
+    Some upstream repos publish CRD YAML for resources whose Go root type is
+    absent from the public API package. The CRD OpenAPI schema is still the
+    authoritative user-facing schema, so keep validation/site behavior intact
+    by adding a canonical source definition for those CRD-only resources.
+    """
+    defs_path = json_schema_source_dir / '_definitions.json'
+    if not defs_path.exists() or not index_yaml.exists() or not crd_dir.exists():
+        return
+
+    with open(defs_path) as f:
+        defs_data = json.load(f)
+    definitions = defs_data.setdefault('definitions', {})
+
+    with open(index_yaml) as f:
+        idx = yaml.safe_load(f) or {}
+
+    injected = 0
+    for r in idx.get('resources', []):
+        group = r.get('group', '')
+        version = r.get('version', '')
+        kind = r.get('kind', '')
+        plural = r.get('plural', '')
+        if not (version and kind and plural):
+            continue
+
+        def_key = canonical_definition_key(group, version, kind)
+        if def_key in definitions:
+            continue
+
+        crd_file = crd_dir / f"{plural}.{group}.yaml"
+        if not crd_file.exists():
+            continue
+
+        with open(crd_file) as f:
+            crd = yaml.load(f, Loader=_CRDLoader)
+        if not isinstance(crd, dict):
+            continue
+
+        schema = None
+        for ver_info in crd.get('spec', {}).get('versions', []):
+            if ver_info.get('name') == version:
+                schema = ver_info.get('schema', {}).get('openAPIV3Schema')
+                break
+        if not isinstance(schema, dict):
+            continue
+
+        gvk = {'group': group, 'kind': kind, 'version': version}
+        definition_schema = copy.deepcopy(schema)
+        definition_schema['x-kubernetes-group-version-kind'] = [gvk]
+        definitions[def_key] = definition_schema
+
+        file_schema = copy.deepcopy(definition_schema)
+        file_schema['$schema'] = 'http://json-schema.org/schema#'
+        schema_path = json_schema_source_dir / schema_file_name(kind, group, version)
+        schema_path.write_text(json.dumps(file_schema, indent=2, sort_keys=False) + "\n")
+        injected += 1
+
+    if injected:
+        defs_path.write_text(json.dumps(defs_data, indent=2, sort_keys=False) + "\n")
+        print(f"  CRD YAML schemas: injected {injected} missing source definitions", flush=True)
 
 
 def annotate_definition_keys(index_yaml: Path, json_schema_source_dir: Path):
@@ -362,14 +495,24 @@ def main():
     # preventing "go.mod requires go >= X" errors when a controller's go.mod
     # specifies a minimum version newer than the image's toolchain.
     go_version_str = subprocess.check_output(["go", "version"]).decode().split()[2]  # e.g. "go1.25.1"
-    go_env = {"GOWORK": "off", "GOTOOLCHAIN": go_version_str}
+    go_toolchain = cfg.get("go_toolchain", go_version_str)
+    go_env = {"GOWORK": "off", "GOTOOLCHAIN": go_toolchain}
 
     # -----------------------------------------------------------------------
     # Step 1 — Clone
     # -----------------------------------------------------------------------
     try:
-        run(["git", "clone", "--depth", "1", "--branch", version,
-             f"https://{repository}", sources_root])
+        source_ref = cfg.get("ref")
+        clone_branch = cfg.get("ref_branch", source_ref or version)
+        clone_depth = int(cfg.get("clone_depth", 1) or 0)
+
+        clone_cmd = ["git", "clone"]
+        if clone_depth > 0:
+            clone_cmd += ["--depth", str(clone_depth)]
+        clone_cmd += ["--branch", clone_branch, f"https://{repository}", sources_root]
+        run(clone_cmd)
+        if source_ref and source_ref != clone_branch:
+            run(["git", "checkout", "--detach", source_ref], cwd=sources_root)
 
         # -------------------------------------------------------------------
         # Step 2 — Apply source patch (optional)
@@ -446,11 +589,12 @@ def main():
         # -------------------------------------------------------------------
         # Step 7 — Compile and run: produce openapi.json
         # -------------------------------------------------------------------
-        run(["go", "mod", "tidy"], cwd=generated_dir.parent)
+        run(["go", "mod", "tidy"], cwd=generated_dir.parent, extra_env=go_env)
         run_capture(
             ["go", "run", "./main.go"],
             cwd=generated_dir.parent,
             output_file=generated_dir / "openapi.json",
+            extra_env=go_env,
         )
 
         # -------------------------------------------------------------------
@@ -494,7 +638,16 @@ def main():
         if crd_path_cfg:
             crd_dir = REPO_ROOT / "schemas" / rel / "crd"
             index_yaml = REPO_ROOT / "schemas" / rel / "index.yaml"
-            collect_crds(sources_root, crd_path_cfg, crd_dir, index_yaml)
+            shutil.rmtree(crd_dir, ignore_errors=True)
+            collect_crds(
+                sources_root,
+                crd_path_cfg,
+                crd_dir,
+                index_yaml,
+                allowed_crd_names=cfg.get('crd_name_allowlist'),
+                allowed_crd_kinds=cfg.get('crd_kind_allowlist'),
+            )
+            inject_crd_yaml_schemas(index_yaml, crd_dir, output_dir)
             annotate_definition_keys(index_yaml, output_dir)
 
             # Build crds.yaml — all CRDs as a single multi-document YAML for Terraform
@@ -515,6 +668,15 @@ def main():
                 )
             )
             print(f"  crds.yaml: {len(crd_docs)} CRDs → {crds_yaml_out}", flush=True)
+
+        # -------------------------------------------------------------------
+        # Step 11b — Merge statically configured resources (optional)
+        # -------------------------------------------------------------------
+        static_resources = cfg.get('resources')
+        if static_resources:
+            index_yaml = REPO_ROOT / "schemas" / rel / "index.yaml"
+            merge_config_resources(index_yaml, static_resources)
+            annotate_definition_keys(index_yaml, output_dir)
 
         # -------------------------------------------------------------------
         # Step 12 — Live CRD discovery via envtest (optional)

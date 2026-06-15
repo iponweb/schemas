@@ -1,0 +1,30 @@
+{
+  "description": "AWSNodeTemplateStatus contains the resolved state of the AWSNodeTemplate",
+  "type": "object",
+  "properties": {
+    "securityGroups": {
+      "description": "SecurityGroups contains the current Security Groups values that are available to the cluster under the SecurityGroups selectors.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/aws.k8s.karpenter.v1alpha1.SecurityGroupStatus"
+      }
+    },
+    "subnets": {
+      "description": "Subnets contains the current Subnet values that are available to the cluster under the subnet selectors.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/aws.k8s.karpenter.v1alpha1.SubnetStatus"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

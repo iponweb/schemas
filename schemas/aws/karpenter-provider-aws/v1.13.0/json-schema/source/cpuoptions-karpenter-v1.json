@@ -1,0 +1,15 @@
+{
+  "description": "CPUOptions contains parameters for specifying the CPU configuration for provisioned EC2 nodes.",
+  "type": "object",
+  "properties": {
+    "nestedVirtualization": {
+      "description": "NestedVirtualization enables or disables nested virtualization on the instance. When enabled, Karpenter filters instance types to only those reporting \"nested-virtualization\" in ProcessorInfo.SupportedFeatures from DescribeInstanceTypes.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

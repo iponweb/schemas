@@ -1,0 +1,48 @@
+{
+  "description": "HealthCheckPolicyConfig contains HealthCheck policy configuration.",
+  "type": "object",
+  "properties": {
+    "checkIntervalSec": {
+      "description": "How often (in seconds) to send a health check. If not specified, a default value of 5 seconds will be used.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "config": {
+      "description": "Specifies the type of the healthCheck, either TCP, HTTP, HTTPS, HTTP2 or GRPC. Exactly one of the protocol-specific health check field must be specified, which must match type field. Config contains per protocol (i.e. HTTP, HTTPS, HTTP2, TCP, GRPC) configuration. If not specified, health check type defaults to HTTP.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheck"
+    },
+    "healthyThreshold": {
+      "description": "A so-far unhealthy instance will be marked healthy after this many consecutive successes. If not specified, a default value of 2 will be used.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "logConfig": {
+      "description": "LogConfig configures logging on this health check.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LogConfig"
+    },
+    "timeoutSec": {
+      "description": "How long (in seconds) to wait before claiming failure. If not specified, a default value of 5 seconds will be used. It is invalid for timeoutSec to have greater value than checkIntervalSec.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "unhealthyThreshold": {
+      "description": "A so-far healthy instance will be marked unhealthy after this many consecutive failures. If not specified, a default value of 2 will be used.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

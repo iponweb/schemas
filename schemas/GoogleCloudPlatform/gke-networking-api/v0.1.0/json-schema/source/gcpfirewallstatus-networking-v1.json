@@ -1,0 +1,47 @@
+{
+  "description": "GCPFirewallStatus is the runtime status of a GCP firewall",
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "description": "Conditions describe the current condition of the firewall rule.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map"
+    },
+    "priority": {
+      "description": "Priority of the GCP firewall rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "resourceURL": {
+      "description": "Resource link for the GCE firewall rule. In case of FW 3.0, this is the GCE Network Firewall Policy resource.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "Type specifies the underlying GCE firewall implementation type. Takes one of the values from [VPC, REGIONAL, GLOBAL]",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

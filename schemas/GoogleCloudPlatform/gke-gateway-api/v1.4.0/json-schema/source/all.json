@@ -1,0 +1,130 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.AutoCapacityDrain"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConnectionDraining"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.FailoverConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GRPCHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTP2HealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTPHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTPSHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IdentityAwareProxyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LocalPolicyTargetReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LogConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LoggingConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Oauth2ClientSecret"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.PolicyAncestorStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.PolicyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SessionAffinityConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.TCPHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.sigs.gateway-api.apis.v1.ParentReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.NamespacedPolicyTargetReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

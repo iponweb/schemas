@@ -1,0 +1,51 @@
+{
+  "description": "GCPBackendPolicyConfig contains LoadBalancer policy configuration.",
+  "type": "object",
+  "properties": {
+    "backendPreference": {
+      "description": "BackendPreference indicates whether the backend should be fully utilized before sending traffic to backends with default preference. Can only be configured for multi-cluster service backends when GCPBackendPolicy targets ServiceExport. The default value is DEFAULT.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "connectionDraining": {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConnectionDraining"
+    },
+    "iap": {
+      "description": "IAP contains the configurations for Identity-Aware Proxy. See https://cloud.google.com/compute/docs/reference/rest/v1/backendServices Identity-Aware Proxy manages access control policies for backend services associated with a HTTPRoute, so they can be accessed only by authenticated users or applications with correct Identity and Access Management (IAM) role.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IdentityAwareProxyConfig"
+    },
+    "logging": {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LoggingConfig"
+    },
+    "maxRatePerEndpoint": {
+      "description": "MaxRatePerEndpoint configures the target capacity for backends. If the field is omitted, a default value (1e8) will be used. In the future we may add selector based settings for MaxRatePerEndpoint but they will co-exist",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "securityPolicy": {
+      "description": "SecurityPolicy is a reference to a GCP Cloud Armor SecurityPolicy resource.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sessionAffinity": {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SessionAffinityConfig"
+    },
+    "timeoutSec": {
+      "description": "TimeoutSec is a BackendService parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/backendServices. If the field is omitted, a default value (30s) will be used.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

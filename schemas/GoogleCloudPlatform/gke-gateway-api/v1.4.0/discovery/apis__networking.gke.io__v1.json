@@ -1,0 +1,119 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "networking.gke.io/v1",
+  "resources": [
+    {
+      "name": "gcpbackendpolicies",
+      "singularName": "gcpbackendpolicy",
+      "namespaced": true,
+      "kind": "GCPBackendPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "p2aLsVwiM1E="
+    },
+    {
+      "name": "gcpbackendpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "GCPBackendPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "gcpgatewaypolicies",
+      "singularName": "gcpgatewaypolicy",
+      "namespaced": true,
+      "kind": "GCPGatewayPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "Qi17DimeqEo="
+    },
+    {
+      "name": "gcpgatewaypolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "GCPGatewayPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "gcptrafficdistributionpolicies",
+      "singularName": "gcptrafficdistributionpolicy",
+      "namespaced": true,
+      "kind": "GCPTrafficDistributionPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "Mg4L5wzu8F4="
+    },
+    {
+      "name": "gcptrafficdistributionpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "GCPTrafficDistributionPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "healthcheckpolicies",
+      "singularName": "healthcheckpolicy",
+      "namespaced": true,
+      "kind": "HealthCheckPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "51b0Bwm9Gj0="
+    },
+    {
+      "name": "healthcheckpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "HealthCheckPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

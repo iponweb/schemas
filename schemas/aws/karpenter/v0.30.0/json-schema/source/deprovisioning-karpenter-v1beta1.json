@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "consolidationPolicy": {
+      "description": "ConsolidationPolicy describes which nodes Karpenter can deprovision through its consolidation algorithm. This policy defaults to \"WhenUnderutilized\" if not specified",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consolidationTTL": {
+      "description": "ConsolidationTTL is the duration the controller will wait before attempting to terminate nodes that are underutilized. Refer to ConsolidationPolicy for how underutilization is considered.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    },
+    "expirationTTL": {
+      "description": "ExpirationTTL is the duration the controller will wait before terminating a node, measured from when the node is created. This is useful to implement features like eventually consistent node upgrade, memory leak protection, and disruption testing.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

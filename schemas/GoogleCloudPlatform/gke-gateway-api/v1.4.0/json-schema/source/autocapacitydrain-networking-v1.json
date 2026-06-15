@@ -1,0 +1,15 @@
+{
+  "description": "AutoCapacityDrain contains configurations for auto draining.",
+  "type": "object",
+  "properties": {
+    "enableAutoCapacityDrain": {
+      "description": "If set to 'True', backends in a certain (cluster, zone) will be drained(considered to have 0 capacity) when less than 25% of the endpoints there are healthy. Default to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

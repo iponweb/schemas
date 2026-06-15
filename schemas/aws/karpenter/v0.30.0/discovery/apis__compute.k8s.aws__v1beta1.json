@@ -1,0 +1,38 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "compute.k8s.aws/v1beta1",
+  "resources": [
+    {
+      "name": "nodeclasses",
+      "singularName": "nodeclass",
+      "namespaced": false,
+      "kind": "NodeClass",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "categories": [
+        "karpenter"
+      ],
+      "storageVersionHash": "/tlrX9cMmi8="
+    },
+    {
+      "name": "nodeclasses/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "NodeClass",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

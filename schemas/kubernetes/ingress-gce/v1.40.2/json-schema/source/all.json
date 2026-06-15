@@ -1,0 +1,106 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.BackendConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.BackendConfigSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.BackendConfigStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.BypassCacheOnRequestHeader"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.CDNConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.CacheKeyPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.ConnectionDrainingConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.CustomRequestHeadersConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.CustomResponseHeadersConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.HealthCheckConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.IAPConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.LogConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.NegativeCachingPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.OAuthClientCredentials"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.SecurityPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.SessionAffinityConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.SignedUrlKey"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConsumerForwardingRule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConsumerProject"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ServiceAttachment"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ServiceAttachmentSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ServiceAttachmentStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.FrontendConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.FrontendConfigSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.FrontendConfigStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.HttpsRedirectConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

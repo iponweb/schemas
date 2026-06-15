@@ -1,0 +1,24 @@
+{
+  "description": "NetworkRanges represents ranges of network addresses.",
+  "type": "object",
+  "required": [
+    "cidrBlocks"
+  ],
+  "properties": {
+    "cidrBlocks": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

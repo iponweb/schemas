@@ -1,0 +1,23 @@
+{
+  "description": "LoggingConfig contains configuration for logging.",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "description": "Enabled denotes whether to enable logging for the load balancer traffic served by this backend service. If not specified, this defaults to false, which means logging is disabled by default.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sampleRate": {
+      "description": "This field can only be specified if logging is enabled for this backend service. The value of the field must be in range [0, 1e6]. This is converted to a floating point value in the range [0, 1] by dividing by 1e6 for use with the GCE api and interpreted as the proportion of requests that will be logged. By default all requests will be logged.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

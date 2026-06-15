@@ -1,0 +1,22 @@
+{
+  "description": "SubnetStatus contains resolved Subnet selector values utilized for node launch",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Id of the subnet",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "zone": {
+      "description": "The associated availability zone",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

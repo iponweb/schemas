@@ -1,0 +1,44 @@
+{
+  "description": "NetworkParametersReference identifies an API object containing additional parameters for the network.",
+  "type": "object",
+  "required": [
+    "group",
+    "kind",
+    "name"
+  ],
+  "properties": {
+    "group": {
+      "description": "Group is the API group of k8s resource, e.g. \"networking.k8s.io\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "kind": {
+      "description": "Kind is kind of the referent, e.g. \"networkpolicy\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "name": {
+      "description": "Name is the name of the resource object.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "namespace": {
+      "description": "Namespace is the namespace of the referent. This field is required when referring to a Namespace-scoped resource and MUST be unset when referring to a Cluster-scoped resource.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

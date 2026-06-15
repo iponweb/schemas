@@ -1,0 +1,39 @@
+{
+  "description": "NodePoolSpec is the top level provisioner specification. Provisioners launch nodes in response to pods that are unschedulable. A single provisioner is capable of managing a diverse set of nodes. Node properties are determined from a combination of provisioner and pod scheduling constraints.",
+  "type": "object",
+  "required": [
+    "template"
+  ],
+  "properties": {
+    "disruption": {
+      "description": "Disruption contains the parameters that relate to Karpenter's disruption logic",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1beta1.Disruption"
+    },
+    "limits": {
+      "description": "Limits define a set of bounds for provisioning capacity.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+      }
+    },
+    "template": {
+      "description": "Template contains the template of possibilities for the provisioning logic to launch a NodeClaim with. NodeClaims launched from this NodePool will often be further constrained than the template specifies.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1beta1.NodeClaimTemplate"
+    },
+    "weight": {
+      "description": "Weight is the priority given to the provisioner during scheduling. A higher numerical weight indicates that this provisioner will be ordered ahead of other provisioners with lower weights. A provisioner with no weight will be treated as if it is a provisioner with a weight of 0.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

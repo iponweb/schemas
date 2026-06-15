@@ -1,0 +1,12 @@
+diff --git a/apis/networking/v1/doc.go b/apis/networking/v1/doc.go
+index 86c7577..f35538d 100644
+--- a/apis/networking/v1/doc.go
++++ b/apis/networking/v1/doc.go
+@@ -18,5 +18,6 @@ package v1
+ // Package v1 contains policy types for the GKE implementation of the Gateway
+ // API.
+ //
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1

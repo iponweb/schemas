@@ -1,0 +1,19 @@
+resources:
+- kind: AWSNodeTemplate
+  group: karpenter.k8s.aws
+  version: v1alpha1
+  plural: awsnodetemplates
+  scope: Cluster
+  definitionKey: aws.k8s.karpenter.v1alpha1.AWSNodeTemplate
+- kind: Machine
+  group: karpenter.sh
+  version: v1alpha5
+  plural: machines
+  scope: Cluster
+  definitionKey: sh.karpenter.v1alpha5.Machine
+- kind: Provisioner
+  group: karpenter.sh
+  version: v1alpha5
+  plural: provisioners
+  scope: Cluster
+  definitionKey: sh.karpenter.v1alpha5.Provisioner

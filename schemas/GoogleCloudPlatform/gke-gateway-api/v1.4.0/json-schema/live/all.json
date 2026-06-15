@@ -1,0 +1,34 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPBackendPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HealthCheckPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

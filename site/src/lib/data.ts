@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import type { Controller, Resource, SchemaProperty, VersionDiff } from './types'
 
@@ -10,8 +11,18 @@ export interface ChangeHistoryEntry {
   changed: string[]
 }
 
-// 3 levels up from site/src/lib/ → repo root, then into schemas/
-const SCHEMAS_ROOT = new URL('../../../schemas', import.meta.url).pathname
+function resolveSchemasRoot(): string {
+  const candidates = [
+    process.env.SCHEMAS_ROOT,
+    resolve(process.cwd(), '..', 'schemas'),
+    resolve(process.cwd(), 'schemas'),
+    fileURLToPath(new URL('../../../schemas', import.meta.url)),
+  ].filter((candidate): candidate is string => Boolean(candidate))
+
+  return candidates.find(candidate => existsSync(candidate)) ?? candidates[0]
+}
+
+const SCHEMAS_ROOT = resolveSchemasRoot()
 
 /**
  * Sort versions descending: v1.10.0 > v1.9.0 > v1.2.0

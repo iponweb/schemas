@@ -1,0 +1,38 @@
+{
+  "description": "GCPFirewallSpec provides the specification of a GCPFirewall. The firewall rule apply to the cluster associated targets (network tags or secure tags) which are deduced by the controller. As a result, the specified rule applies to ALL nodes and pods in the cluster.",
+  "type": "object",
+  "properties": {
+    "action": {
+      "description": "Rule action of the firewall rule. Only allow action is supported. If not specified, defaults to ALLOW.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "disabled": {
+      "description": "If set to true, the GCPFirewall is not synced by the controller.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ingress": {
+      "description": "A collection of sources and destinations to determine which ingress traffic is allowed. If source is nil or empty, the traffic is allowed from all sources (0.0.0.0/0). If destination is nil or empty, the traffic is allowed to all kubernetes cluster entities (nodes, pods and services) from the specified sources. If both are nil, the traffic is allowed from all sources (0.0.00/0) to the cluster entities.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallIngress"
+    },
+    "ports": {
+      "description": "List of protocol/ ports which needs to be selected by this rule. If this field is empty or missing, this rule matches all protocol/ ports. If this field is present and contains at least one item, then this rule allows traffic only if the traffic matches at least one port in the list.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ProtocolPort"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

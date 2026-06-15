@@ -1,0 +1,28 @@
+{
+  "description": "NamespacedName defines name and namespace pairs to reference k8s object",
+  "type": "object",
+  "required": [
+    "name",
+    "namespace"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "namespace": {
+      "description": "Namespace of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

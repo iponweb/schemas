@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "persistent_notifications": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "priority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requested_ack": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

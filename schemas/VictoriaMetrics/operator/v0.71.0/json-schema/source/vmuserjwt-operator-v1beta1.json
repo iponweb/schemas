@@ -1,0 +1,58 @@
+{
+  "description": "VMUserJWT defines configuration for JWT",
+  "type": "object",
+  "properties": {
+    "matchClaims": {
+      "description": "MatchClaims enables claim based routing",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "oidc": {
+      "description": "OIDC defines OIDC configuration section",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMUserOIDC"
+    },
+    "publicKeyRefs": {
+      "description": "PublicKeyRefs defines a list of Secret selectors that reference public keys",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+      }
+    },
+    "publicKeys": {
+      "description": "PublicKeys defines a list of public keys that are used for signature verification",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "skipVerify": {
+      "description": "SkipVerify skips signature verification for testing purposes",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

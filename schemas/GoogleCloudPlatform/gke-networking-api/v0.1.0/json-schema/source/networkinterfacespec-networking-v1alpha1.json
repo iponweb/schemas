@@ -1,0 +1,40 @@
+{
+  "description": "NetworkInterfaceSpec is the specification for the NetworkInterface resource.",
+  "type": "object",
+  "required": [
+    "networkName"
+  ],
+  "properties": {
+    "ipAddresses": {
+      "description": "IpAddresses specifies the static IP addresses on this NetworkInterface. Each IPAddress may contain subnet mask. If subnet mask is not included, /32 is taken as default. For example, IPAddress input 1.2.3.4 will be taken as 1.2.3.4/32. Alternatively, the input can be 1.2.3.4/24 with subnet mask of /24.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "macAddress": {
+      "description": "Macddress specifies the static MAC address on this NetworkInterface.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "networkName": {
+      "description": "NetworkName refers to a network object that this NetworkInterface is connected.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

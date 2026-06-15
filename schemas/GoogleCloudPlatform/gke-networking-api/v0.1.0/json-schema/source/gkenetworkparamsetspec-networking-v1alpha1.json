@@ -1,0 +1,40 @@
+{
+  "description": "GKENetworkParamSetSpec contains the specifications for network object",
+  "type": "object",
+  "required": [
+    "vpc",
+    "vpcSubnet"
+  ],
+  "properties": {
+    "deviceMode": {
+      "description": "DeviceMode indicates the mode in which the devices will be used by the Pod. This field is required and valid only for \"Device\" typed network",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "podIPv4Ranges": {
+      "description": "PodIPv4Ranges specify the names of the secondary ranges of the VPC subnet used to allocate pod IPs for the network. This field is required and valid only for L3 typed network",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.SecondaryRanges"
+    },
+    "vpc": {
+      "description": "VPC speficies the VPC to which the network belongs.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "vpcSubnet": {
+      "description": "VPCSubnet is the path of the VPC subnet",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

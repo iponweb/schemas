@@ -1,0 +1,25 @@
+{
+  "description": "ManagedCertificateSpec configures the domains for which client requests a managed certificate.",
+  "type": "object",
+  "required": [
+    "domains"
+  ],
+  "properties": {
+    "domains": {
+      "description": "Specifies a list of domains populated by the user for which he requests a managed certificate.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

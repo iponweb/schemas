@@ -1,0 +1,25 @@
+{
+  "description": "NetworkStatus contains the status information related to the network.",
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "description": "Conditions is a field representing the current conditions of the Network.\n\nKnown condition types are:\n\n* \"Ready\" * \"ParamsReady\"",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

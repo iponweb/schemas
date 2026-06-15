@@ -1,0 +1,48 @@
+{
+  "description": "CRDRef describe CRD target reference.",
+  "type": "object",
+  "required": [
+    "kind",
+    "name",
+    "namespace"
+  ],
+  "properties": {
+    "kind": {
+      "description": "Kind one of: VMAgent,VMAlert, VMSingle, VMCluster/vmselect, VMCluster/vmstorage,VMCluster/vminsert,VMAlertManager, VLSingle, VLCluster/vlinsert, VLCluster/vlselect, VLCluster/vlstorage, VTSingle, VTCluster/vtinsert, VTCluster/vtselect, VTCluster/vtstorage and VLAgent",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "name": {
+      "description": "Name of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "namespace": {
+      "description": "Namespace of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "objects": {
+      "description": "Objects defines list of name/namespace pairs that define existing k8s object",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.NamespacedName"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

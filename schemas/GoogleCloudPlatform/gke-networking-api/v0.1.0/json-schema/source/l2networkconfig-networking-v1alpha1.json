@@ -1,0 +1,16 @@
+{
+  "description": "L2NetworkConfig contains configurations for L2 type network.",
+  "type": "object",
+  "properties": {
+    "vlanID": {
+      "description": "VlanID is the vlan ID used for the network. If unspecified, vlan tagging is not enabled.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

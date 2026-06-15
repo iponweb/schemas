@@ -1,0 +1,16 @@
+{
+  "description": "FailoverConfig contains configurations for failover behaviors.",
+  "type": "object",
+  "properties": {
+    "failoverHealthThreshold": {
+      "description": "The percentage threshold that a load balancer will begin to send traffic to failover backends. When not specified, the dataplane uses its own builtin default value. For Envoy the default value is 70. Proxyless gRPC defaults to 50.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,21 @@
+diff --git a/pkg/apis/backendconfig/v1/types.go b/pkg/apis/backendconfig/v1/types.go
+index 34e73ea..0297a2d 100644
+--- a/pkg/apis/backendconfig/v1/types.go
++++ b/pkg/apis/backendconfig/v1/types.go
+@@ -49,5 +49,6 @@ type BackendConfigSpec struct {
+ }
+ 
+ // BackendConfigStatus is the status for a BackendConfig resource
++// +k8s:openapi-gen=true
+ type BackendConfigStatus struct {
+ }
+diff --git a/pkg/apis/frontendconfig/v1beta1/types.go b/pkg/apis/frontendconfig/v1beta1/types.go
+index e09e489..4ea3b27 100644
+--- a/pkg/apis/frontendconfig/v1beta1/types.go
++++ b/pkg/apis/frontendconfig/v1beta1/types.go
+@@ -49,4 +49,5 @@ type HttpsRedirectConfig struct {
+ }
+ 
+ // FrontendConfigStatus is the status for a FrontendConfig resource
++// +k8s:openapi-gen=true
+ type FrontendConfigStatus struct{}

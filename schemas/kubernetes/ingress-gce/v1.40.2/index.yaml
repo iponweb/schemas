@@ -1,0 +1,21 @@
+resources:
+- kind: BackendConfig
+  group: cloud.google.com
+  version: v1
+  plural: backendconfigs
+  scope: Namespaced
+  shortNames:
+  - bc
+  definitionKey: com.google.cloud.v1.BackendConfig
+- kind: ServiceAttachment
+  group: networking.gke.io
+  version: v1
+  plural: serviceattachments
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.ServiceAttachment
+- kind: FrontendConfig
+  group: networking.gke.io
+  version: v1beta1
+  plural: frontendconfigs
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1beta1.FrontendConfig

@@ -1,0 +1,84 @@
+{
+  "description": "MattermostConfig configures notifications via Mattermost.",
+  "type": "object",
+  "required": [
+    "text"
+  ],
+  "properties": {
+    "attachments": {
+      "description": "Attachments defines richer formatting options",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.MattermostAttachment"
+      }
+    },
+    "channel": {
+      "description": "Channel overrides the channel the message posts in.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "http_config": {
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.HTTPConfig"
+    },
+    "icon_emoji": {
+      "description": "IconEmoji overrides the profile picture and icon_url parameter.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "icon_url": {
+      "description": "IconURL overrides the profile picture the message posts with.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "priority": {
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.MattermostPriority"
+    },
+    "props": {
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.MattermostProps"
+    },
+    "send_resolved": {
+      "description": "SendResolved controls notify about resolved alerts.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "text": {
+      "description": "Text defines markdown-formatted message to display in the post.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "url": {
+      "description": "URL to send requests to, one of `urlSecret` and `url` must be defined.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url_secret": {
+      "description": "URLSecret defines secret name and key at the CRD namespace. It must contain the Mattermost URL. one of `urlSecret` and `url` must be defined.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "username": {
+      "description": "Username overrides the username the message posts as",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

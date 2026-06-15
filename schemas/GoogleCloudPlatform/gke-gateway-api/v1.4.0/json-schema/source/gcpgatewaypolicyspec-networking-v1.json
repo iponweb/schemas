@@ -1,0 +1,20 @@
+{
+  "description": "GCPGatewayPolicySpec defines the desired state of GCPGatewayPolicy.",
+  "type": "object",
+  "required": [
+    "targetRef"
+  ],
+  "properties": {
+    "default": {
+      "description": "Default defines default gateway policy configuration for the targeted resource.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPGatewayPolicyConfig"
+    },
+    "targetRef": {
+      "description": "TargetRef identifies an API object to apply policy to.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.sigs.gateway-api.apis.v1alpha2.NamespacedPolicyTargetReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

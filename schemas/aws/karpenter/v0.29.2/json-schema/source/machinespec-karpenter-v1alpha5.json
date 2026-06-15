@@ -1,0 +1,54 @@
+{
+  "description": "MachineSpec describes the desired state of the Machine",
+  "type": "object",
+  "properties": {
+    "kubelet": {
+      "description": "Kubelet are options passed to the kubelet when provisioning nodes",
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1alpha5.KubeletConfiguration"
+    },
+    "machineTemplateRef": {
+      "description": "MachineTemplateRef is a reference to an object that defines provider specific configuration",
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1alpha5.MachineTemplateRef"
+    },
+    "requirements": {
+      "description": "Requirements are layered with Labels and applied to every node.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement"
+      }
+    },
+    "resources": {
+      "description": "Resources models the resource requirements for the Machine to launch",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1alpha5.ResourceRequirements"
+    },
+    "startupTaints": {
+      "description": "StartupTaints are taints that are applied to nodes upon startup which are expected to be removed automatically within a short period of time, typically by a DaemonSet that tolerates the taint. These are commonly used by daemonsets to allow initialization and enforce startup ordering.  StartupTaints are ignored for provisioning purposes in that pods are not required to tolerate a StartupTaint in order to have nodes provisioned for them.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Taint"
+      }
+    },
+    "taints": {
+      "description": "Taints will be applied to the machine's node.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Taint"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

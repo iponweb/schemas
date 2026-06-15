@@ -1,0 +1,25 @@
+{
+  "description": "GCPTrafficDistributionPolicySpec defines the desired state of GCPTrafficDistributionPolicy.",
+  "type": "object",
+  "required": [
+    "targetRefs"
+  ],
+  "properties": {
+    "default": {
+      "description": "Default defines default policy configuration for the targeted resource.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPTrafficDistributionPolicyConfig"
+    },
+    "targetRefs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LocalPolicyTargetReference"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

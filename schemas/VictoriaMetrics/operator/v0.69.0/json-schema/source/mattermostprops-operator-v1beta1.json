@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "card": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,47 @@
+{
+  "description": "HealthCheck is a union struct that contains per protocol (i.e. HTTP, HTTPS, HTTP2, TCP, GRPC) configuration.",
+  "type": "object",
+  "properties": {
+    "grpcHealthCheck": {
+      "description": "GRPC is the health check configuration of type GRPC.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GRPCHealthCheck"
+    },
+    "http2HealthCheck": {
+      "description": "HTTP2 is the health check configuration of type HTTP2.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTP2HealthCheck"
+    },
+    "httpHealthCheck": {
+      "description": "HTTP is the health check configuration of type HTTP.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTPHealthCheck"
+    },
+    "httpsHealthCheck": {
+      "description": "HTTPS is the health check configuration of type HTTPS.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.HTTPSHealthCheck"
+    },
+    "tcpHealthCheck": {
+      "description": "TCP is the health check configuration of type TCP.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.TCPHealthCheck"
+    },
+    "type": {
+      "description": "Specifies the type of the healthCheck, either TCP, HTTP, HTTPS, HTTP2 or GRPC. Exactly one of the protocol-specific health check field must be specified, which must match type field.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "grpcHealthCheck": "GRPC",
+        "http2HealthCheck": "HTTP2",
+        "httpHealthCheck": "HTTP",
+        "httpsHealthCheck": "HTTPS",
+        "tcpHealthCheck": "TCP"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

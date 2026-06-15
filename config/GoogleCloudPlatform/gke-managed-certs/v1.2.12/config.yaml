@@ -1,0 +1,25 @@
+version: "v1.2.12"
+repository: "github.com/GoogleCloudPlatform/gke-managed-certs"
+
+openapi_gen_packages:
+  - "github.com/GoogleCloudPlatform/gke-managed-certs/pkg/apis/networking.gke.io/v1"
+  - "k8s.io/apimachinery/pkg/apis/meta/v1"
+  - "k8s.io/apimachinery/pkg/runtime"
+  - "k8s.io/apimachinery/pkg/version"
+
+go_dependencies:
+  k8s.io/apimachinery: "v0.20.0"
+  k8s.io/apiserver: "v0.20.0"
+  k8s.io/api: "v0.20.0"
+  k8s.io/kube-openapi: "v0.0.0-20260304202019-5b3e3fdb0acf"
+
+kubernetes_swagger_url: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.20.15/api/openapi-spec/swagger.json"
+title: "gke-managed-certs CRD OpenAPI"
+
+crd_names:
+  - "github.com/GoogleCloudPlatform/gke-managed-certs/pkg/apis/networking.gke.io/v1.ManagedCertificate"
+
+crd_path: "deploy"
+
+host_conversion_rules:
+  "github.com/GoogleCloudPlatform/gke-managed-certs/pkg/apis/networking.gke.io": "networking.gke.io"

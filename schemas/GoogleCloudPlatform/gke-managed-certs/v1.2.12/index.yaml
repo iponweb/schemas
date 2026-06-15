@@ -1,0 +1,9 @@
+resources:
+- kind: ManagedCertificate
+  group: networking.gke.io
+  version: v1
+  plural: managedcertificates
+  scope: Namespaced
+  shortNames:
+  - mcrt
+  definitionKey: io.gke.networking.v1.ManagedCertificate

@@ -1,0 +1,33 @@
+{
+  "description": "NetworkConfig holds network settings for provisioned nodes. The shape mirrors the Terraform google_container_node_pool network_config block so that operators already familiar with GKE node pools can transfer that knowledge directly.",
+  "type": "object",
+  "properties": {
+    "additionalNetworkInterfaces": {
+      "description": "AdditionalNetworkInterfaces adds secondary network interfaces to provisioned nodes. Each entry must specify a subnetwork. Mirrors GKE node pool network_config.additional_node_network_configs.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.AdditionalNetworkInterface"
+      }
+    },
+    "enablePrivateNodes": {
+      "description": "EnablePrivateNodes controls whether provisioned nodes have internal IP addresses only (no external IP). When unset, defaults to the cluster's EnablePrivateNodes setting. Mirrors GKE node pool network_config.enable_private_nodes.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "subnetwork": {
+      "description": "Subnetwork is the subnetwork for the primary network interface. Format: projects/{project}/regions/{region}/subnetworks/{name} When unset, defaults to the cluster's primary subnetwork. Mirrors GKE node pool network_config.subnetwork.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

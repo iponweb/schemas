@@ -1,0 +1,11 @@
+diff --git a/pkg/apis/networking.gke.io/v1/doc.go b/pkg/apis/networking.gke.io/v1/doc.go
+index f92c199..afdb4ff 100644
+--- a/pkg/apis/networking.gke.io/v1/doc.go
++++ b/pkg/apis/networking.gke.io/v1/doc.go
+@@ -18,5 +18,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package,register
+ 
+ // Package v1 is v1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1

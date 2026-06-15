@@ -1,0 +1,15 @@
+{
+  "description": "LogConfig configures logging on this health check.",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "description": "Enabled indicates whether or not to export health check logs. If not specified, this defaults to false, which means health check logging will be disabled.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

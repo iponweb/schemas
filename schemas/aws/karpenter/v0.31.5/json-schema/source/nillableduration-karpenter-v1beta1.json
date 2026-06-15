@@ -1,0 +1,18 @@
+{
+  "description": "NillableDuration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. It uses the value \"Never\" to signify that the duration is disabled and sets the inner duration as nil",
+  "type": "object",
+  "required": [
+    "Duration"
+  ],
+  "properties": {
+    "Duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

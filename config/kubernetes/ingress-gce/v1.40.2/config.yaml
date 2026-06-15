@@ -1,0 +1,52 @@
+version: "v1.40.2"
+repository: "github.com/kubernetes/ingress-gce"
+go_toolchain: "auto"
+
+openapi_gen_packages:
+  - "k8s.io/ingress-gce/pkg/apis/backendconfig/v1"
+  - "k8s.io/ingress-gce/pkg/apis/frontendconfig/v1beta1"
+  - "k8s.io/ingress-gce/pkg/apis/serviceattachment/v1"
+  - "k8s.io/api/core/v1"
+  - "k8s.io/apimachinery/pkg/api/resource"
+  - "k8s.io/apimachinery/pkg/apis/meta/v1"
+  - "k8s.io/apimachinery/pkg/runtime"
+  - "k8s.io/apimachinery/pkg/util/intstr"
+  - "k8s.io/apimachinery/pkg/version"
+
+go_dependencies:
+  k8s.io/apimachinery: "v0.36.0"
+  k8s.io/apiserver: "v0.36.0"
+  k8s.io/api: "v0.36.0"
+  k8s.io/kube-openapi: "v0.0.0-20260414162039-ec9c827d403f"
+
+kubernetes_swagger_url: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.36.2/api/openapi-spec/swagger.json"
+title: "ingress-gce CRD OpenAPI"
+
+crd_names:
+  - "k8s.io/ingress-gce/pkg/apis/backendconfig/v1.BackendConfig"
+  - "k8s.io/ingress-gce/pkg/apis/frontendconfig/v1beta1.FrontendConfig"
+  - "k8s.io/ingress-gce/pkg/apis/serviceattachment/v1.ServiceAttachment"
+
+resources:
+  - kind: BackendConfig
+    group: cloud.google.com
+    version: v1
+    plural: backendconfigs
+    scope: Namespaced
+    shortNames:
+      - bc
+  - kind: FrontendConfig
+    group: networking.gke.io
+    version: v1beta1
+    plural: frontendconfigs
+    scope: Namespaced
+  - kind: ServiceAttachment
+    group: networking.gke.io
+    version: v1
+    plural: serviceattachments
+    scope: Namespaced
+
+host_conversion_rules:
+  "k8s.io/ingress-gce/pkg/apis/backendconfig": "cloud.google.com"
+  "k8s.io/ingress-gce/pkg/apis/frontendconfig": "networking.gke.io"
+  "k8s.io/ingress-gce/pkg/apis/serviceattachment": "networking.gke.io"

@@ -1,0 +1,43 @@
+{
+  "description": "ImageSelectorTerm defines selection logic for an image used by Karpenter to launch nodes. Exactly one of alias, id, or family (with channel or version) must be set.",
+  "type": "object",
+  "properties": {
+    "alias": {
+      "description": "Deprecated: use Family with Channel or Version instead. Alias specifies which GKE image to select. Valid families include: ContainerOptimizedOS, Ubuntu",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "channel": {
+      "description": "Channel specifies the GKE release channel to follow. Only valid when Family is ContainerOptimizedOS. Use \"cluster\" to track the channel the cluster is enrolled in.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "family": {
+      "description": "Family specifies the OS image family. Required when using Channel or Version. Valid values: ContainerOptimizedOS, Ubuntu2404, Ubuntu2204.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "ID specifies a GKE image by its full resource URL.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "Version pins the image to a specific version or \"latest\". For ContainerOptimizedOS: \"latest\" or \"milestone.build.build.build\" (e.g. \"125.19216.104.126\"). For Ubuntu2404/Ubuntu2204: \"latest\" or \"vYYYYMMDD\" (e.g. \"v20260416\").",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

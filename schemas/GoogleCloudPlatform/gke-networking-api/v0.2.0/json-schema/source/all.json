@@ -1,0 +1,178 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.DNSConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewall"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallIngress"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSetSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSetStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IngressDestination"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IngressSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.L2NetworkConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Network"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterface"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterfaceSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterfaceStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkParametersReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkRanges"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeInterfaceMatcher"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeTopology"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeTopologySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeTopologyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ProtocolPort"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Route"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SecondaryRanges"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SubnetConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.DNSConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.GKENetworkParamSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.GKENetworkParamSetSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.GKENetworkParamSetStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.L2NetworkConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.Network"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkInterface"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkInterfaceSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkInterfaceStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkRanges"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NodeInterfaceMatcher"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.Route"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.SecondaryRanges"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewall"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewallIngress"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewallSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewallStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.IngressDestination"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.IngressSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ProtocolPort"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "SecurityGroupStatus contains resolved SecurityGroup selector values utilized for node launch",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Id of the security group",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,43 @@
+{
+  "description": "ManagedCertificateStatus provides the current state of the certificate.",
+  "type": "object",
+  "required": [
+    "domainStatus"
+  ],
+  "properties": {
+    "certificateName": {
+      "description": "Specifies the name of the provisioned managed certificate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "certificateStatus": {
+      "description": "Specifies the status of the managed certificate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domainStatus": {
+      "description": "Specifies the status of certificate provisioning for domains selected by the user.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.DomainStatus"
+      }
+    },
+    "expireTime": {
+      "description": "Specifies the expire time of the provisioned managed certificate.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

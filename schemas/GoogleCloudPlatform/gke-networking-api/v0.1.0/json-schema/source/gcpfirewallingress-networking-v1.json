@@ -1,0 +1,16 @@
+{
+  "description": "GCPFirewallIngress describes a source and a destination for the ingress firewall rule.",
+  "type": "object",
+  "properties": {
+    "destination": {
+      "description": "Destination specifies the target of the firewall rule. If this field is empty,\nthis rule allows traffic from specified sources to all kubernetes cluster entities.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IngressDestination"
+    },
+    "source": {
+      "description": "Source describes a peer to allow traffic from.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.IngressSource"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

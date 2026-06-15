@@ -1,0 +1,25 @@
+resources:
+- kind: GCPBackendPolicy
+  group: networking.gke.io
+  version: v1
+  plural: gcpbackendpolicies
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.GCPBackendPolicy
+- kind: GCPGatewayPolicy
+  group: networking.gke.io
+  version: v1
+  plural: gcpgatewaypolicies
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.GCPGatewayPolicy
+- kind: GCPTrafficDistributionPolicy
+  group: networking.gke.io
+  version: v1
+  plural: gcptrafficdistributionpolicies
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.GCPTrafficDistributionPolicy
+- kind: HealthCheckPolicy
+  group: networking.gke.io
+  version: v1
+  plural: healthcheckpolicies
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.HealthCheckPolicy

@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.karpenter.v1beta1.NodeClaimSpec"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

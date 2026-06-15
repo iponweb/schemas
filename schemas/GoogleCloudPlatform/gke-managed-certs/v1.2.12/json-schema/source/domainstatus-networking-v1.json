@@ -1,0 +1,28 @@
+{
+  "description": "DomainStatus is a pair which associates domain name with status of certificate provisioning for this domain.",
+  "type": "object",
+  "required": [
+    "domain",
+    "status"
+  ],
+  "properties": {
+    "domain": {
+      "description": "The domain name.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "status": {
+      "description": "The status.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

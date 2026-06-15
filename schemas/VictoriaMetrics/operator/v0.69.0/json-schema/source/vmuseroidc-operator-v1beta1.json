@@ -1,0 +1,19 @@
+{
+  "description": "VMUserOIDC defines configuration for OIDC",
+  "type": "object",
+  "required": [
+    "issuer"
+  ],
+  "properties": {
+    "issuer": {
+      "description": "Issuer defines issuer URL for OIDC",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,41 @@
+version: "v0.7.3"
+repository: "github.com/external-secrets/external-secrets"
+
+openapi_gen_packages:
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1alpha1"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1"
+  - "github.com/external-secrets/external-secrets/apis/meta/v1"
+  - "k8s.io/apimachinery/pkg/apis/meta/v1"
+  - "k8s.io/apimachinery/pkg/runtime"
+  - "k8s.io/apimachinery/pkg/version"
+
+go_dependencies:
+  k8s.io/apimachinery: "v0.26.3"
+  k8s.io/apiserver: "v0.26.3"
+  k8s.io/kube-openapi: "v0.0.0-20230501164219-8b0f38b5fd1f"
+
+kubernetes_swagger_url: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.26.15/api/openapi-spec/swagger.json"
+title: "external-secrets CRD OpenAPI"
+
+crd_names:
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1alpha1.ExternalSecret"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1alpha1.SecretStore"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1alpha1.ClusterSecretStore"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1alpha1.PushSecret"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.ACRAccessToken"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.ECRAuthorizationToken"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.GCRAccessToken"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.Fake"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.Password"
+  - "github.com/external-secrets/external-secrets/apis/generators/v1alpha1.VaultDynamicSecret"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1.ExternalSecret"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1.ClusterExternalSecret"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1.SecretStore"
+  - "github.com/external-secrets/external-secrets/apis/externalsecrets/v1beta1.ClusterSecretStore"
+
+crd_path: "config/crds/bases"
+
+host_conversion_rules:
+  "github.com/external-secrets/external-secrets/apis/generators": "generators.external-secrets.io"
+  "github.com/external-secrets/external-secrets": "external-secrets.io"

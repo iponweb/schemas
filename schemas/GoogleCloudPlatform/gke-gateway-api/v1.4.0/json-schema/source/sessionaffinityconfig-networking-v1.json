@@ -1,0 +1,23 @@
+{
+  "description": "SessionAffinityConfig contains configuration for stickiness parameters.",
+  "type": "object",
+  "properties": {
+    "cookieTtlSec": {
+      "description": "CookieTTLSec specifies the lifetime of cookies in seconds. This setting requires GENERATED_COOKIE or HTTP_COOKIE session affinity. If set to 0, the cookie is non-persistent and lasts only until the end of the browser session (or equivalent). The maximum allowed value is two weeks (1,209,600).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "type": {
+      "description": "Type specifies the type of session affinity to use. If not specified, this defaults to NONE.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

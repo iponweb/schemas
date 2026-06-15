@@ -1,0 +1,27 @@
+{
+  "description": "GCPGatewayPolicyConfig contains gateway policy configuration.",
+  "type": "object",
+  "properties": {
+    "allowGlobalAccess": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "region": {
+      "description": "Region allows to specify load balancer's region for Multi-cluster Gateway.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sslPolicy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

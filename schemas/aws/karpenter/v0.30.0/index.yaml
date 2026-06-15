@@ -1,0 +1,43 @@
+resources:
+- kind: NodeClass
+  group: compute.k8s.aws
+  version: v1beta1
+  plural: nodeclasses
+  scope: Cluster
+  definitionKey: aws.k8s.compute.v1beta1.NodeClass
+- kind: AWSNodeTemplate
+  group: karpenter.k8s.aws
+  version: v1alpha1
+  plural: awsnodetemplates
+  scope: Cluster
+  definitionKey: aws.k8s.karpenter.v1alpha1.AWSNodeTemplate
+- kind: Machine
+  group: karpenter.sh
+  version: v1alpha5
+  plural: machines
+  scope: Cluster
+  definitionKey: sh.karpenter.v1alpha5.Machine
+- kind: Provisioner
+  group: karpenter.sh
+  version: v1alpha5
+  plural: provisioners
+  scope: Cluster
+  definitionKey: sh.karpenter.v1alpha5.Provisioner
+- kind: NodeClaim
+  group: karpenter.sh
+  version: v1beta1
+  plural: nodeclaims
+  scope: Cluster
+  shortNames:
+  - nc
+  - ncs
+  definitionKey: sh.karpenter.v1beta1.NodeClaim
+- kind: NodePool
+  group: karpenter.sh
+  version: v1beta1
+  plural: nodepools
+  scope: Cluster
+  shortNames:
+  - np
+  - nps
+  definitionKey: sh.karpenter.v1beta1.NodePool

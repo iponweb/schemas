@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "boot": {
+      "description": "Indicates that this is a boot disk.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "category": {
+      "description": "The category of the disk (e.g., pd-standard, pd-balanced, pd-ssd, pd-extreme).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kmsKeyName": {
+      "description": "KMSKeyName is the Cloud KMS key to use for disk encryption. Format: projects/{project}/locations/{region}/keyRings/{keyring}/cryptoKeys/{key} Optionally, you can specify a version: projects/{project}/locations/{region}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kmsKeyServiceAccount": {
+      "description": "KMSKeyServiceAccount is the service account to use for accessing the KMS key. If not specified, the Compute Engine default service account will be used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provisionedIOPS": {
+      "description": "ProvisionedIOPS is the number of I/O operations per second to provision for the disk. Applicable for: pd-extreme (2,500\u2013120,000), hyperdisk-balanced (3,000\u2013160,000), hyperdisk-balanced-high-availability (up to 100,000), and hyperdisk-extreme (up to 350,000).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "provisionedThroughput": {
+      "description": "ProvisionedThroughput is the throughput in MiB/s to provision for the disk. Applicable for: hyperdisk-balanced (140\u20132,400 MiB/s), hyperdisk-balanced-high-availability (up to 1,200 MiB/s), hyperdisk-throughput (up to 2,400 MiB/s), and hyperdisk-ml (up to 1,200,000 MiB/s).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "secondaryBootImage": {
+      "description": "SecondaryBootImage is the secondary boot disk image name (e.g. global/images/DISK_IMAGE_NAME).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondaryBootMode": {
+      "description": "SecondaryBootMode is the secondary boot disk mode (e.g. CONTAINER_IMAGE_CACHE).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sizeGiB": {
+      "description": "SizeGiB is the size of the disk. Unit: GiB",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}
