@@ -1,0 +1,20 @@
+{
+  "description": "VLDistributedZoneAgent is a name and a specification of a new VLAgent.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "Name specifies the static name to be used for the VLAgent when Spec is provided.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spec": {
+      "description": "Spec defines the desired state of a new VLAgent.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VLDistributedZoneAgentSpec"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

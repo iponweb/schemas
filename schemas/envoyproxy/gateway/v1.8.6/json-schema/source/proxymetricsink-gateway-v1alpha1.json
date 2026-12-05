@@ -1,0 +1,31 @@
+{
+  "description": "ProxyMetricSink defines the sink of metrics. Default metrics sink is OpenTelemetry.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "openTelemetry": {
+      "description": "OpenTelemetry defines the configuration for OpenTelemetry sink. It's required if the sink type is OpenTelemetry.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyOpenTelemetrySink"
+    },
+    "type": {
+      "description": "Type defines the metric sink type. EG currently only supports OpenTelemetry.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "openTelemetry": "OpenTelemetry"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

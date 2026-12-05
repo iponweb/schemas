@@ -1,0 +1,38 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "networking.gke.io/v2",
+  "resources": [
+    {
+      "name": "trafficselectors",
+      "singularName": "trafficselector",
+      "namespaced": false,
+      "kind": "TrafficSelector",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "ts"
+      ],
+      "storageVersionHash": "dkdDYg+Qhgw="
+    },
+    {
+      "name": "trafficselectors/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "TrafficSelector",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

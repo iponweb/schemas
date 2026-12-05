@@ -1,0 +1,18 @@
+{
+  "description": "L4LBConfigSpec defines the desired state of L4LBConfig",
+  "type": "object",
+  "properties": {
+    "logging": {
+      "description": "Logging defines the telemetry and flow logging configuration for the L4 Load Balancer.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LoggingConfig",
+      "x-kubernetes-validations": [
+        {
+          "message": "optionalFields can only be set when optionalMode is 'CUSTOM', and must be set when optionalMode is 'CUSTOM'",
+          "rule": "(has(self.optionalMode) && self.optionalMode == 'CUSTOM' && has(self.optionalFields) && size(self.optionalFields) > 0) || ((!has(self.optionalMode) || self.optionalMode != 'CUSTOM') && (!has(self.optionalFields) || size(self.optionalFields) == 0))"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": [
+    "kind"
+  ],
+  "properties": {
+    "group": {
+      "description": "Group is the group that this selector targets. Defaults to gateway.networking.k8s.io",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "description": "Kind is the resource kind that this selector targets.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "matchExpressions": {
+      "description": "MatchExpressions is a list of label selector requirements. The requirements are ANDed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "matchLabels": {
+      "description": "MatchLabels are the set of label selectors for identifying the targeted resource.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "namespaces": {
+      "description": "Namespaces determines which namespaces are considered for target selection.\n\nIf unspecified, only targets in the same namespace as this policy are considered.\n\nWhen specified, the effective set of namespaces is always constrained to the namespaces watched by Envoy Gateway.\n\nSelecting targets across namespaces requires a ReferenceGrant in the target namespace that allows this policy kind to reference the selected target kind. Cross-namespace targets without a matching ReferenceGrant are ignored.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TargetSelectorNamespaces"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

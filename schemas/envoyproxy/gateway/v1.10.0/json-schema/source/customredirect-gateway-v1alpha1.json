@@ -1,0 +1,42 @@
+{
+  "description": "CustomRedirect contains configuration for returning a custom redirect.",
+  "type": "object",
+  "properties": {
+    "hostname": {
+      "description": "Hostname is the hostname to be used in the value of the `Location` header in the response. When empty, the hostname in the `Host` header of the request is used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "description": "Path defines parameters used to modify the path of the incoming request. The modified path is then used to construct the `Location` header. When empty, the request path is used as-is. Only ReplaceFullPath path modifier is supported currently.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPPathModifier"
+    },
+    "port": {
+      "description": "Port is the port to be used in the value of the `Location` header in the response.\n\nIf redirect scheme is not-empty, the well-known port associated with the redirect scheme will be used. Specifically \"http\" to port 80 and \"https\" to port 443. If the redirect scheme does not have a well-known port or redirect scheme is empty, the listener port of the Gateway will be used.\n\nPort will not be added in the 'Location' header if scheme is HTTP and port is 80 or scheme is HTTPS and port is 443.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "scheme": {
+      "description": "Scheme is the scheme to be used in the value of the `Location` header in the response. When empty, the scheme of the request is used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "statusCode": {
+      "description": "StatusCode is the HTTP status code to be used in response.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

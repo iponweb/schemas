@@ -1,0 +1,44 @@
+{
+  "description": "BackendRefConfig specifies backendRef for the NetworkEndpointGroupBinding resource",
+  "type": "object",
+  "required": [
+    "group"
+  ],
+  "properties": {
+    "group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "kind": {
+      "description": "Possible enum values:\n - `\"Service\"`",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "Service"
+      ]
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "maximum": 65535,
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

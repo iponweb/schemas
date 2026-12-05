@@ -1,0 +1,35 @@
+{
+  "description": "ProxyClientConfig represent proxy client config",
+  "type": "object",
+  "properties": {
+    "authorization": {
+      "description": "Authorization with http header Authorization",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.Authorization"
+    },
+    "basic_auth": {
+      "description": "BasicAuth allows proxy to authenticate over basic authentication",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "bearer_token": {
+      "description": "Secret to mount to read bearer token for scraping targets proxy auth. The secret needs to be in the same namespace as the scrape object and accessible by the victoria-metrics operator.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "bearer_token_file": {
+      "description": "BearerTokenFile defines file to read bearer token from for proxy auth.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 defines auth configuration",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.OAuth2"
+    },
+    "tls_config": {
+      "description": "TLSConfig configuration to use when scraping the endpoint",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

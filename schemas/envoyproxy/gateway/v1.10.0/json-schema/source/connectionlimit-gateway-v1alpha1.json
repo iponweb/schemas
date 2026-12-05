@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "closeDelay": {
+      "description": "CloseDelay defines the delay to use before closing connections that are rejected once the limit value is reached. Default: none.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maxConnectionDuration": {
+      "description": "MaxConnectionDuration is the maximum amount of time a connection can remain established (usually via TCP/HTTP Keepalive packets) before being drained and/or closed. If not specified, there is no limit.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maxConnectionDurationJitter": {
+      "description": "MaxConnectionDurationJitter adds a random extra amount of time to each connection's MaxConnectionDuration, up to this percentage of that duration. This keeps connections opened together from expiring at the same moment. Requires MaxConnectionDuration. If not specified, no jitter is added.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxRequestsPerConnection": {
+      "description": "MaxRequestsPerConnection defines the maximum number of requests allowed over a single connection. If not specified, there is no limit. Setting this parameter to 1 will effectively disable keep alive.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxStreamDuration": {
+      "description": "MaxStreamDuration is the maximum amount of time to keep alive an http stream. When the limit is reached the stream will be reset independent of any other timeouts. If not specified, no value is set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value of the maximum concurrent connections limit. When the limit is reached, incoming connections will be closed after the CloseDelay duration.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

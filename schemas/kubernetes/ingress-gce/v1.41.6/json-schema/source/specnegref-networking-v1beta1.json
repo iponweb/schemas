@@ -1,0 +1,46 @@
+{
+  "description": "SpecNegRef references NetworkEndpointGroups which should be managed by controller",
+  "type": "object",
+  "required": [
+    "name",
+    "subnet",
+    "zones"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of NetworkEndpointGroups",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "subnet": {
+      "description": "Subnet of NetworkEndpointGroups",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": "",
+      "maxLength": 63
+    },
+    "zones": {
+      "description": "Zones of NetworkEndpointGroups to manage",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 10,
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "set"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "OTelSampler configures the OpenTelemetry sampler. Type maps to OTEL_TRACES_SAMPLER.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "samplingPercentage": {
+      "description": "SamplingPercentage controls the percentage of traces to sample. Defaults to 100% when not set.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    },
+    "type": {
+      "description": "Type is the sampler type.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

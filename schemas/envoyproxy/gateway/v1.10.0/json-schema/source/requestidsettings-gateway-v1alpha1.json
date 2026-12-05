@@ -1,0 +1,15 @@
+{
+  "description": "RequestIDSettings defines configuration for Envoy's UUID request ID extension.",
+  "type": "object",
+  "properties": {
+    "tracing": {
+      "description": "Tracing configures Envoy's behavior for the UUID request ID extension, including whether the trace sampling decision is packed into the UUID and whether `X-Request-ID` is used for trace sampling decisions.\n\nWhen omitted, the default behavior is `PackAndSample`, which alters the UUID to contain the trace sampling decision and uses `X-Request-ID` for stable trace sampling.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

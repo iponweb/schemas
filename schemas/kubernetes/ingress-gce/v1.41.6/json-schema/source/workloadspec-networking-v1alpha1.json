@@ -1,0 +1,48 @@
+{
+  "description": "WorkloadSpec is the spec for a Workload resource",
+  "type": "object",
+  "required": [
+    "enableHeartbeat",
+    "enablePing",
+    "addresses"
+  ],
+  "properties": {
+    "addresses": {
+      "description": "Addresses specifies the addresses that can be used to access the workload from the cluster.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.ExternalWorkloadAddress"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "enableHeartbeat": {
+      "description": "EnableHeartbeat indicates whether Heartbeat condition is enabled on this ExternalWorkload.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "enablePing": {
+      "description": "EnablePing indicates whether Ping condition is enabled on this ExternalWorkload.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "hostname": {
+      "description": "Hostname is the hostname of this workload.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

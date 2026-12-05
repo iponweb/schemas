@@ -1,0 +1,16 @@
+{
+  "description": "HealthCheckOverrides allows overriding default health check behavior for specific use cases.",
+  "type": "object",
+  "properties": {
+    "port": {
+      "description": "Port overrides the health check port. If not set, the endpoint's serving port is used for health checks. This is useful when health checks are served on a different port than the main service port (e.g., port 443 for service, port 9090 for health checks).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

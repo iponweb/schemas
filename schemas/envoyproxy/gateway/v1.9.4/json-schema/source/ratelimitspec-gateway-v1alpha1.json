@@ -1,0 +1,23 @@
+{
+  "description": "RateLimitSpec defines the desired state of RateLimitSpec.",
+  "type": "object",
+  "properties": {
+    "global": {
+      "description": "Global defines global rate limit configuration.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GlobalRateLimit"
+    },
+    "local": {
+      "description": "Local defines local rate limit configuration.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalRateLimit"
+    },
+    "type": {
+      "description": "Type decides the scope for the RateLimits. Valid RateLimitType values are \"Global\" or \"Local\".\n\nDeprecated: Use Global and/or Local fields directly instead. Both can be specified simultaneously for combined rate limiting.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

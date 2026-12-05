@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "from": {
+      "description": "From defines the source peer from which traffic will be steered by this TrafficSelector. If this field is not present or empty, this rule matches all source IPs.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorPeer"
+    },
+    "ports": {
+      "description": "Ports allows for matching traffic based on port and protocols. If Ports is not set then the rule does not filter traffic via port. However, this is not currently supported and Ports (with at least 1 item) is required.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorPort"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

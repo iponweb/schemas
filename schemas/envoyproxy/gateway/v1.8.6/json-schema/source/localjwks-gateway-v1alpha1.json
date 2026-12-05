@@ -1,0 +1,29 @@
+{
+  "description": "LocalJWKS defines how to load a JSON Web Key Sets (JWKS) from a local source, either inline or from a reference to a ConfigMap.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "inline": {
+      "description": "Inline contains the value as an inline string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type is the type of method to use to read the body value. Valid values are Inline and ValueRef, default is Inline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valueRef": {
+      "description": "ValueRef is a reference to a local ConfigMap that contains the JSON Web Key Sets (JWKS).\n\nThe value of key `jwks` in the ConfigMap will be used. If the key is not found, the first value in the ConfigMap will be used.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

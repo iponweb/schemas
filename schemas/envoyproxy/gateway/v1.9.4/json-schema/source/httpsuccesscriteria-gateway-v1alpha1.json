@@ -1,0 +1,23 @@
+{
+  "description": "HTTPSuccessCriteria defines success criteria for HTTP requests.",
+  "type": "object",
+  "properties": {
+    "statusCodes": {
+      "description": "StatusCodes defines HTTP status codes that are considered successful.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "format": "int32",
+        "default": 0
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

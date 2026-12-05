@@ -1,0 +1,78 @@
+{
+  "description": "HTTPActiveHealthChecker defines the settings of http health check.",
+  "type": "object",
+  "required": [
+    "path"
+  ],
+  "properties": {
+    "expectedResponse": {
+      "description": "ExpectedResponse defines a list of HTTP expected responses to match.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheckPayload"
+    },
+    "expectedStatuses": {
+      "description": "ExpectedStatuses defines a list of HTTP response statuses considered healthy. Defaults to 200 only",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "format": "int32",
+        "default": 0
+      }
+    },
+    "hostname": {
+      "description": "Hostname defines the HTTP Host header used for active HTTP health checks. Host selection uses this order: this field, the associated Backend endpoint hostname if available, then the effective Route hostname.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "method": {
+      "description": "Method defines the HTTP method used for health checking. Defaults to GET",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path": {
+      "description": "Path defines the HTTP path that will be requested during health checking.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "protocol": {
+      "description": "Protocol is the HTTP protocol that active health check requests are sent with.\n\nDefaults to Auto, which uses the same protocol as regular requests to the backend:\n\n  - HTTP2 for a backend configured for HTTP/2, through a `kubernetes.io/h2c`,\n    `gateway.envoyproxy.io/h2c` or `grpc` appProtocol, or as the backend of a\n    GRPCRoute.\n  - The protocol negotiated through ALPN for a TLS backend that negotiates it,\n    with HTTP1 as the fallback when nothing is negotiated.\n  - HTTP1 otherwise.\n\nSet HTTP1 or HTTP2 when the health check endpoint speaks a different protocol than the application, for example a backend that serves HTTP/1.1 traffic but only accepts HTTP/2 health checks. An explicit protocol is always used as is.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requestBody": {
+      "description": "RequestBody defines the HTTP request body payload sent during health checking.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheckPayload"
+    },
+    "retriableStatuses": {
+      "description": "RetriableStatuses defines a list of HTTP response statuses considered retriable. Responses matching these statuses count towards the unhealthy threshold but do not result in the host being considered immediately unhealthy. The expected statuses take precedence for any range overlaps with this field.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "format": "int32",
+        "default": 0
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

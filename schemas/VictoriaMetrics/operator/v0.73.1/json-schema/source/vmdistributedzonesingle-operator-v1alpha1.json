@@ -1,0 +1,19 @@
+{
+  "description": "VMDistributedZoneSingle defines the name and specification of a VMSingle to be created or updated.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "Name specifies the static name to be used for the new VMSingle.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spec": {
+      "description": "Spec defines the desired state of a new or update spec for existing VMSingle.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMSingleSpec"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

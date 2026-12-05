@@ -1,0 +1,38 @@
+{
+  "description": "HTTPRouteFilterSpec defines the desired state of HTTPRouteFilter.",
+  "type": "object",
+  "properties": {
+    "credentialInjection": {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPCredentialInjectionFilter"
+    },
+    "directResponse": {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPDirectResponseFilter"
+    },
+    "matches": {
+      "description": "Matches defines additional matching criteria for the HTTPRoute rule. As with HTTPRouteRule.Matches, the rule is matched if any one match applies. When both HTTPRouteRule.Matches and HTTPRouteFilter.Matches are set, the effective matching is the logical AND of the two sets.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteMatchFilter"
+      }
+    },
+    "urlRewrite": {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPURLRewriteFilter"
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "fields-to-discriminateBy": {
+        "credentialInjection": "CredentialInjection",
+        "directResponse": "DirectResponse",
+        "matches": "Matches",
+        "urlRewrite": "URLRewrite"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

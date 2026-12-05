@@ -1,0 +1,22 @@
+{
+  "description": "WasmEnv defines the environment variables for the VM of a Wasm extension",
+  "type": "object",
+  "properties": {
+    "hostKeys": {
+      "description": "HostKeys is a list of keys for environment variables from the host envoy process that should be passed into the Wasm VM. This is useful for passing secrets to to Wasm extensions.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

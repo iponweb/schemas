@@ -1,0 +1,38 @@
+{
+  "description": "ServiceAttachmentStatus is the status for a ServiceAttachment resource",
+  "type": "object",
+  "properties": {
+    "consumerForwardingRules": {
+      "description": "Consumer Forwarding Rules using ts Service Attachment",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConsumerForwardingRule"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "forwardingRuleURL": {
+      "description": "ForwardingRuleURL is the URL to the GCE Forwarding Rule resource the Service Attachment points to",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastModifiedTimestamp": {
+      "description": "LastModifiedTimestamp tracks last time Status was updated",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "serviceAttachmentURL": {
+      "description": "ServiceAttachmentURL is the URL for the GCE Service Attachment resource",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

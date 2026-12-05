@@ -1,0 +1,25 @@
+{
+  "description": "ResponseOverrideHeaderMatch defines the configuration for matching a request or response header.",
+  "type": "object",
+  "required": [
+    "name",
+    "value"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of the HTTP header. The header name is case-insensitive. For example, \"Foo\" and \"foo\" are considered the same header.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "value": {
+      "description": "Value within the HTTP header to match against.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StringMatch"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,25 @@
+{
+  "description": "ListenerFilter is one element of a ListenerFilters.Requests list. Unlike HTTPRouteFilter, which runs after a route is selected and whose ordering is a SHOULD, ListenerFilter runs before route selection and its ordering within the containing list is a MUST.\n\nOnly a subset of HTTPRouteFilter variants are permitted: ExternalAuth (to establish identity that route matching can consume) and ExtensionRef (the escape hatch for custom pre-routing behavior, for example body-based routing or JWT-claim projection). The other HTTPRouteFilter variants are excluded because they either cannot influence route selection or can already be expressed post-routing with equal expressiveness. See the GEP text for details.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "extensionRef": {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    },
+    "externalAuth": {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPExternalAuthFilter"
+    },
+    "type": {
+      "description": "Type identifies which variant of the discriminated union below is populated. Uses the same union-discriminator pattern as HTTPRouteFilter and GRPCRouteFilter.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

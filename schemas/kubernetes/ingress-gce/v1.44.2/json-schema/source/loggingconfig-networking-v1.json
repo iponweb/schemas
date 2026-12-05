@@ -1,0 +1,53 @@
+{
+  "description": "LoggingConfig defines the parameters for LB logging.",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "description": "Enabled allows toggling of Cloud Logging.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "optionalFields": {
+      "description": "OptionalFields is a list of additional metadata fields to include. Only valid when optionalMode is set to 'CUSTOM'.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "set"
+    },
+    "optionalMode": {
+      "description": "OptionalMode defines which metadata fields to include in the logs. Options: INCLUDE_ALL_OPTIONAL, EXCLUDE_ALL_OPTIONAL, CUSTOM.\n\nPossible enum values:\n - `\"CUSTOM\"`\n - `\"EXCLUDE_ALL_OPTIONAL\"`\n - `\"INCLUDE_ALL_OPTIONAL\"`",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "CUSTOM",
+        "EXCLUDE_ALL_OPTIONAL",
+        "INCLUDE_ALL_OPTIONAL"
+      ]
+    },
+    "sampleRate": {
+      "description": "SampleRate is the percentage of flows to log, from 0 to 1000000. 1000000 means 100% of packets are logged.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "maximum": 1000000,
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

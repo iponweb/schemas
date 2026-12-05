@@ -1,0 +1,31 @@
+{
+  "description": "HTTPDirectResponseFilter defines the configuration to return a fixed response.",
+  "type": "object",
+  "properties": {
+    "body": {
+      "description": "Body of the direct response. Supports Envoy command operators for dynamic content (see https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators).",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponseBody"
+    },
+    "contentType": {
+      "description": "Content Type of the direct response. This will be set in the Content-Type header.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "header": {
+      "description": "Header defines the headers of the direct response.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
+    },
+    "statusCode": {
+      "description": "Status Code of the HTTP response If unset, defaults to 200.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

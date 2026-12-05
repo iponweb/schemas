@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "enabled": {
+      "description": "Enabled indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

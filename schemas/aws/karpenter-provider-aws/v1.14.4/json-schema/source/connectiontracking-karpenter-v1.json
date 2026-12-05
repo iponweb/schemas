@@ -1,0 +1,32 @@
+{
+  "description": "ConnectionTracking configures idle connection tracking timeouts on ENIs provisioned by Karpenter in the launch template: the primary ENI, any EFA ENIs, and user-configured \"interface\" type network interfaces. EFA-only interfaces are excluded. Secondary ENIs created at runtime by the CNI are out of scope and must be configured through the CNI. Connection tracking timeout configuration requires instances built on the Nitro System (https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances). Idle connections left too long can exhaust the security group's connection tracking table and lead to dropped packets.",
+  "type": "object",
+  "properties": {
+    "tcpEstablishedTimeout": {
+      "description": "TCPEstablishedTimeout is the timeout (in seconds) for idle TCP connections in an established state. Value must be between 60 and 432,000 (5 days). If unset, EC2 applies its default which is 350 seconds for Nitro v6 instance types (excluding P6e-GB200) and 432,000 seconds for other instance types.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "udpStreamTimeout": {
+      "description": "UDPStreamTimeout is the timeout (in seconds) for idle UDP \"stream\" flows that have seen more than one request-response transaction. Value must be between 60 and 180. If unset, EC2 applies its default of 180 seconds.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "udpTimeout": {
+      "description": "UDPTimeout is the timeout (in seconds) for idle UDP flows that have seen traffic only in a single direction or a single request-response transaction. Value must be between 30 and 60. If unset, EC2 applies its default of 30 seconds.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

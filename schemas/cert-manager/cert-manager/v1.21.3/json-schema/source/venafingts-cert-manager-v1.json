@@ -1,0 +1,39 @@
+{
+  "description": "VenafiNGTS defines connection configuration for the Palo Alto Networks Next Generation Trust Services (NGTS) platform using OAuth 2.0 Client Credentials.",
+  "type": "object",
+  "required": [
+    "tsgID",
+    "credentialsRef"
+  ],
+  "properties": {
+    "credentialsRef": {
+      "description": "CredentialsRef is a reference to a Kubernetes Secret containing the OAuth 2.0 Client ID and Client Secret. The secret must contain the keys 'client-id' and 'client-secret'.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.cert-manager.v1.LocalObjectReference"
+    },
+    "tokenEndpoint": {
+      "description": "TokenEndpoint is the OAuth 2.0 token endpoint URL used to obtain access tokens, for example \"https://auth.apps.paloaltonetworks.com/oauth2/access_token\". Defaults to \"https://auth.apps.paloaltonetworks.com/oauth2/access_token\" if not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tsgID": {
+      "description": "TSGID is the Tenant Service Group ID used to scope the OAuth 2.0 access token, for example \"1234567890\". The tsg_id: prefix is added automatically. This field is required.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "url": {
+      "description": "URL is the base URL for the NGTS API endpoint. Defaults to \"https://api.strata.paloaltonetworks.com/ngts\" if not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

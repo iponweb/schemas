@@ -1,0 +1,16 @@
+{
+  "description": "AdmissionControlSuccessCriteria defines the criteria for determining successful requests.",
+  "type": "object",
+  "properties": {
+    "grpc": {
+      "description": "GRPC defines success criteria for gRPC requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCSuccessCriteria"
+    },
+    "http": {
+      "description": "HTTP defines success criteria for HTTP requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPSuccessCriteria"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

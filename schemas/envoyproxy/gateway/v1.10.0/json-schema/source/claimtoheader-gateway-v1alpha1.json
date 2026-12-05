@@ -1,0 +1,40 @@
+{
+  "description": "ClaimToHeader defines a configuration to convert JWT claims into HTTP headers",
+  "type": "object",
+  "required": [
+    "header"
+  ],
+  "properties": {
+    "claim": {
+      "description": "Claim is the JWT Claim that should be saved into the header : it can be a nested claim of type (eg. \"claim.nested.key\", \"sub\"). The nested claim name must use dot \".\" to separate the JSON name path.\n\nBecause the name is always split on \".\", a claim whose own name contains a dot -- a URI-namespaced claim such as \"https://example.com/claims/tenant_name\" commonly emitted by OIDC providers -- cannot be addressed this way. Use ClaimPath for those claims instead.\n\nExactly one of Claim or ClaimPath must be specified.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claimPath": {
+      "description": "ClaimPath is the path to the claim to copy, given as an explicit list of segments. Each segment is matched in full against a key of the enclosing JSON object, so claim names containing dots are addressable. For example, a top-level claim named \"https://example.com/claims/tenant_name\" is selected with:\n\n\tclaimPath:\n\t- \"https://example.com/claims/tenant_name\"\n\nand a nested claim `{\"nested\": {\"claim\": {\"key\": \"value\"}}}` is selected with:\n\n\tclaimPath:\n\t- nested\n\t- claim\n\t- key\n\nExactly one of Claim or ClaimPath must be specified.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "header": {
+      "description": "Header defines the name of the HTTP request header that the JWT Claim will be saved into.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

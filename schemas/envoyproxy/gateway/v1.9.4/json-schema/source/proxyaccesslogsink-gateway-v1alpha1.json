@@ -1,0 +1,37 @@
+{
+  "description": "ProxyAccessLogSink defines the sink of accesslog.",
+  "type": "object",
+  "properties": {
+    "als": {
+      "description": "ALS defines the gRPC Access Log Service (ALS) sink.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ALSEnvoyProxyAccessLog"
+    },
+    "file": {
+      "description": "File defines the file accesslog sink.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FileEnvoyProxyAccessLog"
+    },
+    "openTelemetry": {
+      "description": "OpenTelemetry defines the OpenTelemetry accesslog sink.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OpenTelemetryEnvoyProxyAccessLog"
+    },
+    "type": {
+      "description": "Type defines the type of accesslog sink.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "als": "ALS",
+        "file": "File",
+        "openTelemetry": "OpenTelemetry"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

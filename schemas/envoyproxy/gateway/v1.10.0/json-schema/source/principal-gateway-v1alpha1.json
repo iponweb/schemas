@@ -1,0 +1,48 @@
+{
+  "description": "Principal specifies the client identity of a request. A client identity can be a client IP, a JWT claim, username from the Authorization header, or any other identity that can be extracted from a custom header. If there are multiple principal types, all principals must match for the rule to match.",
+  "type": "object",
+  "properties": {
+    "clientCIDRs": {
+      "description": "ClientCIDRs are the IP CIDR ranges of the client. Valid examples are \"192.168.1.0/24\" or \"2001:db8::/64\"\n\nIf multiple CIDR ranges are specified, one of the CIDR ranges must match the client IP for the rule to match.\n\nThe client IP is inferred from the X-Forwarded-For header, a custom header, or the proxy protocol. You can use the `ClientIPDetection` or the `ProxyProtocol` field in the `ClientTrafficPolicy` to configure how the client IP is detected.\n\nFor TCPRoute and UDPRoute targets (raw L4 traffic), HTTP headers such as X-Forwarded-For are not available. The client IP is obtained from the TCP connection's peer address, or from the source address of the UDP datagram. If intermediaries (load balancers, NAT) terminate or proxy the traffic, the original client IP will only be available if the intermediary preserves the source address (for example by enabling the PROXY protocol or avoiding SNAT). Note that the PROXY protocol is not available on the UDP path, so a UDPRoute target relies entirely on the datagram source address being preserved. Ensure your L4 proxy is configured to preserve the source IP to enable correct client-IP matching for TCPRoute and UDPRoute targets.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "clientIPGeoLocations": {
+      "description": "ClientIPGeoLocations authorizes the request based on geolocation metadata derived from the client IP. This field is supported for HTTPRoute and GRPCRoute authorization. It is not supported for TCPRoute or UDPRoute targets.\n\nIf multiple entries are specified,  one of the ClientIPGeoLocation entries must match for the rule to match.\n\nThe client IP is inferred from the X-Forwarded-For header, a custom header, or the direct downstream connection source address (the TCP peer of the connection terminated by Envoy). You can use the `ClientIPDetection` field in the `ClientTrafficPolicy` to configure the client IP detection.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientIPGeoLocation"
+      }
+    },
+    "headers": {
+      "description": "Headers authorize the request based on user identity extracted from custom headers. If multiple headers are specified, all headers must match for the rule to match.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AuthorizationHeaderMatch"
+      }
+    },
+    "jwt": {
+      "description": "JWT authorize the request based on the JWT claims and scopes. Note: in order to use JWT claims for authorization, you must configure the JWT authentication in the same `SecurityPolicy`.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTPrincipal"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

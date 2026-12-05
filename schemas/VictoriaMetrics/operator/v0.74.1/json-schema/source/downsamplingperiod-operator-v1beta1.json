@@ -1,0 +1,28 @@
+{
+  "description": "DownsamplingPeriod defines a single downsampling time horizon.",
+  "type": "object",
+  "required": [
+    "offset",
+    "interval"
+  ],
+  "properties": {
+    "interval": {
+      "description": "Interval is the target downsampling resolution; only the last sample per interval is kept. Example: \"10m\"",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "offset": {
+      "description": "Offset is the minimum age of data before downsampling is applied. Example: \"30d\"",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

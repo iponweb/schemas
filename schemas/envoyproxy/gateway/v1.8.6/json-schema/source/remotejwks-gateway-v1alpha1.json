@@ -1,0 +1,44 @@
+{
+  "description": "RemoteJWKS defines how to fetch and cache JSON Web Key Sets (JWKS) from a remote HTTP/HTTPS endpoint.\n\nBackendRefs is used to specify the address of the Remote JWKS. If the BackendRefs is not specified, the URI field is used to determine the address of the Remote JWKS.\n\nTLS configuration can be specified in a BackendTLSConfig resource and target the BackendRefs.\n\nOther settings for the connection to the remote JWKS can be specified in the BackendSettings resource.",
+  "type": "object",
+  "required": [
+    "uri"
+  ],
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references a Kubernetes object that represents the backend server to which the authorization request will be sent.\n\nDeprecated: Use BackendRefs instead.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendRefs": {
+      "description": "BackendRefs references a Kubernetes object that represents the backend server to which the authorization request will be sent.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+      }
+    },
+    "backendSettings": {
+      "description": "BackendSettings holds configuration for managing the connection to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClusterSettings"
+    },
+    "cacheDuration": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uri": {
+      "description": "URI is the HTTPS URI to fetch the JWKS. Envoy's system trust bundle is used to validate the server certificate. If a custom trust bundle is needed, it can be specified in a BackendTLSConfig resource and target the BackendRefs.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

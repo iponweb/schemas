@@ -1,0 +1,15 @@
+{
+  "description": "BypassCacheOnRequestHeader contains configuration for how requests containing specific request headers bypass the cache, even if the content was previously cached.",
+  "type": "object",
+  "properties": {
+    "headerName": {
+      "description": "The header field name to match on when bypassing cache. Values are case-insensitive.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

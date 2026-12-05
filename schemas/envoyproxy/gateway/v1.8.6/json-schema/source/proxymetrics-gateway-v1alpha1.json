@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "clusterStatName": {
+      "description": "ClusterStatName defines the value of cluster alt_stat_name, determining how cluster stats are named. For more details, see envoy docs: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto.html The supported operators for this pattern are: `%ROUTE_NAME%`: name of Gateway API xRoute resource `%ROUTE_NAMESPACE%`: namespace of Gateway API xRoute resource `%ROUTE_KIND%`: kind of Gateway API xRoute resource `%ROUTE_RULE_NAME%`: name of the Gateway API xRoute section `%ROUTE_RULE_NUMBER%`: name of the Gateway API xRoute section `%BACKEND_REFS%`: names of all backends referenced in `<NAMESPACE>/<NAME>|<NAMESPACE>/<NAME>|...` format Only xDS Clusters created for HTTPRoute and GRPCRoute are currently supported. Default: `%ROUTE_KIND%/%ROUTE_NAMESPACE%/%ROUTE_NAME%/rule/%ROUTE_RULE_NUMBER%` Example: `httproute/my-ns/my-route/rule/0`",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "enableGRPCStats": {
+      "description": "EnableGRPCStats enables the gRPC stats filter on listeners. This is enabled by default for GRPCRoute and opt-in for HTTPRoute. In general, gRPC traffic should be handled via GRPCRoute, but there are cases where users want to route gRPC using HTTPRoute for its richer matching capabilities. Therefore, we enable this behavior only when it is explicitly opted in.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enablePerEndpointStats": {
+      "description": "EnablePerEndpointStats enables per endpoint envoy stats metrics. Please use with caution.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enableRequestResponseSizesStats": {
+      "description": "EnableRequestResponseSizesStats enables publishing of histograms tracking header and body sizes of requests and responses.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enableVirtualHostStats": {
+      "description": "EnableVirtualHostStats enables envoy stat metrics for virtual hosts.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "matches": {
+      "description": "Matches defines configuration for selecting specific metrics instead of generating all metrics stats that are enabled by default. This helps reduce CPU and memory overhead in Envoy, but eliminating some stats may after critical functionality. Here are the stats that we strongly recommend not disabling: `cluster_manager.warming_clusters`, `cluster.<cluster_name>.membership_total`,`cluster.<cluster_name>.membership_healthy`, `cluster.<cluster_name>.membership_degraded`\uff0creference  https://github.com/envoyproxy/envoy/issues/9856, https://github.com/envoyproxy/envoy/issues/14610",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StringMatch"
+      }
+    },
+    "prometheus": {
+      "description": "Prometheus defines the configuration for Admin endpoint `/stats/prometheus`.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyPrometheusProvider"
+    },
+    "sinks": {
+      "description": "Sinks defines the metric sinks where metrics are sent to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyMetricSink"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

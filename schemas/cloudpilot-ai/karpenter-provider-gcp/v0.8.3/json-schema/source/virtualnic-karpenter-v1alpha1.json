@@ -1,0 +1,19 @@
+{
+  "description": "VirtualNIC configures the Google Virtual NIC (gVNIC) feature, matching GKE VirtualNIC.",
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "enabled": {
+      "description": "Enabled selects GVNIC when true and VIRTIO_NET when false on every interface. GCE rejects a type unsupported by the machine series or node image.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

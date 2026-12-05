@@ -1,0 +1,16 @@
+{
+  "description": "SwapBootDiskProfile defines a swap file on the boot disk.",
+  "type": "object",
+  "properties": {
+    "swapSizeGib": {
+      "description": "SwapSizeGib is the size of the swap file in GiB. Omit it to use the automatic size, which GKE derives from the machine's memory: twice the memory up to 8 GiB, plus 8 GiB above that, at most half of the boot disk.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

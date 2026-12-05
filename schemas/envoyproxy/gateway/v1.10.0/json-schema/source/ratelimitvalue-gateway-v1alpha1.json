@@ -1,0 +1,32 @@
+{
+  "description": "RateLimitValue defines the limits for rate limiting.",
+  "type": "object",
+  "required": [
+    "requests",
+    "unit"
+  ],
+  "properties": {
+    "fromMetadata": {
+      "description": "FromMetadata sources the limit value from per-request dynamic metadata. When the referenced metadata value is present, it overrides Requests/Unit for that request; otherwise Requests/Unit are used as the default.\n\nThe referenced metadata value must be a struct containing an integer \"requests_per_unit\" property and a \"unit\" property with a value parseable to a RateLimitUnit. An upstream filter (e.g. ext_proc) is responsible for writing this struct into dynamic metadata.\n\nOnly supported for Global Rate Limits.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitValueMetadata"
+    },
+    "requests": {
+      "description": "Requests is the number of requests (or cost units, when used with cost-based rate limiting) allowed per Unit.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,28 @@
+{
+  "description": "RetentionFilter defines per-series retention based on a label filter. Requires enterprise license. See https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#retention-filters",
+  "type": "object",
+  "required": [
+    "filter",
+    "retention"
+  ],
+  "properties": {
+    "filter": {
+      "description": "Filter is a MetricsQL label filter for matching time series. Example: '{env=\"dev\"}'",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "retention": {
+      "description": "Retention is the retention period for matching time series. Must not exceed the global retentionPeriod. Example: \"3d\", \"1w\"",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

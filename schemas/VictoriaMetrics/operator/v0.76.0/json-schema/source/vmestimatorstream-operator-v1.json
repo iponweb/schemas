@@ -1,0 +1,96 @@
+{
+  "description": "VMEstimatorStream defines cardinality estimation stream See https://docs.victoriametrics.com/victoriametrics/vmestimator/#configuration",
+  "type": "object",
+  "properties": {
+    "buckets": {
+      "description": "Buckets defines number of shards used to reduce lock contention during parallel ingestion. Defaults to min(64, 2*availableCPUs).",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "calculate_churn": {
+      "description": "CalculateChurn enables cardinality_churn_ratio metric, which measures how quickly the series set changes.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "filter": {
+      "description": "Filter defines MetricsQL series selector used to pre-filter time series before counting, e.g. '{job=\"api\",env!~\"dev|staging\"}'.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "group_by": {
+      "description": "GroupBy defines label names used to split the cardinality estimate into per-combination groups. The special pseudo-label \"__label__\" estimates the number of unique values per label name. Omit it for a single global estimate across all series.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "group_limit": {
+      "description": "GroupLimit defines maximum number of distinct groups to track. Excess groups are counted in a single shared \"rejected\" sketch. Defaults to 10000.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "hll_precision": {
+      "description": "HLLPrecision defines HyperLogLog precision, which determines estimation error and memory usage. Defaults to 14.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "hll_sparse": {
+      "description": "HLLSparse defines whether to use the sparse HyperLogLog representation for low-cardinality groups. Defaults to true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "interval": {
+      "description": "Interval defines the measurement window: how long unique series are retained before the HLL sketch resets. Increases are always reflected immediately, interval only controls how fast the estimate drops after previously seen series disappear. Defaults to 5m.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "labels": {
+      "description": "Labels defines static labels attached to every output metric produced by this stream.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "min_cardinality": {
+      "description": "MinCardinality suppresses group-by cardinality estimates below defined value.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

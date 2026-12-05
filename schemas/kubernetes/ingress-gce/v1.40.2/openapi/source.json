@@ -377,6 +377,420 @@
         }
       }
     },
+    "com.google.cloud.v1beta1.BackendConfig": {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/com.google.cloud.v1beta1.BackendConfigSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/com.google.cloud.v1beta1.BackendConfigStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.google.com",
+          "kind": "BackendConfig",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "com.google.cloud.v1beta1.BackendConfigSpec": {
+      "description": "BackendConfigSpec is the spec for a BackendConfig resource",
+      "type": "object",
+      "properties": {
+        "cdn": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.CDNConfig"
+        },
+        "connectionDraining": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.ConnectionDrainingConfig"
+        },
+        "customRequestHeaders": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.CustomRequestHeadersConfig"
+        },
+        "healthCheck": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.HealthCheckConfig"
+        },
+        "iap": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.IAPConfig"
+        },
+        "securityPolicy": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.SecurityPolicyConfig"
+        },
+        "sessionAffinity": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.SessionAffinityConfig"
+        },
+        "timeoutSec": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.BackendConfigStatus": {
+      "description": "BackendConfigStatus is the status for a BackendConfig resource",
+      "type": "object"
+    },
+    "com.google.cloud.v1beta1.CDNConfig": {
+      "description": "CDNConfig contains configuration for CDN-enabled backends.",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "cachePolicy": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.CacheKeyPolicy"
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.CacheKeyPolicy": {
+      "description": "CacheKeyPolicy contains configuration for how requests to a CDN-enabled backend are cached.",
+      "type": "object",
+      "properties": {
+        "includeHost": {
+          "description": "If true, requests to different hosts will be cached separately.",
+          "type": "boolean"
+        },
+        "includeProtocol": {
+          "description": "If true, http and https requests will be cached separately.",
+          "type": "boolean"
+        },
+        "includeQueryString": {
+          "description": "If true, query string parameters are included in the cache key according to QueryStringBlacklist and QueryStringWhitelist. If neither is set, the entire query string is included and if false the entire query string is excluded.",
+          "type": "boolean"
+        },
+        "queryStringBlacklist": {
+          "description": "Names of query strint parameters to exclude from cache keys. All other parameters are included. Either specify QueryStringBlacklist or QueryStringWhitelist, but not both.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "queryStringWhitelist": {
+          "description": "Names of query string parameters to include in cache keys. All other parameters are excluded. Either specify QueryStringBlacklist or QueryStringWhitelist, but not both.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.ConnectionDrainingConfig": {
+      "description": "ConnectionDrainingConfig contains configuration for connection draining. For now the draining timeout. May manage more settings in the future.",
+      "type": "object",
+      "properties": {
+        "drainingTimeoutSec": {
+          "description": "Draining timeout in seconds.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.CustomRequestHeadersConfig": {
+      "description": "CustomRequestHeadersConfig contains configuration for custom request headers",
+      "type": "object",
+      "properties": {
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.HealthCheckConfig": {
+      "description": "HealthCheckConfig contains configuration for the health check.",
+      "type": "object",
+      "properties": {
+        "checkIntervalSec": {
+          "description": "CheckIntervalSec is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "healthyThreshold": {
+          "description": "HealthyThreshold is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "port": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "requestPath": {
+          "description": "RequestPath is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "string"
+        },
+        "timeoutSec": {
+          "description": "TimeoutSec is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "type": {
+          "description": "Type is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "string"
+        },
+        "unhealthyThreshold": {
+          "description": "UnhealthyThreshold is a health check parameter. See https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.IAPConfig": {
+      "description": "IAPConfig contains configuration for IAP-enabled backends.",
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "oauthclientCredentials": {
+          "$ref": "#/definitions/com.google.cloud.v1beta1.OAuthClientCredentials"
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.OAuthClientCredentials": {
+      "description": "OAuthClientCredentials contains credentials for a single IAP-enabled backend.",
+      "type": "object",
+      "required": [
+        "secretName"
+      ],
+      "properties": {
+        "clientID": {
+          "description": "Direct reference to OAuth client id.",
+          "type": "string"
+        },
+        "clientSecret": {
+          "description": "Direct reference to OAuth client secret.",
+          "type": "string"
+        },
+        "secretName": {
+          "description": "The name of a k8s secret which stores the OAuth client id \u0026 secret.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.SecurityPolicyConfig": {
+      "description": "SecurityPolicyConfig contains configuration for CloudArmor-enabled backends. If not specified, the controller will not reconcile the security policy configuration. In other words, users can make changes in GCE without the controller overwriting them.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "Name of the security policy that should be associated. If set to empty, the existing security policy on the backend will be removed.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "com.google.cloud.v1beta1.SessionAffinityConfig": {
+      "description": "SessionAffinityConfig contains configuration for stickiness parameters.",
+      "type": "object",
+      "properties": {
+        "affinityCookieTtlSec": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "affinityType": {
+          "type": "string"
+        }
+      }
+    },
+    "io.gke.cloud.v1.PrincipalInfo": {
+      "description": "PrincipalInfo defines the identity associated with a ProviderConfig (usually Cluster or Tenant), This information is sourced from the corresponding Tenant CR or the cluster configuration.",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "A unique and stable identifier for the principal. Usecases include: adding tags to the metrics and logs, naming GCP resources.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.cloud.v1.ProviderConfig": {
+      "description": "ProviderConfig is the Schema for the ProviderConfig resource in the Multi-Project cluster.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.cloud.v1.ProviderConfigSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.cloud.v1.ProviderConfigStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "cloud.gke.io",
+          "kind": "ProviderConfig",
+          "version": "v1"
+        }
+      ]
+    },
+    "io.gke.cloud.v1.ProviderConfigSecondaryRange": {
+      "description": "ProviderConfigSecondaryRange describes the configuration of a SecondaryRange.",
+      "type": "object",
+      "required": [
+        "name",
+        "cidr"
+      ],
+      "properties": {
+        "cidr": {
+          "description": "The secondary IP range in CIDR notation (e.g.,`10.0.0.0/16`).",
+          "type": "string",
+          "default": ""
+        },
+        "name": {
+          "description": "The name of the secondary range.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.cloud.v1.ProviderConfigSpec": {
+      "description": "ProviderConfigSpec defines the desired state of ProviderConfig.",
+      "type": "object",
+      "required": [
+        "projectNumber",
+        "projectID",
+        "pscConnectionID",
+        "networkConfig",
+        "principalInfo"
+      ],
+      "properties": {
+        "networkConfig": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.cloud.v1.ProviderNetworkConfig"
+        },
+        "principalInfo": {
+          "description": "PrincipalInfo contains information about the principal entity associated with this configuration. This field is optional.",
+          "$ref": "#/definitions/io.gke.cloud.v1.PrincipalInfo"
+        },
+        "projectID": {
+          "description": "ProjectID is the GCP Project ID.",
+          "type": "string",
+          "default": ""
+        },
+        "projectNumber": {
+          "description": "ProjectNumber is the GCP project number.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "pscConnectionID": {
+          "description": "PSC connection ID of the PSC endpoint.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        }
+      }
+    },
+    "io.gke.cloud.v1.ProviderConfigStatus": {
+      "description": "ProviderConfigStatus defines the current state of ProviderConfig.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions describe the current conditions of the ProviderConfig.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
+    "io.gke.cloud.v1.ProviderConfigSubnetInfo": {
+      "description": "ProviderConfigSubnetInfo defines the subnet configuration.",
+      "type": "object",
+      "required": [
+        "subnetwork",
+        "cidr",
+        "podRanges"
+      ],
+      "properties": {
+        "cidr": {
+          "description": "The primary IP range of the subnet in CIDR notation (e.g.,`10.0.0.0/16`).",
+          "type": "string",
+          "default": ""
+        },
+        "podRanges": {
+          "description": "PodRanges contains the Pod CIDR ranges that are part of this Subnet.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.cloud.v1.ProviderConfigSecondaryRange"
+          }
+        },
+        "subnetwork": {
+          "description": "Subnetwork is the name of the subnetwork in the format projects/{project}/regions/{region}/subnetworks/{subnet}.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.cloud.v1.ProviderNetworkConfig": {
+      "description": "ProviderNetworkConfig specifies the network configuration for the provider config.",
+      "type": "object",
+      "required": [
+        "subnetInfo"
+      ],
+      "properties": {
+        "network": {
+          "description": "The network where the provider config is to be created.",
+          "type": "string"
+        },
+        "subnetInfo": {
+          "description": "The default subnetwork where the provider config is to be created.",
+          "default": {},
+          "$ref": "#/definitions/io.gke.cloud.v1.ProviderConfigSubnetInfo"
+        }
+      }
+    },
     "io.gke.networking.v1.ConsumerForwardingRule": {
       "description": "ConsumerForwardingRule is a reference to the PSC consumer forwarding rule",
       "type": "object",
@@ -424,6 +838,95 @@
         "project": {
           "description": "Project is the project id or number for the project to set the limit for.",
           "type": "string"
+        }
+      }
+    },
+    "io.gke.networking.v1.L4LBConfig": {
+      "description": "L4LBConfig is the Schema for the l4lbconfigs API",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.L4LBConfigSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.L4LBConfigStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "L4LBConfig",
+          "version": "v1"
+        }
+      ]
+    },
+    "io.gke.networking.v1.L4LBConfigSpec": {
+      "description": "L4LBConfigSpec defines the desired state of L4LBConfig",
+      "type": "object",
+      "properties": {
+        "logging": {
+          "description": "Logging defines the telemetry and flow logging configuration for the L4 Load Balancer.",
+          "$ref": "#/definitions/io.gke.networking.v1.LoggingConfig",
+          "x-kubernetes-validations": [
+            {
+              "message": "optionalFields can only be set when optionalMode is 'CUSTOM', and must be set when optionalMode is 'CUSTOM'",
+              "rule": "(has(self.optionalMode) \u0026\u0026 self.optionalMode == 'CUSTOM' \u0026\u0026 has(self.optionalFields) \u0026\u0026 size(self.optionalFields) \u003e 0) || ((!has(self.optionalMode) || self.optionalMode != 'CUSTOM') \u0026\u0026 (!has(self.optionalFields) || size(self.optionalFields) == 0))"
+            }
+          ]
+        }
+      }
+    },
+    "io.gke.networking.v1.L4LBConfigStatus": {
+      "description": "L4LBConfigStatus defines the observed state of L4LBConfig",
+      "type": "object"
+    },
+    "io.gke.networking.v1.LoggingConfig": {
+      "description": "LoggingConfig defines the parameters for LB logging.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Enabled allows toggling of Cloud Logging.",
+          "type": "boolean",
+          "default": false
+        },
+        "optionalFields": {
+          "description": "OptionalFields is a list of additional metadata fields to include. Only valid when optionalMode is set to 'CUSTOM'.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "set"
+        },
+        "optionalMode": {
+          "description": "OptionalMode defines which metadata fields to include in the logs. Options: INCLUDE_ALL_OPTIONAL, EXCLUDE_ALL_OPTIONAL, CUSTOM.\n\nPossible enum values:\n - `\"CUSTOM\"`\n - `\"EXCLUDE_ALL_OPTIONAL\"`\n - `\"INCLUDE_ALL_OPTIONAL\"`",
+          "type": "string",
+          "enum": [
+            "CUSTOM",
+            "EXCLUDE_ALL_OPTIONAL",
+            "INCLUDE_ALL_OPTIONAL"
+          ]
+        },
+        "sampleRate": {
+          "description": "SampleRate is the percentage of flows to log, from 0 to 1000000. 1000000 means 100% of packets are logged.",
+          "type": "integer",
+          "format": "int32",
+          "maximum": 1000000,
+          "minimum": 0
         }
       }
     },
@@ -542,6 +1045,242 @@
         }
       }
     },
+    "io.gke.networking.v1alpha1.Condition": {
+      "type": "object",
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime",
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "lastTransitionTime": {
+          "description": "Last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "description": "A human readable message indicating details about the transition. This field may be empty.",
+          "type": "string",
+          "default": ""
+        },
+        "observedGeneration": {
+          "description": "If set, this represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.condition[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "description": "The reason for the condition's last transition in CamelCase. The specific API may choose whether or not this field is considered a guaranteed API. This field may not be empty.",
+          "type": "string",
+          "default": ""
+        },
+        "status": {
+          "description": "Status of the condition, one of True, False, Unknown.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "Type of condition in CamelCase or in foo.example.com/CamelCase. Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be useful (see .node.status.conditions), the ability to deconflict is important.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.networking.v1alpha1.ExternalWorkloadAddress": {
+      "description": "ExternalWorkloadAddress represents an address used by an ExternalWorkload",
+      "type": "object",
+      "required": [
+        "address",
+        "addressType"
+      ],
+      "properties": {
+        "address": {
+          "description": "Address is the address of the workload exposed to the cluster.",
+          "type": "string",
+          "default": ""
+        },
+        "addressType": {
+          "description": "AddressType specifies the address type of the external workload.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.networking.v1alpha1.Workload": {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1alpha1.WorkloadSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1alpha1.WorkloadStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "Workload",
+          "version": "v1alpha1"
+        }
+      ]
+    },
+    "io.gke.networking.v1alpha1.WorkloadSpec": {
+      "description": "WorkloadSpec is the spec for a Workload resource",
+      "type": "object",
+      "required": [
+        "enableHeartbeat",
+        "enablePing",
+        "addresses"
+      ],
+      "properties": {
+        "addresses": {
+          "description": "Addresses specifies the addresses that can be used to access the workload from the cluster.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1alpha1.ExternalWorkloadAddress"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "enableHeartbeat": {
+          "description": "EnableHeartbeat indicates whether Heartbeat condition is enabled on this ExternalWorkload.",
+          "type": "boolean",
+          "default": false
+        },
+        "enablePing": {
+          "description": "EnablePing indicates whether Ping condition is enabled on this ExternalWorkload.",
+          "type": "boolean",
+          "default": false
+        },
+        "hostname": {
+          "description": "Hostname is the hostname of this workload.",
+          "type": "string"
+        }
+      }
+    },
+    "io.gke.networking.v1alpha1.WorkloadStatus": {
+      "description": "WorkloadStatus is the status for a Workload resource",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1alpha1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.Condition": {
+      "description": "NegCondition contains details for the current condition of this NEG.",
+      "type": "object",
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime",
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "lastTransitionTime": {
+          "description": "Last time the condition transitioned from one status to another.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "description": "A human readable message indicating details about the transition. This field may be empty.",
+          "type": "string",
+          "default": ""
+        },
+        "observedGeneration": {
+          "description": "ObservedGeneration will not be set for ServiceNetworkEndpointGroup as the spec is empty.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "description": "The reason for the condition's last transition",
+          "type": "string",
+          "default": ""
+        },
+        "status": {
+          "description": "Status of the condition, one of True, False, Unknown.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "Type is the type of the condition.",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.ConsumerForwardingRule": {
+      "description": "ConsumerForwardingRule is a reference to the PSC consumer forwarding rule",
+      "type": "object",
+      "properties": {
+        "forwardingRuleURL": {
+          "description": "Forwarding rule consumer created to use ServiceAttachment",
+          "type": "string"
+        },
+        "status": {
+          "description": "Status of consumer forwarding rule",
+          "type": "string"
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.ConsumerProject": {
+      "description": "ConsumerProject is the consumer project and project level configuration",
+      "type": "object",
+      "required": [
+        "project"
+      ],
+      "properties": {
+        "connectionLimit": {
+          "description": "ConnectionLimit is the connection limit for this Consumer project",
+          "type": "integer",
+          "format": "int64"
+        },
+        "forceSendFields": {
+          "description": "ForceSendFields is a list of field names (e.g. \"ConnectionLimit\") to unconditionally include in API requests. By default, fields with empty values are omitted from API requests. However, any non-pointer, non-interface field appearing in ForceSendFields will be sent to the server regardless of whether the field is empty or not. This may be used to include empty fields in Patch requests.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "nullFields": {
+          "description": "NullFields is a list of field names (e.g. \"ConnectionLimit\") to include in API requests with the JSON null value. By default, fields with empty values are omitted from API requests. However, any field with an empty value appearing in NullFields will be sent to the server as null. It is an error if a field in this list has a non-empty value. This may be used to include null fields in Patch requests.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "project": {
+          "description": "Project is the project id or number for the project to set the limit for.",
+          "type": "string"
+        }
+      }
+    },
     "io.gke.networking.v1beta1.FrontendConfig": {
       "type": "object",
       "properties": {
@@ -607,6 +1346,220 @@
         }
       }
     },
+    "io.gke.networking.v1beta1.NegObjectReference": {
+      "description": "NegObjectReference is the object reference to the NEG resource in GCE",
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "description": "The unique identifier for the NEG resource in GCE API.",
+          "type": "string",
+          "default": ""
+        },
+        "networkEndpointType": {
+          "description": "NetworkEndpointType: Type of network endpoints in this network endpoint group.",
+          "type": "string"
+        },
+        "selfLink": {
+          "description": "SelfLink is the GCE Server-defined fully-qualified URL for the GCE NEG resource",
+          "type": "string"
+        },
+        "state": {
+          "description": "Current condition of this network endpoint group. If state is empty, it should be considered the ACTIVE state.",
+          "type": "string"
+        },
+        "subnetURL": {
+          "description": "URL of the subnetwork to which all network endpoints in the NEG belong.",
+          "type": "string"
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.ServiceAttachment": {
+      "description": "ServiceAttachment represents a Service Attachment associated with a service/ingress/gateway class",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1beta1.ServiceAttachmentSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1beta1.ServiceAttachmentStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "ServiceAttachment",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "io.gke.networking.v1beta1.ServiceAttachmentSpec": {
+      "description": "ServiceAttachmentSpec is the spec for a ServiceAttachment resource",
+      "type": "object",
+      "required": [
+        "connectionPreference",
+        "natSubnets",
+        "resourceRef"
+      ],
+      "properties": {
+        "connectionPreference": {
+          "description": "ConnectionPreference determines how consumers are accepted.",
+          "type": "string"
+        },
+        "consumerAllowList": {
+          "description": "ConsumerAllowList is list of consumer projects that should be allow listed for this ServiceAttachment",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1beta1.ConsumerProject"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "consumerRejectList": {
+          "description": "ConsumerRejectList is the list of Consumer Project IDs or Numbers that should be rejected for this ServiceAttachment",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "natSubnets": {
+          "description": "NATSubnets contains the list of subnet names for PSC or nat subnet resource urls",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "proxyProtocol": {
+          "description": "ProxyProtocol when set will expose client information TCP/IP information",
+          "type": "boolean"
+        },
+        "reconcileConnections": {
+          "description": "ReconcileConnections allows users to control whether changes to consumer accept/reject lists affect existing PENDING PSC endpoints only (when disabled) or existing ACCEPTED/REJECTED PSC endpoints as well (when enabled)",
+          "type": "boolean"
+        },
+        "resourceRef": {
+          "description": "ResourceRef is the reference to the K8s resource that created the forwarding rule Only Services can be used as a reference",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.ServiceAttachmentStatus": {
+      "description": "ServiceAttachmentStatus is the status for a ServiceAttachment resource",
+      "type": "object",
+      "properties": {
+        "consumerForwardingRules": {
+          "description": "Consumer Forwarding Rules using ts Service Attachment",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1beta1.ConsumerForwardingRule"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "forwardingRuleURL": {
+          "description": "ForwardingRuleURL is the URL to the GCE Forwarding Rule resource the Service Attachment points to",
+          "type": "string"
+        },
+        "lastModifiedTimestamp": {
+          "description": "LastModifiedTimestamp tracks last time Status was updated",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "serviceAttachmentURL": {
+          "description": "ServiceAttachmentURL is the URL for the GCE Service Attachment resource",
+          "type": "string"
+        }
+      }
+    },
+    "io.gke.networking.v1beta1.ServiceNetworkEndpointGroup": {
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1beta1.ServiceNetworkEndpointGroupSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1beta1.ServiceNetworkEndpointGroupStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "ServiceNetworkEndpointGroup",
+          "version": "v1beta1"
+        }
+      ]
+    },
+    "io.gke.networking.v1beta1.ServiceNetworkEndpointGroupSpec": {
+      "description": "ServiceNetworkEndpointGroupSpec is the spec for a ServiceNetworkEndpointGroup resource",
+      "type": "object"
+    },
+    "io.gke.networking.v1beta1.ServiceNetworkEndpointGroupStatus": {
+      "description": "ServiceNetworkEndpointGroupStatus is the status for a ServiceNetworkEndpointGroup resource",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Last time the NEG syncer syncs associated NEGs.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1beta1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "lastSyncTime": {
+          "description": "Last time the NEG syncer syncs associated NEGs.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "networkEndpointGroups": {
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1beta1.NegObjectReference"
+          },
+          "x-kubernetes-list-map-keys": [
+            "id"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
     "io.k8s.api.core.v1.TypedLocalObjectReference": {
       "description": "TypedLocalObjectReference contains enough information to let you locate the typed referenced object inside the same namespace.",
       "type": "object",
@@ -631,6 +1584,48 @@
         }
       },
       "x-kubernetes-map-type": "atomic"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Condition": {
+      "description": "Condition contains details for one aspect of the current state of this API Resource.",
+      "type": "object",
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime",
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "lastTransitionTime": {
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "type": "string",
+          "default": ""
+        },
+        "observedGeneration": {
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "type": "string",
+          "default": ""
+        },
+        "status": {
+          "description": "status of the condition, one of True, False, Unknown.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "type": "string",
+          "default": ""
+        }
+      }
     },
     "io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1": {
       "description": "FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.\n\nEach key is either a '.' representing the field itself, and will always map to an empty set, or a string representing a sub-field or item. The string will follow one of these four formats: 'f:\u003cname\u003e', where \u003cname\u003e is the name of a field in a struct, or key in a map 'v:\u003cvalue\u003e', where \u003cvalue\u003e is the exact json formatted value of a list item 'i:\u003cindex\u003e', where \u003cindex\u003e is position of a item in a list 'k:\u003ckeys\u003e', where \u003ckeys\u003e is a map of  a list item's key fields to their unique values If a key maps to an empty Fields value, the field that key represents is part of the set.\n\nThe exact format is defined in sigs.k8s.io/structured-merge-diff",

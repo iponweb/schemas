@@ -1,0 +1,36 @@
+{
+  "description": "EnvoyProxyProvider defines the desired state of a resource provider.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "host": {
+      "description": "Host provides runtime deployment of the data plane as a child process on the host environment. If unspecified and type is \"Host\", default settings for the custom provider are applied.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyHostProvider"
+    },
+    "kubernetes": {
+      "description": "Kubernetes defines the desired state of the Kubernetes resource provider. Kubernetes provides infrastructure resources for running the data plane, e.g. Envoy proxy. If unspecified and type is \"Kubernetes\", default settings for managed Kubernetes resources are applied.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyKubernetesProvider"
+    },
+    "type": {
+      "description": "Type is the type of resource provider to use. A resource provider provides infrastructure resources for running the data plane, e.g. Envoy proxy, and optional auxiliary control planes. Supported types are \"Kubernetes\"and \"Host\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "host": "Host",
+        "kubernetes": "Kubernetes"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

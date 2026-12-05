@@ -1,0 +1,23 @@
+{
+  "description": "ConfigMapEnvSource selects a ConfigMap to populate the environment variables with.\n\nThe contents of the target ConfigMap's Data field will represent the key-value pairs as environment variables. Keys in the BinaryData field are not currently propagated to container env vars.",
+  "type": "object",
+  "required": [
+    "LocalObjectReference"
+  ],
+  "properties": {
+    "LocalObjectReference": {
+      "description": "The ConfigMap to select from.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.LocalObjectReference"
+    },
+    "optional": {
+      "description": "Specify whether the ConfigMap must be defined",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

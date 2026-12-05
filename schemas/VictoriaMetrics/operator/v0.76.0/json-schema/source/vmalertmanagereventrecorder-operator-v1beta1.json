@@ -1,0 +1,48 @@
+{
+  "description": "VMAlertmanagerEventRecorder defines the event_recorder config section of Alertmanager, which records notification pipeline events to one or more outputs. Every recorded event is fanned out to every configured output across all output kinds. One of fileOutputs, webhookOutputs, kafkaOutputs or stdoutOutput must be defined.",
+  "type": "object",
+  "properties": {
+    "fileOutputs": {
+      "description": "FileOutputs defines JSONL file outputs to append recorded events to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMAlertmanagerEventRecorderFileOutput"
+      }
+    },
+    "kafkaOutputs": {
+      "description": "KafkaOutputs defines Kafka outputs to produce recorded events to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMAlertmanagerEventRecorderKafkaOutput"
+      }
+    },
+    "stdoutOutput": {
+      "description": "StdoutOutput enables writing recorded events as newline-delimited JSON to stdout. This is the recommended output for container deployments, where stdout is captured by the runtime log driver.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "webhookOutputs": {
+      "description": "WebhookOutputs defines HTTP webhook outputs to POST recorded events to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMAlertmanagerEventRecorderWebhookOutput"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

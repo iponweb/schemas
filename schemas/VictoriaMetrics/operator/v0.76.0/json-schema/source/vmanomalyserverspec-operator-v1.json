@@ -1,0 +1,55 @@
+{
+  "description": "VMAnomalyServerSpec defines HTTP server configuration for VMAnomaly See docs: https://docs.victoriametrics.com/anomaly-detection/components/server/",
+  "type": "object",
+  "properties": {
+    "addr": {
+      "description": "Addr defines IP address to listen on",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maxConcurrentTasks": {
+      "description": "MaxConcurrentTasks defines maximum number of concurrent anomaly detection tasks",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "pathPrefix": {
+      "description": "PathPrefix defines optional URL path prefix for all HTTP routes If set to 'my-app' or '/my-app', routes will be served under '/my-app/...'",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "port": {
+      "description": "Port defines port to listen on",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tlsConfig": {
+      "description": "TLSConfig enables HTTPS for the anomaly UI and API. cert and keySecret (or certFile and keyFile) define the server certificate. If ca or caFile is set, clients must present a certificate signed by this CA (mTLS). insecureSkipVerify and serverName are not supported. Probes and metrics scraping use the separate monitoring.pull port, which must differ from the server port.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    },
+    "uiDefaultState": {
+      "description": "UIDefaultState defines default query state for anomaly UI",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "useReaderConnectionSettings": {
+      "description": "UseReaderConnectionSettings when set to true, anomaly UI reuses connection settings (credentials, TLS, etc.) from the reader configuration to connect to datasources",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

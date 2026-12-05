@@ -1,0 +1,35 @@
+{
+  "description": "VLDistributedZoneCommon defines items, that are common for all zones",
+  "type": "object",
+  "properties": {
+    "readyTimeout": {
+      "description": "ReadyTimeout is the readiness timeout for each zone update.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    },
+    "remoteWrite": {
+      "description": "RemoteWrite defines VLAgent remote write settings for given zone",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VLDistributedZoneRemoteWriteSpec"
+    },
+    "updatePause": {
+      "description": "UpdatePause is the time the operator should wait between zone updates to ensure a smooth transition.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    },
+    "vlagent": {
+      "description": "VLAgent defines VLAgent to balance incoming traffic between VLClusters.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VLDistributedZoneAgent"
+    },
+    "vlcluster": {
+      "description": "VLCluster defines VictoriaLogs cluster database",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VLDistributedZoneCluster"
+    },
+    "vlsingle": {
+      "description": "VLSingle defines VictoriaLogs single-node database.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VLDistributedZoneSingle"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

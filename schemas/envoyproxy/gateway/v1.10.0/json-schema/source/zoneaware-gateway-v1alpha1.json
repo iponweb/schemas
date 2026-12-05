@@ -1,0 +1,27 @@
+{
+  "description": "ZoneAware defines the configuration related to the distribution of requests between locality zones.",
+  "type": "object",
+  "properties": {
+    "preferLocal": {
+      "description": "PreferLocalZone configures zone-aware routing to prefer sending traffic to the local locality zone.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PreferLocalZone"
+    },
+    "weightedZones": {
+      "description": "WeightedZones configures weight-based traffic distribution across locality zones. Traffic is distributed proportionally based on the sum of all zone weights.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WeightedZoneConfig"
+      },
+      "x-kubernetes-list-map-keys": [
+        "zone"
+      ],
+      "x-kubernetes-list-type": "map"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

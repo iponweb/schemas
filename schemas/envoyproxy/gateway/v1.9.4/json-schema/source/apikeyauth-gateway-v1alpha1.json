@@ -1,0 +1,47 @@
+{
+  "description": "APIKeyAuth defines the configuration for the API Key Authentication.",
+  "type": "object",
+  "required": [
+    "credentialRefs",
+    "extractFrom"
+  ],
+  "properties": {
+    "credentialRefs": {
+      "description": "CredentialRefs is the Kubernetes secret which contains the API keys. This is an Opaque secret. Each API key is stored in the key representing the client id. If the secrets have a key for a duplicated client, the first one will be used.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+      }
+    },
+    "extractFrom": {
+      "description": "ExtractFrom is where to fetch the key from the coming request. The value from the first source that has a key will be used.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtractFrom"
+      }
+    },
+    "forwardClientIDHeader": {
+      "description": "ForwardClientIDHeader is the name of the header to forward the client identity to the backend service. The header will be added to the request with the client id as the value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sanitize": {
+      "description": "Sanitize indicates whether to remove the API key from the request before forwarding it to the backend service.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

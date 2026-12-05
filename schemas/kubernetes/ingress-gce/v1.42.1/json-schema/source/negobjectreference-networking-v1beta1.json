@@ -1,0 +1,47 @@
+{
+  "description": "NegObjectReference is the object reference to the NEG resource in GCE",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "description": "The unique identifier for the NEG resource in GCE API.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "networkEndpointType": {
+      "description": "NetworkEndpointType: Type of network endpoints in this network endpoint group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "selfLink": {
+      "description": "SelfLink is the GCE Server-defined fully-qualified URL for the GCE NEG resource",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "description": "Current condition of this network endpoint group. If state is empty, it should be considered the ACTIVE state.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subnetURL": {
+      "description": "URL of the subnetwork to which all network endpoints in the NEG belong.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

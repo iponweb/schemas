@@ -1,0 +1,82 @@
+{
+  "description": "DockerSDConfig configurations allows retrieving scrape targets from Docker Engine. See [here](https://docs.victoriametrics.com/victoriametrics/sd_configs/#docker_sd_configs)",
+  "type": "object",
+  "properties": {
+    "authorization": {
+      "description": "Authorization header to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.Authorization"
+    },
+    "basicAuth": {
+      "description": "BasicAuth information to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "filters": {
+      "description": "Filters are optional filters to limit the discovery process to a subset of available resources.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.DockerFilter"
+      }
+    },
+    "followRedirects": {
+      "description": "Configure whether HTTP requests follow HTTP 3xx redirects.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "host": {
+      "description": "Host to connect to the Docker daemon. Defaults to unix:///var/run/docker.sock.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hostNetworkingHost": {
+      "description": "HostNetworkingHost is used when containers are in host networking mode.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "matchFirstNetwork": {
+      "description": "MatchFirstNetwork controls whether to match the first network if there are multiple networks.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 defines auth configuration",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.OAuth2"
+    },
+    "port": {
+      "description": "Port to scrape metrics from, when containers expose multiple ports.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "proxyURL": {
+      "description": "ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proxy_client_config": {
+      "description": "ProxyClientConfig configures proxy auth settings for scraping See [feature description](https://docs.victoriametrics.com/victoriametrics/vmagent/#scraping-targets-via-a-proxy)",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.ProxyClientConfig"
+    },
+    "tlsConfig": {
+      "description": "TLS configuration to use on every scrape request",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

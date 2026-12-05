@@ -1,0 +1,85 @@
+{
+  "description": "VultrSDConfig configurations allows retrieving scrape targets from Vultr instances. See [here](https://docs.victoriametrics.com/victoriametrics/sd_configs/#vultr_sd_configs)",
+  "type": "object",
+  "properties": {
+    "authorization": {
+      "description": "Authorization header to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.Authorization"
+    },
+    "basicAuth": {
+      "description": "BasicAuth information to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "firewallGroupID": {
+      "description": "FirewallGroupID is an optional query arguments to filter instances by firewall group id.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "followRedirects": {
+      "description": "Configure whether HTTP requests follow HTTP 3xx redirects.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "hostname": {
+      "description": "Hostname is an optional query arguments to filter instances by hostname.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "label": {
+      "description": "Label is an optional query arguments to filter instances by label.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mainIP": {
+      "description": "MainIP is an optional query arguments to filter instances by main ip address.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 defines auth configuration",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.OAuth2"
+    },
+    "port": {
+      "description": "Port is an optional port to scrape metrics from.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "proxyURL": {
+      "description": "ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proxy_client_config": {
+      "description": "ProxyClientConfig configures proxy auth settings for scraping See [feature description](https://docs.victoriametrics.com/victoriametrics/vmagent/#scraping-targets-via-a-proxy)",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.ProxyClientConfig"
+    },
+    "region": {
+      "description": "Region is an optional query arguments to filter instances by region id.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tlsConfig": {
+      "description": "TLS configuration to use on every scrape request",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

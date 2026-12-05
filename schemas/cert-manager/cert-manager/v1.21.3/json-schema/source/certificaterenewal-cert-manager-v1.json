@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "policy": {
+      "description": "`policy` must be one of `Disabled`, `RenewBefore`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "windows": {
+      "description": "`windows` mentions the behavior of when the renewal must happen.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.cert-manager.v1.CertificateRenewalWindows"
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

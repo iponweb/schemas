@@ -1,0 +1,30 @@
+{
+  "description": "EmbeddedNetworkPolicy defines configuration for a NetworkPolicy protecting pods owned by the CR.",
+  "type": "object",
+  "properties": {
+    "egress": {
+      "description": "Egress defines the list of egress rules applied to pods selected by this CR.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.networking.v1.NetworkPolicyEgressRule"
+      }
+    },
+    "ingress": {
+      "description": "Ingress defines the list of ingress rules applied to pods selected by this CR. Each rule allows traffic which matches both the from and ports sections.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.networking.v1.NetworkPolicyIngressRule"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

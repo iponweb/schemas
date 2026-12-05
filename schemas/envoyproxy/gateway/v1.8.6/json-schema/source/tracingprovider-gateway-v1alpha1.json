@@ -1,0 +1,68 @@
+{
+  "description": "TracingProvider defines the tracing provider configuration.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references a Kubernetes object that represents the backend server to which the authorization request will be sent.\n\nDeprecated: Use BackendRefs instead.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendRefs": {
+      "description": "BackendRefs references a Kubernetes object that represents the backend server to which the authorization request will be sent.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+      }
+    },
+    "backendSettings": {
+      "description": "BackendSettings holds configuration for managing the connection to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClusterSettings"
+    },
+    "host": {
+      "description": "Host define the provider service hostname.\n\nDeprecated: Use BackendRefs instead.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "openTelemetry": {
+      "description": "OpenTelemetry defines the OpenTelemetry tracing provider configuration",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OpenTelemetryTracingProvider"
+    },
+    "port": {
+      "description": "Port defines the port the provider service is exposed on.\n\nDeprecated: Use BackendRefs instead.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "serviceName": {
+      "description": "ServiceName defines the service name to use in tracing configuration. If not set, Envoy Gateway will use a default service name set as \"name.namespace\" (e.g., \"my-gateway.default\"). Note: This field is only supported for OpenTelemetry and Datadog tracing providers. For Zipkin, the service name in traces is always derived from the Envoy --service-cluster flag (typically \"namespace/name\" format). Setting this field has no effect for Zipkin.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines the tracing provider type.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "zipkin": {
+      "description": "Zipkin defines the Zipkin tracing provider configuration",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZipkinTracingProvider"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

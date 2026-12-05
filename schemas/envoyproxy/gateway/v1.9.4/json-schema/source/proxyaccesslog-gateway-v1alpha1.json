@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "disable": {
+      "description": "Disable disables access logging for managed proxies if set to true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "settings": {
+      "description": "Settings defines accesslog settings for managed proxies. If unspecified, will send default format to stdout.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLogSetting"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

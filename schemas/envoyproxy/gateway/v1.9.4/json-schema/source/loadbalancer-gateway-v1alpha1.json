@@ -1,0 +1,56 @@
+{
+  "description": "LoadBalancer defines the load balancer policy to be applied.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "backendUtilization": {
+      "description": "BackendUtilization defines the configuration when the load balancer type is set to BackendUtilization.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendUtilization"
+    },
+    "consistentHash": {
+      "description": "ConsistentHash defines the configuration when the load balancer type is set to ConsistentHash",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ConsistentHash"
+    },
+    "dynamicModule": {
+      "description": "DynamicModule defines the configuration when the load balancer type is set to DynamicModule. The referenced module must be registered in the EnvoyProxy resource's dynamicModules allowlist.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleLBPolicy"
+    },
+    "endpointOverride": {
+      "description": "EndpointOverride defines the configuration for endpoint override. When specified, the load balancer will attempt to route requests to endpoints based on the override information extracted from request headers or metadata.\n If the override endpoints are not available, the configured load balancer policy will be used as fallback.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EndpointOverride"
+    },
+    "slowStart": {
+      "description": "SlowStart defines the configuration related to the slow start load balancer policy. If set, during slow start window, traffic sent to the newly added hosts will gradually increase. Supported for RoundRobin, LeastRequest, and BackendUtilization load balancers.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SlowStart"
+    },
+    "type": {
+      "description": "Type decides the type of Load Balancer policy. Valid LoadBalancerType values are \"ConsistentHash\", \"LeastRequest\", \"Random\", \"RoundRobin\", \"BackendUtilization\", \"DynamicModule\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "zoneAware": {
+      "description": "ZoneAware defines the configuration related to the distribution of requests between locality zones.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZoneAware"
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "backendUtilization": "BackendUtilization",
+        "consistentHash": "ConsistentHash",
+        "dynamicModule": "DynamicModule",
+        "endpointOverride": "EndpointOverride",
+        "slowStart": "SlowStart",
+        "zoneAware": "ZoneAware"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

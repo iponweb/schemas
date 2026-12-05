@@ -1,0 +1,23 @@
+{
+  "description": "VMUserAccessLogFilters defines filters for vmauth per-user access log.",
+  "type": "object",
+  "properties": {
+    "skip_status_codes": {
+      "description": "SkipStatusCodes lists HTTP status codes whose responses are excluded from the access log. For example, [200, 204] suppresses logging of successful responses.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "format": "int32",
+        "default": 0
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

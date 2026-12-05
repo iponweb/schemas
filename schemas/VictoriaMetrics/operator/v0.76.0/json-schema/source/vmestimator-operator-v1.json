@@ -1,0 +1,47 @@
+{
+  "description": "VMEstimator - is a real-time cardinality estimator for metrics ingested via Prometheus remote write protocol. It can be deployed as a single node or as a cluster of storage and select nodes. See https://docs.victoriametrics.com/victoriametrics/vmestimator/",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "operator.victoriametrics.com/v1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "VMEstimator"
+      ]
+    },
+    "metadata": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.VMEstimatorSpec"
+    },
+    "status": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.VMEstimatorStatus"
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "operator.victoriametrics.com",
+      "kind": "VMEstimator",
+      "version": "v1"
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

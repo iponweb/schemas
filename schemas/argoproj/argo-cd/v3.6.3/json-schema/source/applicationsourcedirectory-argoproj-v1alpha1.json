@@ -1,0 +1,41 @@
+{
+  "description": "ApplicationSourceDirectory holds options for applications of type plain YAML or Jsonnet",
+  "type": "object",
+  "properties": {
+    "disableExtensionFilter": {
+      "description": "DisableExtensionFilter controls whether the built-in file-extension filter is skipped during manifest generation. When false (the default), only files with a .yaml, .yml, .json, or .jsonnet extension are considered as potential manifests. Set it to true to disable the filter so that files with custom extensions (e.g. *.yaml.sealed) can be matched by the include/exclude glob patterns instead.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "exclude": {
+      "description": "Exclude contains a glob pattern to match paths against that should be explicitly excluded from being used during manifest generation",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "include": {
+      "description": "Include contains a glob pattern to match paths against that should be explicitly included during manifest generation",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jsonnet": {
+      "description": "Jsonnet holds options specific to Jsonnet",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.argoproj.v1alpha1.ApplicationSourceJsonnet"
+    },
+    "recurse": {
+      "description": "Recurse specifies whether to scan a directory recursively for manifests",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

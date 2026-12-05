@@ -1,0 +1,147 @@
+{
+  "description": "OIDC defines the configuration for the OpenID Connect (OIDC) authentication.",
+  "type": "object",
+  "required": [
+    "provider",
+    "clientSecret"
+  ],
+  "properties": {
+    "clientID": {
+      "description": "The client ID to be used in the OIDC [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest).\n\nOnly one of clientID or clientIDRef must be set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clientIDRef": {
+      "description": "The Kubernetes secret which contains the client ID to be used in the [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest). Exactly one of clientID or clientIDRef must be set. This is an Opaque secret. The client ID should be stored in the key \"client-id\".\n\nOnly one of clientID or clientIDRef must be set.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    },
+    "clientSecret": {
+      "description": "The Kubernetes secret which contains the OIDC client secret to be used in the [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest).\n\nThis is an Opaque secret. The client secret should be stored in the key \"client-secret\".",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    },
+    "cookieConfig": {
+      "description": "CookieConfigs allows setting the SameSite attribute for OIDC cookies. By default, its unset.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCCookieConfig"
+    },
+    "cookieDomain": {
+      "description": "The optional domain to set the access and ID token cookies on. If not set, the cookies will default to the host of the request, not including the subdomains. If set, the cookies will be set on the specified domain and all subdomains. This means that requests to any subdomain will not require reauthentication after users log in to the parent domain.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cookieNames": {
+      "description": "The optional cookie name overrides to be used for Bearer and IdToken cookies in the [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest). If not specified, uses a randomly generated suffix",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCCookieNames"
+    },
+    "csrfTokenTTL": {
+      "description": "CSRFTokenTTL defines how long the CSRF token generated during the OAuth2 authorization flow remains valid.\n\nThis duration determines the lifetime of the CSRF cookie, which is validated against the CSRF token in the \"state\" parameter when the provider redirects back to the callback endpoint.\n\nIf omitted, Envoy Gateway defaults the token expiration to 10 minutes.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "defaultRefreshTokenTTL": {
+      "description": "DefaultRefreshTokenTTL is the default lifetime of the refresh token. This field is only used when the exp (expiration time) claim is omitted in the refresh token or the refresh token is not JWT.\n\nIf not specified, defaults to 604800s (one week). Note: this field is only applicable when the \"refreshToken\" field is set to true.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "defaultTokenTTL": {
+      "description": "DefaultTokenTTL is the default lifetime of the id token and access token. Please note that Envoy will always use the expiry time from the response of the authorization server if it is provided. This field is only used when the expiry time is not provided by the authorization.\n\nIf not specified, defaults to 0. In this case, the \"expires_in\" field in the authorization response must be set by the authorization server, or the OAuth flow will fail.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "denyRedirect": {
+      "description": "Any request that matches any of the provided matchers (with either tokens that are expired or missing tokens) will not be redirected to the OIDC Provider. This behavior can be useful for AJAX or machine requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCDenyRedirect"
+    },
+    "disableTokenEncryption": {
+      "description": "Disable token encryption. When set to true, both the access token and the ID token will be stored in plain text. This option should only be used in secure environments where token encryption is not required. Default is false (tokens are encrypted).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "forwardAccessToken": {
+      "description": "ForwardAccessToken indicates whether the Envoy should forward the access token via the Authorization header Bearer scheme to the upstream. If not specified, defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "forwardIDToken": {
+      "description": "ForwardIDToken configures forwarding of the OIDC ID token to the upstream.\n\nIf the configured header is \"Authorization\", EG forwards the ID token using the \"Bearer \" prefix. For any other header, EG forwards the raw token value. If not specified, the ID token will not be forwarded.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCTokenForwarding"
+    },
+    "logoutPath": {
+      "description": "The path to log a user out, clearing their credential cookies.\n\nIf not specified, uses a default logout path \"/logout\"",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "passThroughAuthHeader": {
+      "description": "Skips OIDC authentication when the request contains a header that will be extracted by the JWT filter. Unless explicitly stated otherwise in the extractFrom field, this will be the \"Authorization: Bearer ...\" header.\n\nThe passThroughAuthHeader option is typically used for non-browser clients that may not be able to handle OIDC redirects and wish to directly supply a token instead.\n\nIf not specified, defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "provider": {
+      "description": "The OIDC Provider configuration.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCProvider"
+    },
+    "redirectURL": {
+      "description": "The redirect URL to be used in the OIDC [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest). If not specified, uses the default redirect URI \"%REQ(x-forwarded-proto)%://%REQ(:authority)%/oauth2/callback\"",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "refreshToken": {
+      "description": "RefreshToken indicates whether the Envoy should automatically refresh the id token and access token when they expire. When set to true, the Envoy will use the refresh token to get a new id token and access token when they expire.\n\nIf not specified, defaults to true.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "resources": {
+      "description": "The OIDC resources to be used in the [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest).",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "scopes": {
+      "description": "The OIDC scopes to be used in the [Authentication Request](https://openid.net/specs/openid-connect-core-1_0.html#AuthRequest). The \"openid\" scope is always added to the list of scopes if not already specified.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

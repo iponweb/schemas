@@ -1,0 +1,20 @@
+{
+  "description": "BackendConnection allows users to configure connection-level settings of backend",
+  "type": "object",
+  "properties": {
+    "bufferLimit": {
+      "description": "BufferLimit Soft limit on size of the cluster\u2019s connections read and write buffers. BufferLimit applies to connection streaming (maybe non-streaming) channel between processes, it's in user space. If unspecified, an implementation defined default is applied (32768 bytes). For example, 20Mi, 1Gi, 256Ki etc. Note: that when the suffix is not provided, the value is interpreted as bytes.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    },
+    "preconnect": {
+      "description": "Preconnect configures proactive upstream connections to reduce latency by establishing connections before they\u2019re needed and avoiding connection establishment overhead.\n\nIf unset, Envoy will fetch connections as needed to serve in-flight requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PreconnectPolicy"
+    },
+    "socketBufferLimit": {
+      "description": "SocketBufferLimit provides configuration for the maximum buffer size in bytes for each socket to backend. SocketBufferLimit applies to socket streaming channel between TCP/IP stacks, it's in kernel space. For example, 20Mi, 1Gi, 256Ki etc. Note that when the suffix is not provided, the value is interpreted as bytes.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

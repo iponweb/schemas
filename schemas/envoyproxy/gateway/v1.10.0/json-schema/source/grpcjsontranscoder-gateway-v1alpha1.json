@@ -1,0 +1,49 @@
+{
+  "description": "GRPCJSONTranscoder defines the configuration for gRPC-JSON transcoding.",
+  "type": "object",
+  "required": [
+    "protoDescriptor"
+  ],
+  "properties": {
+    "convertGRPCStatus": {
+      "description": "ConvertGRPCStatus converts the gRPC status of an error response to the HTTP status code and a JSON body.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ignoreUnknownQueryParameters": {
+      "description": "IgnoreUnknownQueryParameters ignores the query parameters that can't be mapped to a field of the gRPC request.\n\nIf false, a request with such a parameter is not transcoded and is sent to the backend as is.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "printOptions": {
+      "description": "PrintOptions defines how the gRPC response is printed as JSON.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JSONPrintOptions"
+    },
+    "protoDescriptor": {
+      "description": "ProtoDescriptor defines where to find the protobuf descriptor set of the gRPC services.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProtoDescriptor"
+    },
+    "services": {
+      "description": "Services defines the gRPC services to transcode.\n\nIf not specified, all the services defined in the descriptor are transcoded, except the ones that come from imported files.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "set"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

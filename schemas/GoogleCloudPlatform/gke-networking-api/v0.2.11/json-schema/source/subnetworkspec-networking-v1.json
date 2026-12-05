@@ -1,0 +1,26 @@
+{
+  "description": "SubnetworkSpec is the desired configuration for the Subnetwork resource.",
+  "type": "object",
+  "required": [
+    "networkName"
+  ],
+  "properties": {
+    "gateway4": {
+      "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork. If specified, it will override the `Gateway4` field in the Network API. If not specfied, the Gateway IP will either be derived from the Network API or assigned automatically.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "networkName": {
+      "description": "NetworkName refers to a network object that this Subnetwork is connected.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

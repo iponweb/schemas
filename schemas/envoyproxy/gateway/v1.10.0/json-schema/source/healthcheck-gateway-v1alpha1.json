@@ -1,0 +1,24 @@
+{
+  "description": "HealthCheck configuration to decide which endpoints are healthy and can be used for routing.",
+  "type": "object",
+  "properties": {
+    "active": {
+      "description": "Active health check configuration",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheck"
+    },
+    "panicThreshold": {
+      "description": "When number of unhealthy endpoints for a backend reaches this threshold Envoy will disregard health status and balance across all endpoints. It's designed to prevent a situation in which host failures cascade throughout the cluster as load increases. If not set, the default value is 50%. To disable panic mode, set value to `0`.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "passive": {
+      "description": "Passive passive check configuration",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PassiveHealthCheck"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

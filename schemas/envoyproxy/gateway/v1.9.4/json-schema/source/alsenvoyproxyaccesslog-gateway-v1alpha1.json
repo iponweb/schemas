@@ -1,0 +1,49 @@
+{
+  "description": "ALSEnvoyProxyAccessLog defines the gRPC Access Log Service (ALS) sink. The service must implement the Envoy gRPC Access Log Service streaming API: https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/accesslog/v3/als.proto Access log format information is passed in the form of gRPC metadata when the stream is established.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references a Kubernetes object that represents the backend server to which the authorization request will be sent.\n\nDeprecated: Use BackendRefs instead.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendRefs": {
+      "description": "BackendRefs references a Kubernetes object that represents the backend server to which the authorization request will be sent.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+      }
+    },
+    "backendSettings": {
+      "description": "BackendSettings holds configuration for managing the connection to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClusterSettings"
+    },
+    "http": {
+      "description": "HTTP defines additional configuration specific to HTTP access logs.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ALSEnvoyProxyHTTPAccessLogConfig"
+    },
+    "logName": {
+      "description": "LogName defines the friendly name of the access log to be returned in StreamAccessLogsMessage.Identifier. This allows the access log server to differentiate between different access logs coming from the same Envoy.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines the type of accesslog. Supported types are \"HTTP\" and \"TCP\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "ProxyProtocol defines the configuration related to the proxy protocol when communicating with the backend.",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "description": "Version of ProxyProtocol Valid ProxyProtocolVersion values are \"V1\" \"V2\"",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

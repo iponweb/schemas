@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "literal": {
+      "description": "Literal specifies a fixed hostname to rewrite the Host header to. Required when Type is \"Literal\". Must be empty when Type is \"Backend\". Note: gwapiv1.PreciseHostname already carries MinLength=1, MaxLength=253, and RFC 1123 pattern validation, which automatically flow into the generated CRD.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines the type of hostname rewrite.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

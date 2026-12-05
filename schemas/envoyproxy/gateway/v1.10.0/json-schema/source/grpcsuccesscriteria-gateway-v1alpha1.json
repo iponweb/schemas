@@ -1,0 +1,22 @@
+{
+  "description": "GRPCSuccessCriteria defines success criteria for gRPC requests.",
+  "type": "object",
+  "properties": {
+    "statusCodes": {
+      "description": "StatusCodes defines gRPC status codes that are considered successful. Status codes are defined in https://github.com/grpc/grpc/blob/master/doc/statuscodes.md#status-codes-and-their-use-in-grpc.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

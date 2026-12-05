@@ -1,0 +1,44 @@
+diff --git a/apis/gcpfirewall/v1/doc.go b/apis/gcpfirewall/v1/doc.go
+index 3d41042..efa554b 100644
+--- a/apis/gcpfirewall/v1/doc.go
++++ b/apis/gcpfirewall/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/gcpfirewall/v1beta1/doc.go b/apis/gcpfirewall/v1beta1/doc.go
+index c3871c5..9a29ce8 100644
+--- a/apis/gcpfirewall/v1beta1/doc.go
++++ b/apis/gcpfirewall/v1beta1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1beta1 is the v1beta1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1beta1
+diff --git a/apis/network/v1/doc.go b/apis/network/v1/doc.go
+index 3d41042..efa554b 100644
+--- a/apis/network/v1/doc.go
++++ b/apis/network/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/network/v1alpha1/doc.go b/apis/network/v1alpha1/doc.go
+index 046edb1..3140b02 100644
+--- a/apis/network/v1alpha1/doc.go
++++ b/apis/network/v1alpha1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1alpha is the v1alpha version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1alpha1

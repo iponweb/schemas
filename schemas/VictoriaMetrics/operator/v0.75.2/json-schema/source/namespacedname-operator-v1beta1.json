@@ -1,0 +1,35 @@
+{
+  "description": "NamespacedName defines name and namespace pairs to reference k8s object",
+  "type": "object",
+  "required": [
+    "name",
+    "namespace"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "namespace": {
+      "description": "Namespace of the target Kubernetes object",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "useExtraService": {
+      "description": "UseExtraService instructs the operator to prefer the CR's additional service (created via spec.serviceSpec) over the default service when building the target URL.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

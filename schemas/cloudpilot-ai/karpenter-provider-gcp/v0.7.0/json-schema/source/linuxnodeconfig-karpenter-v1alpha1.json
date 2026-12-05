@@ -1,0 +1,12 @@
+{
+  "description": "LinuxNodeConfig defines the Linux kernel options for a provisioned node.",
+  "type": "object",
+  "properties": {
+    "hugepages": {
+      "description": "Hugepages configures the static hugepages that the node allocates at boot. Mirrors GKE node pool linux_node_config.hugepages_config.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.HugepagesConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

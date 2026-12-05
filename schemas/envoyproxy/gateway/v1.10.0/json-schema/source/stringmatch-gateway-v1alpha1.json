@@ -1,0 +1,26 @@
+{
+  "description": "StringMatch defines how to match any strings. This is a general purpose match condition that can be used by other EG APIs that need to match against a string.",
+  "type": "object",
+  "required": [
+    "value"
+  ],
+  "properties": {
+    "type": {
+      "description": "Type specifies how to match against a string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value specifies the string value that the match must have.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

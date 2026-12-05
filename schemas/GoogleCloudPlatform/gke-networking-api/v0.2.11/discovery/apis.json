@@ -1,0 +1,27 @@
+{
+  "kind": "APIGroupList",
+  "apiVersion": "v1",
+  "groups": [
+    {
+      "name": "networking.gke.io",
+      "versions": [
+        {
+          "groupVersion": "networking.gke.io/v2",
+          "version": "v2"
+        },
+        {
+          "groupVersion": "networking.gke.io/v1",
+          "version": "v1"
+        },
+        {
+          "groupVersion": "networking.gke.io/v1alpha1",
+          "version": "v1alpha1"
+        }
+      ],
+      "preferredVersion": {
+        "groupVersion": "networking.gke.io/v2",
+        "version": "v2"
+      }
+    }
+  ]
+}

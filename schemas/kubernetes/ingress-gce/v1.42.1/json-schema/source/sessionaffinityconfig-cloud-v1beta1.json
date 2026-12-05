@@ -1,0 +1,21 @@
+{
+  "description": "SessionAffinityConfig contains configuration for stickiness parameters.",
+  "type": "object",
+  "properties": {
+    "affinityCookieTtlSec": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "affinityType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

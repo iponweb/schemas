@@ -1,0 +1,49 @@
+{
+  "description": "RateLimitSelectCondition specifies the attributes within the traffic flow that can be used to select a subset of clients to be ratelimited. All the individual conditions must hold True for the overall condition to hold True. And, at least one of headers or methods or path or sourceCIDR or queryParams condition must be specified.",
+  "type": "object",
+  "properties": {
+    "headers": {
+      "description": "Headers is a list of request headers to match. Multiple header values are ANDed together, meaning, a request MUST match all the specified headers.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HeaderMatch"
+      }
+    },
+    "methods": {
+      "description": "Methods is a list of request methods to match. Multiple method values are ORed together, meaning, a request can match any one of the specified methods. If not specified, it matches all methods.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.MethodMatch"
+      }
+    },
+    "path": {
+      "description": "Path is the request path to match. Support Exact, PathPrefix and RegularExpression match types.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PathMatch"
+    },
+    "queryParams": {
+      "description": "QueryParams is a list of query parameters to match. Multiple query parameter values are ANDed together, meaning, a request MUST match all the specified query parameters.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.QueryParamMatch"
+      }
+    },
+    "sourceCIDR": {
+      "description": "SourceCIDR is the client IP Address range to match on.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SourceMatch"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

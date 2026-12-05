@@ -1,0 +1,19 @@
+{
+  "description": "HeaderConfig defines the configuration for header-based session persistence.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name defines the name of the header used for session persistence. The client must include this header in subsequent requests to maintain the session.\n\nSupport: Core",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

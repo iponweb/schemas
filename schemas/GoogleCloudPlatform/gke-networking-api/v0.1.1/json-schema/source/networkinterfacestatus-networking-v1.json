@@ -1,0 +1,58 @@
+{
+  "description": "NetworkInterfaceStatus is the status for the NetworkInterface resource.",
+  "type": "object",
+  "properties": {
+    "dnsConfig": {
+      "description": "Specifies the DNS configuration of the network this interface connects to.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.DNSConfig"
+    },
+    "gateway4": {
+      "description": "Gateway4 defines the gateway IPv4 address for the network this interface connects to.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ipAddresses": {
+      "description": "IpAddresses are the IP addresses assigned to the NetworkInterface.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "macAddress": {
+      "description": "MacAddress is the MAC address assigned to the NetworkInterface.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "podName": {
+      "description": "PodName specifies the current pod name this interface is connected to",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "routes": {
+      "description": "Routes contains a list of routes for the network this interface connects to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Route"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,58 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewall"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSetList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Network"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterface"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterfaceList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.GKENetworkParamSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.GKENetworkParamSetList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.Network"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkInterface"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkInterfaceList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.NetworkList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewall"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.GCPFirewallList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

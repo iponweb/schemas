@@ -1,0 +1,26 @@
+{
+  "description": "CSRF defines the configuration for the Cross-Site Request Forgery (CSRF) filter. The CSRF filter checks that the Origin header in HTTP requests matches the destination, preventing cross-origin mutating requests (POST, PUT, DELETE, PATCH) from being processed. GET and HEAD requests are always allowed.",
+  "type": "object",
+  "properties": {
+    "additionalOrigins": {
+      "description": "AdditionalOrigins specifies additional origins that are allowed to make mutating requests, beyond the destination origin. A request whose Origin header matches one of them is allowed. The value \"*\" allows any origin, which effectively disables origin validation.\n\nNote: Envoy's CSRF filter compares the host and port of the origin only, so the scheme is ignored: \"https://www.example.com\" and \"http://www.example.com\" are equivalent here, and both allow the request regardless of the scheme the client used.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "shadowFraction": {
+      "description": "ShadowFraction represents the fraction of requests for which the CSRF policy is evaluated in shadow (dry-run) mode. For these requests, the filter records whether the request would have been allowed or rejected in the `csrf.request_valid` and `csrf.request_invalid` stats, but always lets the request through. The remaining requests are enforced, i.e. a mutating request with a missing or non-matching Origin header is rejected with a 403.\n\nDefaults to 0% (all requests are enforced) if not specified. Set it to 100% to dry run the filter, watch the stats to find origins that would be rejected, then lower it to roll enforcement out gradually.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,129 @@
+{
+  "description": "GCENodeClassSpec is the top level specification for the GCP Karpenter Provider. This will contain the configuration necessary to launch instances in GCP.",
+  "type": "object",
+  "required": [
+    "imageSelectorTerms"
+  ],
+  "properties": {
+    "autoGPUTaint": {
+      "description": "AutoGPUTaint, when true, automatically applies nvidia.com/gpu=present:NoSchedule to any GPU node at provisioning time, regardless of the NodePool configuration. Disabled by default to preserve backward compatibility.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "confidentialInstanceType": {
+      "description": "ConfidentialInstanceType enables Confidential VM for provisioned nodes using the named technology (AMD SEV / SEV-SNP or Intel TDX), providing in-use memory encryption. Leave unset to disable. Only supported on specific machine families.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disks": {
+      "description": "Disk defines the disks to attach to the provisioned instance.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.Disk"
+      }
+    },
+    "gpuDriverVersion": {
+      "description": "GPUDriverVersion controls which NVIDIA driver version GKE installs on GPU nodes. Mirrors the GKE node pool gpu_driver_installation_config.gpu_driver_version field. Valid values: \"default\" (GKE-recommended stable), \"latest\" (newest, COS only), \"disabled\" (skip automatic installation). Ignored for non-GPU instance types.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageFamily": {
+      "description": "ImageFamily dictates the instance template used when generating launch templates. If no ImageSelectorTerms alias is specified, this field is required.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageSelectorTerms": {
+      "description": "ImageSelectorTerms is a list of or image selector terms. The terms are ORed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.ImageSelectorTerm"
+      }
+    },
+    "kubeletConfiguration": {
+      "description": "KubeletConfiguration defines args to be used when configuring kubelet on provisioned nodes. They are a vswitch of the upstream types, recognizing not all options may be supported. Wherever possible, the types and names should reflect the upstream kubelet types.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.KubeletConfiguration"
+    },
+    "labels": {
+      "description": "Labels to be applied on GCE VM instance.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "metadata": {
+      "description": "Metadata contains custom key/value pairs to set as instance metadata. Keys reserved by GKE bootstrap metadata are rejected because the provider owns them.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "networkConfig": {
+      "description": "NetworkConfig allows overriding per-interface network settings for provisioned nodes.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.NetworkConfig"
+    },
+    "networkTags": {
+      "description": "NetworkTags is a list of network tags to apply to the node.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "serviceAccount": {
+      "description": "ServiceAccount is the GCP IAM service account email to assign to the instance",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shieldedInstanceConfig": {
+      "description": "ShieldedInstanceConfig enables Shielded VM for provisioned nodes: Secure Boot, virtual TPM, and integrity monitoring.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.ShieldedInstanceConfig"
+    },
+    "subnetRangeName": {
+      "description": "SubnetRangeName is the name of the subnetwork secondary IPv4 range from which to allocate pod IP addresses (alias IPs for pods). If not specified, the cluster's default pod secondary range (ClusterSecondaryRangeName from the cluster's IP allocation policy) is used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

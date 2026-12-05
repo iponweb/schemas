@@ -1,0 +1,79 @@
+{
+  "description": "OVHCloudSDConfig configurations allows retrieving scrape targets from OVH Cloud VPS and OVH Cloud dedicated server. See [here](https://docs.victoriametrics.com/victoriametrics/sd_configs/#ovhcloud_sd_configs)",
+  "type": "object",
+  "required": [
+    "applicationKey",
+    "applicationSecret",
+    "consumerKey",
+    "service"
+  ],
+  "properties": {
+    "applicationKey": {
+      "description": "ApplicationKey defines a self generated token.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "applicationSecret": {
+      "description": "ApplicationSecret defines a generated secret.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "authorization": {
+      "description": "Authorization header to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.Authorization"
+    },
+    "basicAuth": {
+      "description": "BasicAuth information to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "consumerKey": {
+      "description": "ConsumerKey holds user/app specific token",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "endpoint": {
+      "description": "Endpoint defines OVH Cloud endpoint",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "followRedirects": {
+      "description": "Configure whether HTTP requests follow HTTP 3xx redirects.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 defines auth configuration",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.OAuth2"
+    },
+    "proxyURL": {
+      "description": "ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proxy_client_config": {
+      "description": "ProxyClientConfig configures proxy auth settings for scraping See [feature description](https://docs.victoriametrics.com/victoriametrics/vmagent/#scraping-targets-via-a-proxy)",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.ProxyClientConfig"
+    },
+    "service": {
+      "description": "Service could be either `vps` or `dedicated_server`",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "tlsConfig": {
+      "description": "TLS configuration to use on every scrape request",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

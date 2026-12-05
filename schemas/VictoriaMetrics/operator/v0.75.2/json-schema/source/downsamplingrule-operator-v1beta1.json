@@ -1,0 +1,29 @@
+{
+  "description": "DownsamplingRule defines downsampling periods for an optional label filter. All period intervals must be pairwise multiples of each other.",
+  "type": "object",
+  "required": [
+    "periods"
+  ],
+  "properties": {
+    "filter": {
+      "description": "Filter is an optional MetricsQL label filter for matching time series. If not set, the rule is applied to all time series. Example: '{env=\"prod\"}'",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "periods": {
+      "description": "Periods defines the downsampling time horizons applied to matching series.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.DownsamplingPeriod"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,19 @@
+{
+  "description": "OIDCTokenForwarding defines how an OIDC token is forwarded upstream.",
+  "type": "object",
+  "required": [
+    "header"
+  ],
+  "properties": {
+    "header": {
+      "description": "Header is the upstream request header that will carry the ID token.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

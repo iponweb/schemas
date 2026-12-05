@@ -1,0 +1,48 @@
+{
+  "description": "ClientIPGeoLocation specifies geolocation-based match criteria for authorization.",
+  "type": "object",
+  "properties": {
+    "anonymous": {
+      "description": "Anonymous matches anonymous network detection signals.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPAnonymousMatch"
+    },
+    "asn": {
+      "description": "ASN is the autonomous system number associated with the client IP.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "city": {
+      "description": "City is the city associated with the client IP.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "country": {
+      "description": "Country is the country ISO code associated with the client IP.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isp": {
+      "description": "ISP is the internet service provider associated with the client IP.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "region": {
+      "description": "Region is the region ISO code associated with the client IP.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

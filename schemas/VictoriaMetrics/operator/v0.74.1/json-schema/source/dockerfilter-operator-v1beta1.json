@@ -1,0 +1,35 @@
+{
+  "description": "DockerFilter defines a filter for Docker service discovery.",
+  "type": "object",
+  "required": [
+    "name",
+    "values"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of the filter.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "values": {
+      "description": "Values for the filter.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

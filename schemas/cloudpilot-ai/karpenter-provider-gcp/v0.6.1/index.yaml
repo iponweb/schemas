@@ -1,0 +1,30 @@
+resources:
+- kind: GCENodeClass
+  group: karpenter.k8s.gcp
+  version: v1alpha1
+  plural: gcenodeclasses
+  scope: Cluster
+  shortNames:
+  - gcenc
+  - gcencs
+  definitionKey: gcp.k8s.karpenter.v1alpha1.GCENodeClass
+- kind: NodeClaim
+  group: karpenter.sh
+  version: v1
+  plural: nodeclaims
+  scope: Cluster
+  definitionKey: sh.karpenter.v1.NodeClaim
+- kind: NodePool
+  group: karpenter.sh
+  version: v1
+  plural: nodepools
+  scope: Cluster
+  definitionKey: sh.karpenter.v1.NodePool
+- kind: NodeOverlay
+  group: karpenter.sh
+  version: v1alpha1
+  plural: nodeoverlays
+  scope: Cluster
+  shortNames:
+  - overlays
+  definitionKey: sh.karpenter.v1alpha1.NodeOverlay

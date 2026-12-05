@@ -1,0 +1,101 @@
+{
+  "description": "CDNConfig contains configuration for CDN-enabled backends.",
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "bypassCacheOnRequestHeaders": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/com.google.cloud.v1.BypassCacheOnRequestHeader"
+      }
+    },
+    "cacheMode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cachePolicy": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.CacheKeyPolicy"
+    },
+    "clientTtl": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "defaultTtl": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "enabled": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "maxTtl": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "negativeCaching": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "negativeCachingPolicy": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/com.google.cloud.v1.NegativeCachingPolicy"
+      }
+    },
+    "requestCoalescing": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "serveWhileStale": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "signedUrlCacheMaxAgeSec": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "signedUrlKeys": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/com.google.cloud.v1.SignedUrlKey"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

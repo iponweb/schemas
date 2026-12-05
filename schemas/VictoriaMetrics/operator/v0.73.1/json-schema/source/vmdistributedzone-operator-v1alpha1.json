@@ -1,0 +1,45 @@
+{
+  "description": "VMDistributedZone defines items within a single zone to update.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name defines a name of zone, which can be used in zoneCommon spec as %ZONE%",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "remoteWrite": {
+      "description": "RemoteWrite defines VMAgent remote write settings for given zone",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VMDistributedZoneRemoteWriteSpec"
+    },
+    "trafficMode": {
+      "description": "TrafficMode defines allowed traffic mode for a zone: read-only, write-only, read-write, maintenance",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vmagent": {
+      "description": "VMAgent defines VMAgent to balance incoming traffic between VMClusters.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VMDistributedZoneAgent"
+    },
+    "vmcluster": {
+      "description": "VMCluster defines a new inline or referencing existing one VMCluster. Mutually exclusive with VMSingle in the same zone.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VMDistributedZoneCluster"
+    },
+    "vmsingle": {
+      "description": "VMSingle defines a new inline or referencing existing one VMSingle. Mutually exclusive with VMCluster in the same zone.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1alpha1.VMDistributedZoneSingle"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

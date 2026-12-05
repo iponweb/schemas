@@ -1,0 +1,27 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "networking.gke.io/v1alpha1",
+  "resources": [
+    {
+      "name": "fqdnnetworkpolicies",
+      "singularName": "fqdnnetworkpolicy",
+      "namespaced": true,
+      "kind": "FQDNNetworkPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "fqdnnp"
+      ],
+      "storageVersionHash": "aNDRRiQuIiM="
+    }
+  ]
+}

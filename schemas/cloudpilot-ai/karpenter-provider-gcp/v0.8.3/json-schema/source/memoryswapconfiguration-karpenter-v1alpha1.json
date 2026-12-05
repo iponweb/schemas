@@ -1,0 +1,15 @@
+{
+  "description": "MemorySwapConfiguration configures swap memory available to container workloads. https://pkg.go.dev/k8s.io/kubelet/config/v1beta1#MemorySwapConfiguration",
+  "type": "object",
+  "properties": {
+    "swapBehavior": {
+      "description": "SwapBehavior is NoSwap (workloads cannot use swap, the kubelet default) or LimitedSwap (a container's swap limit is proportionate to its memory request, for Burstable pods only).",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

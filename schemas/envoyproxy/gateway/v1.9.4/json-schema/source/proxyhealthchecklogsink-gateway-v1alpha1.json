@@ -1,0 +1,31 @@
+{
+  "description": "ProxyHealthCheckLogSink defines a destination for health check event logs.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "file": {
+      "description": "File defines the file sink configuration. Required when type is File.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FileEnvoyProxyHealthCheckLog"
+    },
+    "type": {
+      "description": "Type defines the type of sink.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "file": "File"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

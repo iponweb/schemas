@@ -24,6 +24,10 @@ ICONS: dict[str, list[str]] = {
         "https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/main/site-src/images/logo/logo.svg",
         f"{CNCF}/kubernetes/icon/color/kubernetes-icon-color.svg",
     ],
+    "envoyproxy/gateway": [
+        f"{CNCF}/envoy/icon/color/envoy-icon-color.svg",
+        "https://avatars.githubusercontent.com/u/30125649?s=200",  # envoyproxy org avatar
+    ],
     "kubernetes-sigs/secrets-store-csi-driver": [
         f"{CNCF}/kubernetes/icon/color/kubernetes-icon-color.svg",
     ],

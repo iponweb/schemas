@@ -1,0 +1,39 @@
+{
+  "description": "NetworkInterface specifies the configuration for a network interface to be attached to provisioned instances.",
+  "type": "object",
+  "required": [
+    "networkCardIndex",
+    "deviceIndex",
+    "interfaceType"
+  ],
+  "properties": {
+    "deviceIndex": {
+      "description": "DeviceIndex is the device index for the network interface attachment.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    },
+    "interfaceType": {
+      "description": "InterfaceType is the type of network interface. Valid values are \"interface\" and \"efa-only\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "networkCardIndex": {
+      "description": "NetworkCardIndex is the index of the network card to attach the interface to.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

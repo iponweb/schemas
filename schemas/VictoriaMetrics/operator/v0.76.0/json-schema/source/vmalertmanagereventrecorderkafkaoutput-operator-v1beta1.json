@@ -1,0 +1,74 @@
+{
+  "description": "VMAlertmanagerEventRecorderKafkaOutput defines a single kafka_outputs entry of event_recorder config.",
+  "type": "object",
+  "required": [
+    "brokers",
+    "topic"
+  ],
+  "properties": {
+    "acks": {
+      "description": "Acks controls the producer acknowledgement level. Defaults to \"leader\" when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brokers": {
+      "description": "Brokers is the list of Kafka seed brokers in host:port form.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "bufferSize": {
+      "description": "BufferSize is the capacity of the local channel between the event recorder dispatcher and the Kafka producer. Defaults to 1024 when not set.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "clientID": {
+      "description": "ClientID is reported to the Kafka brokers. Defaults to \"alertmanager\" when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compression": {
+      "description": "Compression selects the producer compression codec. Defaults to no compression when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "format": {
+      "description": "Format selects the on-the-wire encoding of each event value. Defaults to \"json\" when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tlsConfig": {
+      "description": "TLSConfig configures TLS for the Kafka broker connection. If unset, PLAINTEXT is used.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSClientConfig"
+    },
+    "topic": {
+      "description": "Topic is the Kafka topic to produce events to.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

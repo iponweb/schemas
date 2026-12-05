@@ -1,0 +1,40 @@
+{
+  "description": "GKENetworkParamSetSpec contains the specifications for network object",
+  "type": "object",
+  "properties": {
+    "deviceMode": {
+      "description": "DeviceMode indicates the mode in which the devices will be used by the Pod. This field is required and valid only for \"Device\" typed network. Mutually exclusive with NetworkAttachment",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "networkAttachment": {
+      "description": "NetworkAttachment specifies the network attachment to connect to. Mutually exclusive with VPC, VPCSubnet, DeviceMode, and PodIPv4Ranges",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "podIPv4Ranges": {
+      "description": "PodIPv4Ranges specify the names of the secondary ranges of the VPC subnet used to allocate pod IPs for the network. This field is required and valid only for L3 typed network. Mutually exclusive with NetworkAttachment",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SecondaryRanges"
+    },
+    "vpc": {
+      "description": "VPC specifies the VPC to which the network belongs. Mutually exclusive with NetworkAttachment. This field is required when not connecting across a network attachment",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vpcSubnet": {
+      "description": "VPCSubnet is the path of the VPC subnet. Must be set if specifying VPC. Mutually exclusive with NetworkAttachment. This field is required when not connecting across a network attachment",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

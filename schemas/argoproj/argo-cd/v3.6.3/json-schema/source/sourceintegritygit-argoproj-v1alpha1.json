@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "required": [
+    "policies"
+  ],
+  "properties": {
+    "policies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.argoproj.v1alpha1.SourceIntegrityGitPolicy"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Operation specifies the operation of a request.",
+  "type": "object",
+  "properties": {
+    "methods": {
+      "description": "Methods are the HTTP methods of the request. If multiple methods are specified, all specified methods are allowed or denied, based on the action of the rule.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "path": {
+      "description": "Path is the HTTP path of the request. Support Exact, PathPrefix and RegularExpression match types.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PathMatch"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,33 @@
+{
+  "description": "VMClusterDiscovery configures automatic vmstorage node discovery for vminsert and vmselect. It maps to the -storageNode.discoveryInterval and -storageNode.filter flags.",
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "enabled": {
+      "description": "Enabled turns on automatic vmstorage node discovery via DNS SRV records. This is an enterprise feature and requires spec.license to be set. See https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/#automatic-vmstorage-discovery",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "filter": {
+      "description": "Filter is an optional regexp filter applied to discovered vmstorage addresses. Only addresses matching the filter are used; non-matching addresses are ignored.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interval": {
+      "description": "Interval is the interval for refreshing the vmstorage node list resolved from DNS SRV records. The minimum supported value is 1s. Defaults to 2s if not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "GeoIPDBSource defines where a GeoIP .mmdb database can be loaded from.",
+  "type": "object",
+  "required": [
+    "local"
+  ],
+  "properties": {
+    "local": {
+      "description": "Local is a database source from a local file.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalGeoIPDBSource"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

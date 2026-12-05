@@ -1,0 +1,19 @@
+{
+  "description": "PrincipalInfo defines the identity associated with a ProviderConfig (usually Cluster or Tenant), This information is sourced from the corresponding Tenant CR or the cluster configuration.",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "description": "A unique and stable identifier for the principal. Usecases include: adding tags to the metrics and logs, naming GCP resources.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

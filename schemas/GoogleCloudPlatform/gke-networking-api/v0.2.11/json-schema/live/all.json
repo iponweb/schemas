@@ -1,0 +1,64 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewall"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GCPFirewallList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.GKENetworkParamSetList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Network"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterface"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkInterfaceList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeNetworkConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeNetworkConfigList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeTopology"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeTopologyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Subnetwork"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SubnetworkList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

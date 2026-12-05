@@ -1,0 +1,17 @@
+{
+  "description": "FrontendConfigSpec is the spec for a FrontendConfig resource",
+  "type": "object",
+  "properties": {
+    "redirectToHttps": {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.HttpsRedirectConfig"
+    },
+    "sslPolicy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

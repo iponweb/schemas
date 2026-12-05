@@ -1,0 +1,86 @@
+{
+  "description": "ExtAuth defines the configuration for External Authorization.",
+  "type": "object",
+  "properties": {
+    "bodyToExtAuth": {
+      "description": "BodyToExtAuth defines the Body to Ext Auth configuration.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BodyToExtAuth"
+    },
+    "contextExtensions": {
+      "description": "ContextExtensions are analogous to http_request.headers, however these contents will not be sent to the upstream server. This provides an extension mechanism for sending additional information to the auth server without modifying the proto definition. It maps to the internal opaque context in the filter chain.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ContextExtension"
+      },
+      "x-kubernetes-list-map-keys": [
+        "name"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-patch-merge-key": "name",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "failOpen": {
+      "description": "FailOpen is a switch used to control the behavior when a response from the External Authorization service cannot be obtained. If FailOpen is set to true, the system allows the traffic to pass through. Otherwise, if it is set to false or not set (defaulting to false), the system blocks the traffic and returns a HTTP 5xx error, reflecting a fail-closed approach. This setting determines whether to prioritize accessibility over strict security in case of authorization service failure.\n\nIf set to true, the External Authorization will also be bypassed if its configuration is invalid.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grpc": {
+      "description": "GRPC defines the gRPC External Authorization service. Either GRPCService or HTTPService must be specified, and only one of them can be provided.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCExtAuthService"
+    },
+    "headersToExtAuth": {
+      "description": "HeadersToExtAuth defines the client request headers that will be included in the request to the external authorization service. Note: If not specified, the default behavior for gRPC and HTTP external authorization services is different due to backward compatibility reasons. All headers will be included in the check request to a gRPC authorization server. Only the following headers will be included in the check request to an HTTP authorization server: Host, Method, Path, Content-Length, and Authorization. And these headers will always be included to the check request to an HTTP authorization server by default, no matter whether they are specified in HeadersToExtAuth or not.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "http": {
+      "description": "HTTP defines the HTTP External Authorization service. Either GRPCService or HTTPService must be specified, and only one of them can be provided.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPExtAuthService"
+    },
+    "includeRouteMetadata": {
+      "description": "IncludeRouteMetadata sends Envoy Gateway's built-in route metadata to the external authorization service as context.\n\nThis includes Envoy Gateway's built-in metadata for the selected route in the \"envoy-gateway\" metadata namespace.\n\nThe metadata is exposed under the \"resources\" field as a list of route resource objects. For example:\n\nenvoy-gateway:\n  resources:\n  - kind: HTTPRoute\n    name: backend\n    namespace: default\n    annotations:\n      foo: bar\n\nThe resource object may include fields such as kind, namespace, name, sectionName, and supported route annotations.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "recomputeRoute": {
+      "description": "RecomputeRoute clears the route cache and recalculates the routing decision. This field must be enabled if the headers added or modified by the ExtAuth are used for route matching decisions. If the recomputation selects a new route, features targeting the new matched route will be applied.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "statusOnError": {
+      "description": "Sets the HTTP status that is returned when the authorization service returns an error or cannot be reached. Defaults to 403 Forbidden. Only 4xx and 5xx status codes are supported.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "timeout": {
+      "description": "Timeout defines the timeout for requests to the external authorization service. If not specified, defaults to 10 seconds.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

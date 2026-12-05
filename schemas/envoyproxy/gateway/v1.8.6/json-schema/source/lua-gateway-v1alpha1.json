@@ -1,0 +1,30 @@
+{
+  "description": "Lua defines a Lua extension Only one of Inline or ValueRef must be set",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "inline": {
+      "description": "Inline contains the source code as an inline string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type is the type of method to use to read the Lua value. Valid values are Inline and ValueRef, default is Inline.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "valueRef": {
+      "description": "ValueRef has the source code specified as a local object reference. Only a reference to ConfigMap is supported. The value of key `lua` in the ConfigMap will be used. If the key is not found, the first value in the ConfigMap will be used.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

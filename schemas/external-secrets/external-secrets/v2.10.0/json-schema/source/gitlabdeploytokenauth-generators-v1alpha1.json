@@ -1,0 +1,16 @@
+{
+  "description": "GitlabDeployTokenAuth defines the authentication configuration for the GitLab API.",
+  "type": "object",
+  "required": [
+    "token"
+  ],
+  "properties": {
+    "token": {
+      "description": "Token references a secret containing a GitLab access token (personal, group, or project) with the api scope and at least the Maintainer role on the target.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.external-secrets.generators.v1alpha1.GitlabDeployTokenSecretRef"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

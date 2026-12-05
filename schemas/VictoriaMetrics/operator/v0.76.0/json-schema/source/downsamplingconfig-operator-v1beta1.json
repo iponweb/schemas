@@ -1,0 +1,26 @@
+{
+  "description": "DownsamplingConfig defines downsampling configuration for VMSingle and VMCluster Requires enterprise license. See https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#downsampling",
+  "type": "object",
+  "properties": {
+    "dedupInterval": {
+      "description": "DedupInterval sets the deduplication interval used with downsampling. It corresponds to -dedup.minScrapeInterval flag. Must be a multiple of all configured downsampling intervals.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rules": {
+      "description": "Rules defines downsampling rules. Each rule matches time series by an optional filter and applies downsampling after a given offset.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.DownsamplingRule"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

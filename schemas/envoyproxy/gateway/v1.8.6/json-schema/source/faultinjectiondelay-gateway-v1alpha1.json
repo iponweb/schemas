@@ -1,0 +1,26 @@
+{
+  "description": "FaultInjectionDelay defines the delay fault injection configuration",
+  "type": "object",
+  "required": [
+    "fixedDelay"
+  ],
+  "properties": {
+    "fixedDelay": {
+      "description": "FixedDelay specifies the fixed delay duration",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "percentage": {
+      "description": "Percentage specifies the percentage of requests to be delayed. Default 100%, if set 0, no requests will be delayed. Accuracy to 0.0001%.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "float"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

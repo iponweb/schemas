@@ -1,0 +1,100 @@
+{
+  "description": "ClientTrafficPolicySpec defines the desired state of ClientTrafficPolicy.",
+  "type": "object",
+  "properties": {
+    "clientIPDetection": {
+      "description": "ClientIPDetectionSettings provides configuration for determining the original client IP address for requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientIPDetectionSettings"
+    },
+    "connection": {
+      "description": "Connection includes client connection settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientConnection"
+    },
+    "enableProxyProtocol": {
+      "description": "EnableProxyProtocol interprets the ProxyProtocol header and adds the Client Address into the X-Forwarded-For header. Note Proxy Protocol must be present when this field is set, else the connection is closed.\n\nDeprecated: Use ProxyProtocol instead. This field will be removed in v1.11.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grpc": {
+      "description": "GRPC provides gRPC configuration on the listener.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCSettings"
+    },
+    "headers": {
+      "description": "HeaderSettings provides configuration for header management.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HeaderSettings"
+    },
+    "healthCheck": {
+      "description": "HealthCheck provides configuration for determining whether the HTTP/HTTPS listener is healthy.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheckSettings"
+    },
+    "http1": {
+      "description": "HTTP1 provides HTTP/1 configuration on the listener.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP1Settings"
+    },
+    "http2": {
+      "description": "HTTP2 provides HTTP/2 configuration on the listener.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2Settings"
+    },
+    "http3": {
+      "description": "HTTP3 provides HTTP/3 configuration on the listener.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP3Settings"
+    },
+    "path": {
+      "description": "Path enables managing how the incoming path set by clients can be normalized.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PathSettings"
+    },
+    "proxyProtocol": {
+      "description": "ProxyProtocol configures the Proxy Protocol settings. When configured, the Proxy Protocol header will be interpreted and the Client Address will be added into the X-Forwarded-For header. If both EnableProxyProtocol and ProxyProtocol are set, ProxyProtocol takes precedence.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocolSettings"
+    },
+    "scheme": {
+      "description": "Scheme configures how the :scheme pseudo-header is set for requests forwarded to backends.\n\n- Preserve (default): Preserves the :scheme from the original client request.\n  Use this when backends need to know the original client scheme for URL generation or redirects.\n\n- MatchBackend: Sets the :scheme to match the backend transport protocol.\n  If the backend uses TLS, the scheme is \"https\", otherwise \"http\".\n  Use this when backends require the scheme to match the actual transport protocol,\n  such as strictly HTTPS services that validate the :scheme header.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetRef": {
+      "description": "TargetRef is the name of the resource this policy is being attached to. This policy and the TargetRef MUST be in the same namespace for this Policy to have effect\n\nDeprecated: use targetRefs/targetSelectors instead. This field will be removed in v1.11.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName"
+    },
+    "targetRefs": {
+      "description": "TargetRefs are the names of the Gateway resources this policy is being attached to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName"
+      }
+    },
+    "targetSelectors": {
+      "description": "TargetSelectors allow targeting resources for this policy based on labels",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TargetSelector"
+      }
+    },
+    "tcpKeepalive": {
+      "description": "TcpKeepalive settings associated with the downstream client connection. If defined, sets SO_KEEPALIVE on the listener socket to enable TCP Keepalives. Disabled by default.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPKeepalive"
+    },
+    "timeout": {
+      "description": "Timeout settings for the client connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTimeout"
+    },
+    "tls": {
+      "description": "TLS settings configure TLS termination settings with the downstream client.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTLSSettings"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

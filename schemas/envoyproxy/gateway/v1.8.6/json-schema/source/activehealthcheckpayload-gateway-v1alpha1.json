@@ -1,0 +1,43 @@
+{
+  "description": "ActiveHealthCheckPayload defines the encoding of the payload bytes in the payload.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "binary": {
+      "description": "Binary payload base64 encoded.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "byte"
+    },
+    "text": {
+      "description": "Text payload in plain text.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines the type of the payload.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "binary": "Binary",
+        "text": "Text"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

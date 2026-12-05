@@ -1,0 +1,101 @@
+{
+  "description": "ActiveHealthCheck defines the active health check configuration. EG supports various types of active health checking including HTTP, TCP.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "disableConnectionReuse": {
+      "description": "DisableConnectionReuse determines whether the active health check connection to a backend host is closed after each health check probe. When set to true, Envoy opens a new connection for each health check, which is useful for backends (such as haproxy-style agent checks) that do not expect a reused connection. Defaults to false, which reuses the connection across probes.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grpc": {
+      "description": "GRPC defines the configuration of the GRPC health checker. It's optional, and can only be used if the specified type is GRPC.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCActiveHealthChecker"
+    },
+    "healthCheckLog": {
+      "description": "HealthCheckLog defines health check event logging configuration for this cluster. When set, HC probe outcomes are logged to the configured sinks. Takes precedence over the gateway-level EnvoyProxy.spec.telemetry.healthCheckLog.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyHealthCheckLog"
+    },
+    "healthyThreshold": {
+      "description": "HealthyThreshold defines the number of healthy health checks required before a backend host is marked healthy.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "http": {
+      "description": "HTTP defines the configuration of http health checker. It's required while the health checker type is HTTP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPActiveHealthChecker"
+    },
+    "initialJitter": {
+      "description": "InitialJitter defines the maximum time Envoy will wait before the first health check. Envoy will randomly select a value between 0 and the initial jitter value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interval": {
+      "description": "Interval defines the time between active health checks.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "overrides": {
+      "description": "Overrides defines the configuration of the overriding health check settings for all endpoints in the backend cluster. This allows customization of port and other settings that may differ from the main service configuration.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheckOverrides"
+    },
+    "tcp": {
+      "description": "TCP defines the configuration of tcp health checker. It's required while the health checker type is TCP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPActiveHealthChecker"
+    },
+    "timeout": {
+      "description": "Timeout defines the time to wait for a health check response.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines the type of health checker.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "unhealthyThreshold": {
+      "description": "UnhealthyThreshold defines the number of unhealthy health checks required before a backend host is marked unhealthy. Without RetriableStatuses configured, any health check failure results in the host being immediately considered unhealthy. When RetriableStatuses is set, health checks returning those statuses are retried up to this threshold before the host is marked unhealthy.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "disableConnectionReuse": "DisableConnectionReuse",
+        "grpc": "GRPC",
+        "healthCheckLog": "HealthCheckLog",
+        "healthyThreshold": "HealthyThreshold",
+        "http": "HTTP",
+        "initialJitter": "InitialJitter",
+        "interval": "Interval",
+        "overrides": "Overrides",
+        "tcp": "TCP",
+        "timeout": "Timeout",
+        "unhealthyThreshold": "UnhealthyThreshold"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

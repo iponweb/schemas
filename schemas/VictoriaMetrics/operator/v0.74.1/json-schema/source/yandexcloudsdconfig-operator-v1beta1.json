@@ -1,0 +1,49 @@
+{
+  "description": "YandexCloudSDConfig configurations allows retrieving scrape targets from Yandex Cloud. See [here](https://docs.victoriametrics.com/victoriametrics/sd_configs/#yandexcloud_sd_configs)",
+  "type": "object",
+  "required": [
+    "service"
+  ],
+  "properties": {
+    "apiEndpoint": {
+      "description": "APIEndpoint is the Yandex Cloud API endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "folderIDs": {
+      "description": "FolderIDs are the Yandex Cloud folder IDs to discover resources in.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "service": {
+      "description": "Service is the Yandex Cloud service to discover targets for.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "tlsConfig": {
+      "description": "TLSConfig to use on every scrape request.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    },
+    "yandexPassportOAuthToken": {
+      "description": "YandexPassportOAuthToken is the Yandex Passport OAuth token.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

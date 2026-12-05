@@ -1,0 +1,26 @@
+{
+  "description": "GlobalTelegramConfig configures global Telegram parameters.",
+  "type": "object",
+  "properties": {
+    "apiURL": {
+      "description": "apiURL defines he default Telegram API URL.\n\nIt requires Alertmanager >= v0.24.0.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "botToken": {
+      "description": "botToken represents the bot token configuration for Telegram. It is mutually exclusive with `botTokenFile`. It requires Alertmanager >= v0.31.0.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "botTokenFile": {
+      "description": "botTokenFile defines the file to read the Telegram bot token from. It is mutually exclusive with `botToken`. It requires Alertmanager >= v0.31.0.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

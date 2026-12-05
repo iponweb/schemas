@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "compression": {
+      "description": "Configure the compression on Prometheus endpoint. Compression is useful in situations when bandwidth is scarce and large payloads can be effectively compressed at the expense of higher CPU load.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Compression"
+    },
+    "disable": {
+      "description": "Disable the Prometheus endpoint.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

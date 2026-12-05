@@ -1,0 +1,43 @@
+{
+  "description": "GeoIPAnonymousMatch matches anonymous network signals emitted by the GeoIP provider. If multiple fields are specified, all specified fields must match. These signals are not mutually exclusive. A single IP may satisfy multiple flags at the same time (for example, a commercial VPN exit IP may also be classified as a public proxy, so both IsVPN and IsProxy can be true).",
+  "type": "object",
+  "properties": {
+    "isAnonymous": {
+      "description": "IsAnonymous matches whether the client IP is considered anonymous.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "isHosting": {
+      "description": "IsHosting matches whether the client IP belongs to a hosting provider.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "isProxy": {
+      "description": "IsProxy matches whether the client IP belongs to a public proxy.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "isTor": {
+      "description": "IsTor matches whether the client IP belongs to a Tor exit node.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "isVPN": {
+      "description": "IsVPN matches whether the client IP is detected as VPN.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

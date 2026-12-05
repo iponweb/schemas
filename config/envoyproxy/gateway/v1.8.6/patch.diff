@@ -1,0 +1,23 @@
+diff --git a/api/v1alpha1/doc.go b/api/v1alpha1/doc.go
+index ef7c364..ccfeca8 100644
+--- a/api/v1alpha1/doc.go
++++ b/api/v1alpha1/doc.go
+@@ -8,5 +8,6 @@
+ //
+ // +k8s:deepcopy-gen=package
+ // +groupName=gateway.envoyproxy.io
++// +k8s:openapi-gen=true
+ // +kubebuilder:object:generate=true
+ package v1alpha1
+diff --git a/api/v1alpha1/envoyproxy_types.go b/api/v1alpha1/envoyproxy_types.go
+index 96b0d7b..4e3405d 100644
+--- a/api/v1alpha1/envoyproxy_types.go
++++ b/api/v1alpha1/envoyproxy_types.go
+@@ -663,7 +663,6 @@ type EnvoyProxyStatus struct {
+ type EnvoyProxyAncestorStatus struct {
+ 	// Conditions describes the status of the Policy with respect to the given Ancestor.
+ 	//
+-	// +required
+ 	// +listType=map
+ 	// +listMapKey=type
+ 	// +optional

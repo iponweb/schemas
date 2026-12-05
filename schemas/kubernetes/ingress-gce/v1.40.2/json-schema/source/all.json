@@ -52,10 +52,79 @@
       "$ref": "_definitions.json#/definitions/com.google.cloud.v1.SignedUrlKey"
     },
     {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.BackendConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.BackendConfigSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.BackendConfigStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CDNConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CacheKeyPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.ConnectionDrainingConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CustomRequestHeadersConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.HealthCheckConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.IAPConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.OAuthClientCredentials"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.SecurityPolicyConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.SessionAffinityConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.PrincipalInfo"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigSecondaryRange"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigSubnetInfo"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderNetworkConfig"
+    },
+    {
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConsumerForwardingRule"
     },
     {
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ConsumerProject"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.L4LBConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.L4LBConfigSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.L4LBConfigStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.LoggingConfig"
     },
     {
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ServiceAttachment"
@@ -65,6 +134,30 @@
     },
     {
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1.ServiceAttachmentStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.ExternalWorkloadAddress"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.Workload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.WorkloadSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.WorkloadStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ConsumerForwardingRule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ConsumerProject"
     },
     {
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.FrontendConfig"
@@ -79,7 +172,31 @@
       "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.HttpsRedirectConfig"
     },
     {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.NegObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceAttachment"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceAttachmentSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceAttachmentStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceNetworkEndpointGroup"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceNetworkEndpointGroupSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ServiceNetworkEndpointGroupStatus"
+    },
+    {
       "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
     },
     {
       "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"

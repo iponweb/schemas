@@ -1,0 +1,12 @@
+{
+  "description": "HTTPRequestMirrorFilter defines configuration for request mirroring modifiers.",
+  "type": "object",
+  "properties": {
+    "hostname": {
+      "description": "Hostname defines the configuration to rewrite the Host header for mirrored requests.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestMirrorHostnameModifier"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

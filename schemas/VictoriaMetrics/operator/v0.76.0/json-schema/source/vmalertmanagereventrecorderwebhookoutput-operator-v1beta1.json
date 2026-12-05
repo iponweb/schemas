@@ -1,0 +1,83 @@
+{
+  "description": "VMAlertmanagerEventRecorderWebhookOutput defines a single webhook_outputs entry of event_recorder config.",
+  "type": "object",
+  "properties": {
+    "batch": {
+      "description": "Batch enables sending events as JSON arrays instead of individual objects. Requires Alertmanager v0.34.0+, as do the other batch settings.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "batchFlushInterval": {
+      "description": "BatchFlushInterval is the maximum time an incomplete batch waits. Defaults to 100ms when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "batchMaxBytes": {
+      "description": "BatchMaxBytes is the soft maximum encoded request size. Defaults to 1 MiB when not set.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "batchMaxEvents": {
+      "description": "BatchMaxEvents is the maximum number of events in one request. Defaults to 100 when not set.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "httpConfig": {
+      "description": "HTTPConfig configures the HTTP client used for webhook delivery.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.HTTPConfig"
+    },
+    "maxRetries": {
+      "description": "MaxRetries is the maximum number of delivery attempts per event. Defaults to 3 when not set or 0. Set to 1 to disable retries.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "retryBackoff": {
+      "description": "RetryBackoff is the base backoff between retry attempts. Defaults to 500ms when not set. Successive attempts use exponential backoff (base * 2^attempt).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timeout": {
+      "description": "Timeout for webhook HTTP requests. Defaults to 10s when not set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "description": "URL to POST each event to, one of `url` and `urlSecret` must be defined.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "urlSecret": {
+      "description": "URLSecret defines secret name and key at the CRD namespace. It must contain the webhook URL. one of `url` and `urlSecret` must be defined.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "workers": {
+      "description": "Workers is the number of concurrent delivery goroutines. Defaults to 4 when not set.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

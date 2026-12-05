@@ -1,0 +1,84 @@
+{
+  "description": "VTAgentRemoteWriteSpec defines the remote storage configuration for VTAgent",
+  "type": "object",
+  "required": [
+    "url"
+  ],
+  "properties": {
+    "basicAuth": {
+      "description": "BasicAuth allow an endpoint to authenticate over basic authentication.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "bearerTokenPath": {
+      "description": "Optional bearer auth token to use for -remoteWrite.url",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bearerTokenSecret": {
+      "description": "Optional bearer auth token to use for -remoteWrite.url",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "format": {
+      "description": "Format defines the wire format used to send data to the given url. This field is deprecated, as vtagent v0.13.0 removed the `-remoteWrite.format` flag and always sends data in OTLP/HTTP protobuf format. The operator ignores this field for vtagent v0.13.0 and newer.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "headers": {
+      "description": "Headers allow configuring custom http headers Must be in form of semicolon separated header with value e.g. headerName: headerValue",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "maxDiskUsage": {
+      "description": "MaxDiskUsage defines the maximum file-based buffer size in bytes for the given remoteWrite It overrides global configuration defined at remoteWriteSettings.maxDiskUsagePerURL",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 defines auth configuration",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.OAuth2"
+    },
+    "proxyURL": {
+      "description": "ProxyURL for -remoteWrite.url. Supported proxies: http, https, socks5. Example: socks5://proxy:1234",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sendTimeout": {
+      "description": "Timeout for sending a single block of data to -remoteWrite.url (default 1m0s)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tlsConfig": {
+      "description": "TLSConfig describes tls configuration for remote write target",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.TLSConfig"
+    },
+    "url": {
+      "description": "URL of the OTLP/HTTP traces endpoint to send trace spans to, e.g. http://vtsingle-example:10428/insert/opentelemetry/v1/traces vtagent versions older than v0.13.0 require a VictoriaTraces endpoint matching the selected Format, such as `/insert/native` for `native`.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

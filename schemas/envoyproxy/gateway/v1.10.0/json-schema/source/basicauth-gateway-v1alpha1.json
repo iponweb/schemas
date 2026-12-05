@@ -1,0 +1,23 @@
+{
+  "description": "BasicAuth defines the configuration for \tthe HTTP Basic Authentication.",
+  "type": "object",
+  "required": [
+    "users"
+  ],
+  "properties": {
+    "forwardUsernameHeader": {
+      "description": "This field specifies the header name to forward a successfully authenticated user to the backend. The header will be added to the request with the username as the value.\n\nIf it is not specified, the username will not be forwarded.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "users": {
+      "description": "The Kubernetes secret which contains the username-password pairs in htpasswd format, used to verify user credentials in the \"Authorization\" header.\n\nThis is an Opaque secret. The username-password pairs should be stored in the key \".htpasswd\". As the key name indicates, the value needs to be the htpasswd format, for example: \"user1:{SHA}hashed_user1_password\". Right now, only SHA hash algorithm is supported. Reference to https://httpd.apache.org/docs/2.4/programs/htpasswd.html for more details.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

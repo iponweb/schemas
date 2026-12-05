@@ -1,21 +1,99 @@
-diff --git a/pkg/apis/backendconfig/v1/types.go b/pkg/apis/backendconfig/v1/types.go
-index 34e73ea..0297a2d 100644
---- a/pkg/apis/backendconfig/v1/types.go
-+++ b/pkg/apis/backendconfig/v1/types.go
-@@ -49,5 +49,6 @@ type BackendConfigSpec struct {
- }
+diff --git a/pkg/apis/backendconfig/v1/doc.go b/pkg/apis/backendconfig/v1/doc.go
+index ccb9ec3..5ffb339 100644
+--- a/pkg/apis/backendconfig/v1/doc.go
++++ b/pkg/apis/backendconfig/v1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
  
- // BackendConfigStatus is the status for a BackendConfig resource
+ // Package v1 is the v1 version of the API.
 +// +k8s:openapi-gen=true
- type BackendConfigStatus struct {
- }
-diff --git a/pkg/apis/frontendconfig/v1beta1/types.go b/pkg/apis/frontendconfig/v1beta1/types.go
-index e09e489..4ea3b27 100644
---- a/pkg/apis/frontendconfig/v1beta1/types.go
-+++ b/pkg/apis/frontendconfig/v1beta1/types.go
-@@ -49,4 +49,5 @@ type HttpsRedirectConfig struct {
- }
+ // +groupName=cloud.google.com
+ package v1
+diff --git a/pkg/apis/backendconfig/v1beta1/doc.go b/pkg/apis/backendconfig/v1beta1/doc.go
+index 591d884..99e1b39 100644
+--- a/pkg/apis/backendconfig/v1beta1/doc.go
++++ b/pkg/apis/backendconfig/v1beta1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
  
- // FrontendConfigStatus is the status for a FrontendConfig resource
+ // Package v1beta1 is the v1beta1 version of the API.
 +// +k8s:openapi-gen=true
- type FrontendConfigStatus struct{}
+ // +groupName=cloud.google.com
+ package v1beta1
+diff --git a/pkg/apis/frontendconfig/v1beta1/doc.go b/pkg/apis/frontendconfig/v1beta1/doc.go
+index 2a62ae2..9518764 100644
+--- a/pkg/apis/frontendconfig/v1beta1/doc.go
++++ b/pkg/apis/frontendconfig/v1beta1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
+ 
+ // Package v1beta1 is the v1beta1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1beta1
+diff --git a/pkg/apis/l4lbconfig/v1/doc.go b/pkg/apis/l4lbconfig/v1/doc.go
+index 347048b..6a4f850 100644
+--- a/pkg/apis/l4lbconfig/v1/doc.go
++++ b/pkg/apis/l4lbconfig/v1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
+ 
+ // Package v1beta1 is the v1beta1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/pkg/apis/providerconfig/v1/doc.go b/pkg/apis/providerconfig/v1/doc.go
+index 7eff5b3..3ead91a 100644
+--- a/pkg/apis/providerconfig/v1/doc.go
++++ b/pkg/apis/providerconfig/v1/doc.go
+@@ -12,5 +12,6 @@ limitations under the License.
+ */
+ // +k8s:deepcopy-gen=package
+ // Package v1beta1 is the v1beta1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=cloud.gke.io
+ package v1
+diff --git a/pkg/apis/serviceattachment/v1/doc.go b/pkg/apis/serviceattachment/v1/doc.go
+index d76d6c8..942f5d4 100644
+--- a/pkg/apis/serviceattachment/v1/doc.go
++++ b/pkg/apis/serviceattachment/v1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
+ 
+ // Package v1 is the v1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/pkg/apis/serviceattachment/v1beta1/doc.go b/pkg/apis/serviceattachment/v1beta1/doc.go
+index 1a65ba5..d0afdf8 100644
+--- a/pkg/apis/serviceattachment/v1beta1/doc.go
++++ b/pkg/apis/serviceattachment/v1beta1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
+ 
+ // Package v1beta1 is the v1beta1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1beta1
+diff --git a/pkg/apis/svcneg/v1beta1/doc.go b/pkg/apis/svcneg/v1beta1/doc.go
+index 1a65ba5..d0afdf8 100644
+--- a/pkg/apis/svcneg/v1beta1/doc.go
++++ b/pkg/apis/svcneg/v1beta1/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // +k8s:deepcopy-gen=package
+ 
+ // Package v1beta1 is the v1beta1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1beta1
+diff --git a/pkg/experimental/apis/workload/v1alpha1/doc.go b/pkg/experimental/apis/workload/v1alpha1/doc.go
+index a9f8c3c..9349c7d 100644
+--- a/pkg/experimental/apis/workload/v1alpha1/doc.go
++++ b/pkg/experimental/apis/workload/v1alpha1/doc.go
+@@ -15,5 +15,6 @@ limitations under the License.
+ 
+ // TODO: Change group name to discovery.k8s.io after approved
+ // Package v1alpha1 is the v1alpha1 version of the API.
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1alpha1

@@ -1,0 +1,28 @@
+{
+  "description": "RemoteDynamicModuleSource defines a dynamic module fetched from a remote HTTP source.",
+  "type": "object",
+  "required": [
+    "url",
+    "sha256"
+  ],
+  "properties": {
+    "sha256": {
+      "description": "SHA256 checksum that Envoy will use to verify the downloaded module binary.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "url": {
+      "description": "URL is the HTTP or HTTPS URL of the dynamic module shared library (.so file).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

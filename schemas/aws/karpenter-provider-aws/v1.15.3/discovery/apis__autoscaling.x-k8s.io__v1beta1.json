@@ -1,0 +1,41 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "autoscaling.x-k8s.io/v1beta1",
+  "resources": [
+    {
+      "name": "capacitybuffers",
+      "singularName": "capacitybuffer",
+      "namespaced": true,
+      "kind": "CapacityBuffer",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "cb"
+      ],
+      "categories": [
+        "autoscaling"
+      ],
+      "storageVersionHash": "ynU1aiGVA/Y="
+    },
+    {
+      "name": "capacitybuffers/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "CapacityBuffer",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

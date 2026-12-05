@@ -1,0 +1,29 @@
+{
+  "description": "WeightedZoneConfig defines the weight for a specific locality zone.",
+  "type": "object",
+  "required": [
+    "zone",
+    "weight"
+  ],
+  "properties": {
+    "weight": {
+      "description": "Weight defines the weight for this locality. Higher values receive more traffic. The actual traffic distribution is proportional to this value relative to other localities.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "zone": {
+      "description": "Zone specifies the topology zone this weight applies to. The value should match the topology.kubernetes.io/zone label of the nodes where endpoints are running. Zones not listed in the configuration receive a default weight of 1.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

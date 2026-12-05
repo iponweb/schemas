@@ -1,0 +1,20 @@
+{
+  "description": "BandwidthLimitResponseConfig defines the bandwidth limit configuration for the response direction.",
+  "type": "object",
+  "required": [
+    "limit"
+  ],
+  "properties": {
+    "limit": {
+      "description": "Limit specifies the bandwidth limit as a bytes-per-unit throughput rate.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitValue"
+    },
+    "responseTrailers": {
+      "description": "ResponseTrailers configures the trailer headers appended to responses when bandwidth limiting introduces delays.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitResponseTrailers"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

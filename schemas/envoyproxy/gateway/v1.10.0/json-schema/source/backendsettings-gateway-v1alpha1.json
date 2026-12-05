@@ -1,0 +1,56 @@
+{
+  "description": "BackendSettings provides the various knobs that can be set to control how traffic to a given backend will be configured. It embeds ClusterSettings (CDS-only fields) and adds route-level fields like Retry.",
+  "type": "object",
+  "properties": {
+    "circuitBreaker": {
+      "description": "Circuit Breaker settings for the upstream connections and requests. If not set, circuit breakers will be enabled with the default thresholds",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CircuitBreaker"
+    },
+    "connection": {
+      "description": "Connection includes backend connection settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendConnection"
+    },
+    "dns": {
+      "description": "DNS includes dns resolution settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DNS"
+    },
+    "healthCheck": {
+      "description": "HealthCheck allows gateway to perform active health checking on backends.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheck"
+    },
+    "http1": {
+      "description": "HTTP1 provides HTTP/1 configuration for backend connections. When both this field and the deprecated HTTP1 field on ClientTrafficPolicy are set, this field takes precedence for backend (upstream) traffic.\n\nBehavior when targeting route kinds that do not use HTTP/1:\n  - GRPCRoute, TCPRoute, TLSRoute, UDPRoute: targeting these route kinds\n    directly adds a Warning condition on the policy; the field is ignored.\n  - Gateway / ListenerSet / sectionName targets: this field is silently\n    ignored for any GRPCRoute, TCPRoute, TLSRoute, or UDPRoute destinations\n    beneath that target; no warning is emitted.\n  - gRPC-only external services (ExtProc, gRPC ExtAuth, ALS, OpenTelemetry\n    access log/metrics, tracing providers): rejected at admission on their\n    own BackendSettings via separate validation rules.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP1Settings"
+    },
+    "http2": {
+      "description": "HTTP2 provides HTTP/2 configuration for backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2Settings"
+    },
+    "http3": {
+      "description": "HTTP3 enables HTTP/3 for backend connections. HTTP/3 always runs over TLS, so the backend must be configured with TLS through a BackendTLSPolicy or the Backend's spec.tls. HTTP/3 is only supported for the backends of a route, through BackendTrafficPolicy. It is rejected for the backends of other resources, such as the external services of a SecurityPolicy or EnvoyExtensionPolicy and the sinks of an EnvoyProxy.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP3Settings"
+    },
+    "loadBalancer": {
+      "description": "LoadBalancer policy to apply when routing traffic from the gateway to the backend endpoints. Defaults to `LeastRequest`.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LoadBalancer"
+    },
+    "proxyProtocol": {
+      "description": "ProxyProtocol enables the Proxy Protocol when communicating with the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocol"
+    },
+    "retry": {
+      "description": "Retry provides more advanced usage, allowing users to customize the number of retries, retry fallback strategy, and retry triggering conditions. If not set, retry will be disabled.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Retry"
+    },
+    "tcpKeepalive": {
+      "description": "TcpKeepalive settings associated with the upstream client connection. Disabled by default.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPKeepalive"
+    },
+    "timeout": {
+      "description": "Timeout settings for the backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Timeout"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

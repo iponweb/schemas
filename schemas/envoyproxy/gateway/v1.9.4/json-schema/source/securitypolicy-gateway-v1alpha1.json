@@ -1,0 +1,52 @@
+{
+  "description": "SecurityPolicy allows the user to configure various security settings for a Gateway.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "gateway.envoyproxy.io/v1alpha1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SecurityPolicy"
+      ]
+    },
+    "metadata": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "Spec defines the desired state of SecurityPolicy.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SecurityPolicySpec"
+    },
+    "status": {
+      "description": "Status defines the current status of SecurityPolicy.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.PolicyStatus"
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "gateway.envoyproxy.io",
+      "kind": "SecurityPolicy",
+      "version": "v1alpha1"
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

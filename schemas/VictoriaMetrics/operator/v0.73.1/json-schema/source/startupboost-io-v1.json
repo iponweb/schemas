@@ -1,0 +1,12 @@
+{
+  "description": "StartupBoost defines the startup boost policy.",
+  "type": "object",
+  "properties": {
+    "cpu": {
+      "description": "cpu specifies the CPU startup boost policy. If this field is not set, no startup boost is applied.",
+      "$ref": "_definitions.json#/definitions/io.k8s.autoscaler.vertical-pod-autoscaler.pkg.apis.autoscaling.k8s.io.v1.GenericStartupBoost"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

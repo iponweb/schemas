@@ -1,0 +1,40 @@
+version: "v0.2.11"
+repository: "github.com/GoogleCloudPlatform/gke-networking-api"
+
+openapi_gen_packages:
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/fqdnnetworkpolicy/v1alpha1"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/gcpfirewall/v1"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/network/v1"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/nodenetworkconfig/v1"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/nodetopology/v1"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/trafficselector/v2"
+  - "k8s.io/api/core/v1"
+  - "k8s.io/apimachinery/pkg/api/resource"
+  - "k8s.io/apimachinery/pkg/apis/meta/v1"
+  - "k8s.io/apimachinery/pkg/runtime"
+  - "k8s.io/apimachinery/pkg/version"
+
+go_dependencies:
+  k8s.io/apimachinery: "v0.35.1"
+  k8s.io/apiserver: "v0.35.1"
+  k8s.io/api: "v0.35.1"
+  k8s.io/kube-openapi: "v0.0.0-20250910181357-589584f1c912"
+
+kubernetes_swagger_url: "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.11/api/openapi-spec/swagger.json"
+title: "gke-networking-api CRD OpenAPI"
+
+crd_names:
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/fqdnnetworkpolicy/v1alpha1.FQDNNetworkPolicy"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/gcpfirewall/v1.GCPFirewall"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/network/v1.GKENetworkParamSet"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/network/v1.Network"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/network/v1.NetworkInterface"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/network/v1.Subnetwork"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/nodenetworkconfig/v1.NodeNetworkConfig"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/nodetopology/v1.NodeTopology"
+  - "github.com/GoogleCloudPlatform/gke-networking-api/apis/trafficselector/v2.TrafficSelector"
+
+crd_path: "config/crds"
+
+host_conversion_rules:
+  "github.com/GoogleCloudPlatform/gke-networking-api": "networking.gke.io"

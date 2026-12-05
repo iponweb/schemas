@@ -1,0 +1,28 @@
+{
+  "description": "RateLimitValue defines the limits for rate limiting.",
+  "type": "object",
+  "required": [
+    "requests",
+    "unit"
+  ],
+  "properties": {
+    "requests": {
+      "description": "Requests is the number of requests (or cost units, when used with cost-based rate limiting) allowed per Unit.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

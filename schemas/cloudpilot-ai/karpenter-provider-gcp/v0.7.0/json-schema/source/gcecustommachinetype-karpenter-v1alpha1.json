@@ -1,0 +1,50 @@
+{
+  "description": "GCECustomMachineType registers a GCE custom machine type so the instance type provider can discover it, price it, and make it available for scheduling like any predefined shape. See proposals/0009-custom-machine-type-catalog.md.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "karpenter.k8s.gcp/v1alpha1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "GCECustomMachineType"
+      ]
+    },
+    "metadata": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeSpec"
+    },
+    "status": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypeStatus"
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "karpenter.k8s.gcp",
+      "kind": "GCECustomMachineType",
+      "version": "v1alpha1"
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

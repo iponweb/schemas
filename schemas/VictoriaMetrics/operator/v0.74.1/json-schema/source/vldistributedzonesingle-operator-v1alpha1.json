@@ -1,0 +1,19 @@
+{
+  "description": "VLDistributedZoneSingle defines the name and specification of a VLSingle to be created or updated.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "Name specifies the static name to be used for the new VLSingle.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "spec": {
+      "description": "Spec defines the desired state of a new or update spec for existing VLSingle.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.VLSingleSpec"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

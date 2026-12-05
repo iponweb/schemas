@@ -1,0 +1,69 @@
+{
+  "description": "ClientValidationContext holds configuration that can be used to validate the client initiating the TLS connection to the Gateway. By default, no client specific configuration is validated.",
+  "type": "object",
+  "properties": {
+    "caCertificateRefs": {
+      "description": "CACertificateRefs contains one or more references to Kubernetes objects that contain TLS certificates of the Certificate Authorities that can be used as a trust anchor to validate the certificates presented by the client.\n\nA single reference to a Kubernetes ConfigMap or a Kubernetes Secret, with the CA certificate in a key named `ca.crt` is currently supported.\n\nReferences to a resource in different namespace are invalid UNLESS there is a ReferenceGrant in the target namespace that allows the certificate to be attached.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+      }
+    },
+    "certificateHashes": {
+      "description": "An optional list of hex-encoded SHA-256 hashes. If specified, Envoy will verify that the SHA-256 of the DER-encoded presented certificate matches one of the specified values.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "crl": {
+      "description": "Crl specifies the crl configuration that can be used to validate the client initiating the TLS connection",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CrlContext"
+    },
+    "mode": {
+      "description": "Mode defines how the Gateway or Listener validates client certificates. If not specified, defaults to RequireAndVerify.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "optional": {
+      "description": "Optional set to true accepts connections even when a client doesn't present a certificate. Defaults to false, which rejects connections without a valid client certificate.\n\nDeprecated: Use Mode instead.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "spkiHashes": {
+      "description": "An optional list of base64-encoded SHA-256 hashes. If specified, Envoy will verify that the SHA-256 of the DER-encoded Subject Public Key Information (SPKI) of the presented certificate matches one of the specified values.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "subjectAltNames": {
+      "description": "An optional list of Subject Alternative name matchers. If specified, Envoy will verify that the Subject Alternative Name of the presented certificate matches one of the specified matchers",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SubjectAltNames"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "HTTP3Settings provides HTTP/3 configuration on the listener.",
+  "type": "object",
+  "properties": {
+    "advertisedPort": {
+      "description": "AdvertisedPort specifies the port advertised to clients in the HTTP/3 `alt-svc` response header. It does not change the listener or Service port. If unset, the Gateway listener port is advertised.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

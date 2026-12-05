@@ -1,0 +1,197 @@
+{
+  "description": "GCECustomMachineType registers a GCE custom machine type so the instance type provider can\ndiscover it, price it, and make it available for scheduling like any predefined shape. See\nproposals/0009-custom-machine-type-catalog.md.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "karpenter.k8s.gcp/v1alpha1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "GCECustomMachineType"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "GCECustomMachineTypeSpec registers a GCE custom machine type (e.g. n2-custom-8-24576) so it\njoins the instance type catalog alongside predefined shapes. GCP does not enumerate custom\nshapes through machineTypes.aggregatedList (the API Karpenter otherwise uses to discover\ninstance types), so a shape must be registered here before it can be scheduled onto.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "machineType",
+        "prices"
+      ],
+      "properties": {
+        "machineType": {
+          "description": "MachineType is the real GCE custom machine type name, e.g. \"n2-custom-8-24576\". Immutable\nafter creation; create a new object to register a different shape.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*-custom-[1-9][0-9]*-[1-9][0-9]*(-ext)?$",
+          "x-kubernetes-validations": [
+            {
+              "message": "machineType is immutable",
+              "rule": "self == oldSelf"
+            }
+          ]
+        },
+        "prices": {
+          "description": "Prices are the hourly prices Karpenter uses for scheduling and consolidation decisions.\nGCP does not publish prices for custom shapes (unlike predefined ones), so they must be\nsupplied explicitly until the pricing provider can compute them (see proposals/0009).",
+          "type": "object",
+          "required": [
+            "onDemand",
+            "spot"
+          ],
+          "properties": {
+            "onDemand": {
+              "description": "OnDemand is the on-demand hourly price in USD.",
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            },
+            "spot": {
+              "description": "Spot is the Spot hourly price in USD.",
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "GCECustomMachineTypeStatus contains the resolved state of the GCECustomMachineType, as\ndiscovered from GCE via machineTypes.get (which, unlike machineTypes.aggregatedList,\nsupports resolving a specific valid custom shape on demand).",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "conditions": {
+          "description": "Conditions contains signals for health and readiness.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "Condition aliases the upstream type and adds additional helper methods",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "lastTransitionTime",
+              "message",
+              "reason",
+              "status",
+              "type"
+            ],
+            "properties": {
+              "lastTransitionTime": {
+                "description": "lastTransitionTime is the last time the condition transitioned from one status to another.\nThis should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "message": {
+                "description": "message is a human readable message indicating details about the transition.\nThis may be an empty string.",
+                "type": "string",
+                "maxLength": 32768
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date\nwith respect to the current state of the instance.",
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64",
+                "minimum": 0
+              },
+              "reason": {
+                "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition.\nProducers of specific condition types may define expected values and meanings for this field,\nand whether the values are considered a guaranteed API.\nThe value should be a CamelCase string.\nThis field may not be empty.",
+                "type": "string",
+                "maxLength": 1024,
+                "minLength": 1,
+                "pattern": "^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+              },
+              "status": {
+                "description": "status of the condition, one of True, False, Unknown.",
+                "type": "string",
+                "enum": [
+                  "True",
+                  "False",
+                  "Unknown"
+                ]
+              },
+              "type": {
+                "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+                "type": "string",
+                "maxLength": 316,
+                "pattern": "^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "guestCpus": {
+          "description": "GuestCpus is the resolved vCPU count for MachineType.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "memoryMb": {
+          "description": "MemoryMb is the resolved memory, in MB, for MachineType.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "zones": {
+          "description": "Zones lists the cluster zones where MachineType was confirmed available.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "karpenter.k8s.gcp",
+      "kind": "GCECustomMachineType",
+      "version": "v1alpha1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

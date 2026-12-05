@@ -1,0 +1,28 @@
+{
+  "description": "GeoIPMaxMind configures the MaxMind provider. These database files are expected to be mounted into the Envoy container, and a sidecar container can be used to update the database files.",
+  "type": "object",
+  "properties": {
+    "anonymousIpDbSource": {
+      "description": "AnonymousIPDBSource configures the Anonymous IP database source.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    },
+    "asnDbSource": {
+      "description": "ASNDBSource configures the ASN database source.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    },
+    "cityDbSource": {
+      "description": "CityDBSource configures the City database source.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    },
+    "countryDbSource": {
+      "description": "CountryDBSource configures the Country database source.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    },
+    "ispDbSource": {
+      "description": "ISPDBSource configures the ISP database source.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

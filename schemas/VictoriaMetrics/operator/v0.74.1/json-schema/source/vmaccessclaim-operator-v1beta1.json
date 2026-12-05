@@ -1,0 +1,96 @@
+{
+  "description": "VMAccessClaim defines vm_access claim parameters used for request templating",
+  "type": "object",
+  "properties": {
+    "logsAccountID": {
+      "description": "LogsAccountID defines accountID to use for logs requests templating",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "logsExtraFilters": {
+      "description": "LogsExtraFilters defines a list of logsql filters to apply for logs requests templating",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "logsExtraStreamFilters": {
+      "description": "LogsExtraStreamFilters defines a list of logsql stream filters to apply for logs requests templating",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "logsProjectID": {
+      "description": "LogsProjectID defines projectID to use for logs requests templating",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "metricsAccountID": {
+      "description": "MetricsAccountID defines accountID to use for metrics requests templating",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "metricsExtraFilters": {
+      "description": "MetricsExtraFilters defines a list of promql filters to apply for metrics requests templating",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "metricsExtraLabels": {
+      "description": "MetricsExtraLabels defines a list of extra labels to apply for metrics requests templating",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "metricsProjectID": {
+      "description": "MetricsProjectID defines projectID to use for metrics requests templating",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

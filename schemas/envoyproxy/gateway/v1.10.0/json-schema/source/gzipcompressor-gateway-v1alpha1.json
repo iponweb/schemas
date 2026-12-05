@@ -1,0 +1,47 @@
+{
+  "description": "GzipCompressor defines the config for the Gzip compressor. The default values can be found here: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/compression/gzip/compressor/v3/gzip.proto#extension-envoy-compression-gzip-compressor",
+  "type": "object",
+  "properties": {
+    "chunkSize": {
+      "description": "ChunkSize is the size in bytes of zlib's next output buffer, from 4096 to 65536. If not set, defaults to 4096.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "compressionLevel": {
+      "description": "CompressionLevel sets the zlib compression level, from 1 (fastest compression, lowest compression ratio) to 9 (slowest compression, best compression ratio). If not set, Envoy uses the zlib default level, which is equivalent to level 6.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "compressionStrategy": {
+      "description": "CompressionStrategy selects the zlib compression strategy, which is directly related to the characteristics of the content. Most of the time \"Default\" is the best choice. If not set, defaults to Default.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "memoryLevel": {
+      "description": "MemoryLevel controls the amount of internal memory used by zlib, from 1 to 9. Higher values use more memory, but are faster and produce better compression results. If not set, defaults to 5.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "windowBits": {
+      "description": "WindowBits represents the base two logarithm of the compressor's window size, from 9 to 15. Larger window results in better compression at the expense of memory usage. If not set, defaults to 12, which will produce a 4096 bytes window.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

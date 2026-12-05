@@ -1,0 +1,28 @@
+{
+  "description": "StatusNegRef references NetworkEndpointGroup which is actively managed by controller",
+  "type": "object",
+  "required": [
+    "resourceURL",
+    "subnetURL"
+  ],
+  "properties": {
+    "resourceURL": {
+      "description": "ResourceURL is the GCE Server-defined fully-qualified URL for the GCE NEG resource",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "subnetURL": {
+      "description": "URL of the subnetwork to which all network endpoints in the NEG belong.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "CDNConfig contains configuration for CDN-enabled backends.",
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "cachePolicy": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CacheKeyPolicy"
+    },
+    "enabled": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "BandwidthLimitSpec defines the desired state of BandwidthLimit.",
+  "type": "object",
+  "properties": {
+    "request": {
+      "description": "Request configures bandwidth limits for traffic sent to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitRequestConfig"
+    },
+    "response": {
+      "description": "Response configures bandwidth limits for traffic sent from the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitResponseConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

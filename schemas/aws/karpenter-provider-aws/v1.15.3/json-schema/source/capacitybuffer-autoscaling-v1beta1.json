@@ -1,0 +1,52 @@
+{
+  "description": "CapacityBuffer is the configuration that an autoscaler can use to provision buffer capacity within a cluster. This buffer is represented by placeholder pods that trigger the Cluster Autoscaler to scale up nodes in advance, ensuring that there is always spare capacity available to handle sudden workload spikes or to speed up scaling events.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "autoscaling.x-k8s.io/v1beta1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "CapacityBuffer"
+      ]
+    },
+    "metadata": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "spec defines the desired characteristics of the buffer.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.x-k8s.autoscaling.v1beta1.CapacityBufferSpec"
+    },
+    "status": {
+      "description": "status represents the current state of the buffer and its readiness for autoprovisioning.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.x-k8s.autoscaling.v1beta1.CapacityBufferStatus"
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "autoscaling.x-k8s.io",
+      "kind": "CapacityBuffer",
+      "version": "v1beta1"
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

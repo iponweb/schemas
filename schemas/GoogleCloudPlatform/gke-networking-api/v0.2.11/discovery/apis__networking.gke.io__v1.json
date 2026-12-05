@@ -1,0 +1,212 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "networking.gke.io/v1",
+  "resources": [
+    {
+      "name": "gcpfirewalls",
+      "singularName": "gcpfirewall",
+      "namespaced": false,
+      "kind": "GCPFirewall",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "gf"
+      ],
+      "storageVersionHash": "HyJ/gxzlbmc="
+    },
+    {
+      "name": "gcpfirewalls/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "GCPFirewall",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "gkenetworkparamsets",
+      "singularName": "gkenetworkparamset",
+      "namespaced": false,
+      "kind": "GKENetworkParamSet",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "5ue9xCjAZMo="
+    },
+    {
+      "name": "gkenetworkparamsets/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "GKENetworkParamSet",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "networkinterfaces",
+      "singularName": "networkinterface",
+      "namespaced": true,
+      "kind": "NetworkInterface",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "Gf1e64rN6FY="
+    },
+    {
+      "name": "networkinterfaces/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "NetworkInterface",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "networks",
+      "singularName": "network",
+      "namespaced": false,
+      "kind": "Network",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "Uz/ezg1Rfz4="
+    },
+    {
+      "name": "networks/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "Network",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "nodenetworkconfigs",
+      "singularName": "nodenetworkconfig",
+      "namespaced": false,
+      "kind": "NodeNetworkConfig",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "nnc"
+      ],
+      "storageVersionHash": "VWTEs70x3D8="
+    },
+    {
+      "name": "nodenetworkconfigs/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "NodeNetworkConfig",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "nodetopologies",
+      "singularName": "nodetopology",
+      "namespaced": false,
+      "kind": "NodeTopology",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "tp"
+      ],
+      "storageVersionHash": "fLq1+H2Obzo="
+    },
+    {
+      "name": "nodetopologies/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "NodeTopology",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "subnetworks",
+      "singularName": "subnetwork",
+      "namespaced": false,
+      "kind": "Subnetwork",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "9ZvbGnYaPw4="
+    },
+    {
+      "name": "subnetworks/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "Subnetwork",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

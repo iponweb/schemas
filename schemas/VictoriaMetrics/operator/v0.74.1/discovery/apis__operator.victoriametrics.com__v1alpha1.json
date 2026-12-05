@@ -1,0 +1,63 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "operator.victoriametrics.com/v1alpha1",
+  "resources": [
+    {
+      "name": "vldistributed",
+      "singularName": "vldistributed",
+      "namespaced": true,
+      "kind": "VLDistributed",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "i6wdx5vAxJg="
+    },
+    {
+      "name": "vldistributed/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "VLDistributed",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "vmdistributed",
+      "singularName": "vmdistributed",
+      "namespaced": true,
+      "kind": "VMDistributed",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "LOvKqSFzskg="
+    },
+    {
+      "name": "vmdistributed/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "VMDistributed",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

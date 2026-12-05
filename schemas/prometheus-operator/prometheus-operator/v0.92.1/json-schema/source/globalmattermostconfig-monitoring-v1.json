@@ -1,0 +1,12 @@
+{
+  "description": "GlobalMattermostConfig configures global Mattermost parameters.",
+  "type": "object",
+  "properties": {
+    "webhookURL": {
+      "description": "webhookURL defines the default Mattermost Webhook URL.\n\nIt requires Alertmanager >= v0.32.0.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,32 @@
+{
+  "description": "DynamicModuleLBPolicy configures a custom load balancing algorithm implemented as a dynamic module (runtime-loaded shared library). The module must be registered in the EnvoyProxy resource's dynamicModules allowlist.\n\nSee https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/load_balancing_policies/dynamic_modules/v3/dynamic_modules.proto",
+  "type": "object",
+  "required": [
+    "name",
+    "lbPolicyName"
+  ],
+  "properties": {
+    "config": {
+      "description": "Config is optional configuration for the module's load balancer implementation. This is serialized and passed to the module's initialization function.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
+    },
+    "lbPolicyName": {
+      "description": "LBPolicyName identifies a specific load balancer implementation within the dynamic module. A single shared library can contain multiple LB policy implementations. This value is passed to the module's initialization function to select the appropriate implementation.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "name": {
+      "description": "Name references a dynamic module registered in the EnvoyProxy resource's dynamicModules list. The referenced module must exist in the registry; otherwise, the policy will be rejected.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

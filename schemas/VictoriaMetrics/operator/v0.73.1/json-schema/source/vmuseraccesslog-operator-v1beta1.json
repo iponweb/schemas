@@ -1,0 +1,12 @@
+{
+  "description": "VMUserAccessLog defines per-user access log configuration for vmauth.",
+  "type": "object",
+  "properties": {
+    "filters": {
+      "description": "Filters defines optional filters that control which requests are logged.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMUserAccessLogFilters"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

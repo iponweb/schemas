@@ -1,0 +1,22 @@
+{
+  "description": "EndpointOverride defines the configuration for endpoint override. This allows endpoint picking to be implemented based on request headers or metadata. It extracts selected override endpoints from the specified sources (request headers, metadata, etc.). If no valid endpoint in the override list, then the configured load balancing policy is used as fallback.",
+  "type": "object",
+  "required": [
+    "extractFrom"
+  ],
+  "properties": {
+    "extractFrom": {
+      "description": "ExtractFrom defines the sources to extract endpoint override information from.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EndpointOverrideExtractFrom"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,91 @@
+{
+  "description": "HTTPConfig defines a client HTTP configuration for VMAlertmanagerConfig objects See https://prometheus.io/docs/alerting/latest/configuration/#http_config",
+  "type": "object",
+  "properties": {
+    "authorization": {
+      "description": "Authorization header configuration for the client. This is mutually exclusive with BasicAuth and is only available starting from Alertmanager v0.22+.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.Authorization"
+    },
+    "basic_auth": {
+      "description": "BasicAuth for the client.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.BasicAuth"
+    },
+    "bearer_token_file": {
+      "description": "BearerTokenFile defines filename for bearer token, it must be mounted to pod.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bearer_token_secret": {
+      "description": "The secret's key that contains the bearer token It must be at them same namespace as CRD",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    "follow_redirects": {
+      "description": "FollowRedirects controls redirects for scraping.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "http_headers": {
+      "description": "HTTPHeaders defines custom HTTP headers to be sent along with each request. Only supported starting from Alertmanager v0.28.0; ignored by older versions.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.HTTPHeaderConfig"
+      }
+    },
+    "noProxy": {
+      "description": "NoProxy defines a comma-separated string that can contain IPs, CIDR notation, domain names that should be excluded from proxying. IP and domain names can contain port numbers.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oauth2": {
+      "description": "OAuth2 client credentials used to fetch a token for the targets.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.OAuth2"
+    },
+    "proxyConnectHeader": {
+      "description": "ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "default": {},
+          "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+        }
+      }
+    },
+    "proxyFromEnvironment": {
+      "description": "ProxyFromEnvironment defines whether to use the proxy configuration defined by environment variables (HTTP_PROXY, HTTPS_PROXY, and NO_PROXY).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "proxyURL": {
+      "description": "ProxyUrl defines the HTTP proxy server to use.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tls_config": {
+      "description": "TLS configuration for the client.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.TLSConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

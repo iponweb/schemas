@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "accessLog": {
+      "description": "AccessLogs defines accesslog parameters for managed proxies. If unspecified, will send default format to stdout.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLog"
+    },
+    "metrics": {
+      "description": "Metrics defines metrics configuration for managed proxies.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyMetrics"
+    },
+    "requestID": {
+      "description": "RequestID configures Envoy request ID behavior.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestIDSettings"
+    },
+    "tracing": {
+      "description": "Tracing defines tracing configuration for managed proxies. If unspecified, will not send tracing data.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyTracing"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

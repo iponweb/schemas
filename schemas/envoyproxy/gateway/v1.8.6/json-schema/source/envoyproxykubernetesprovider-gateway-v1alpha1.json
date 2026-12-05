@@ -1,0 +1,39 @@
+{
+  "description": "EnvoyProxyKubernetesProvider defines configuration for the Kubernetes resource provider.",
+  "type": "object",
+  "properties": {
+    "envoyDaemonSet": {
+      "description": "EnvoyDaemonSet defines the desired state of the Envoy daemonset resource. Disabled by default, a deployment resource is used instead to provision the Envoy Proxy fleet",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesDaemonSetSpec"
+    },
+    "envoyDeployment": {
+      "description": "EnvoyDeployment defines the desired state of the Envoy deployment resource. If unspecified, default settings for the managed Envoy deployment resource are applied.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesDeploymentSpec"
+    },
+    "envoyHpa": {
+      "description": "EnvoyHpa defines the Horizontal Pod Autoscaler settings for Envoy Proxy Deployment. If the HPA is set, the Replicas field from EnvoyDeployment will be ignored, and the number of replicas is solely managed by the HPA. Use MinReplicas to control the lower bound of the replica count instead.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesHorizontalPodAutoscalerSpec"
+    },
+    "envoyPDB": {
+      "description": "EnvoyPDB allows to control the pod disruption budget of an Envoy Proxy.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesPodDisruptionBudgetSpec"
+    },
+    "envoyService": {
+      "description": "EnvoyService defines the desired state of the Envoy service resource. If unspecified, default settings for the managed Envoy service resource are applied.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesServiceSpec"
+    },
+    "envoyServiceAccount": {
+      "description": "EnvoyServiceAccount defines the desired state of the Envoy service account resource.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesServiceAccountSpec"
+    },
+    "useListenerPortAsContainerPort": {
+      "description": "UseListenerPortAsContainerPort disables the port shifting feature in the Envoy Proxy. When set to false (default value), if the service port is a privileged port (1-1023), add a constant to the value converting it into an ephemeral port. This allows the container to bind to the port without needing a CAP_NET_BIND_SERVICE capability.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

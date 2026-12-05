@@ -1,0 +1,169 @@
+{
+  "description": "KubeletConfiguration defines args to be used when configuring kubelet on provisioned nodes. They are a vswitch of the upstream types, recognizing not all options may be supported. Wherever possible, the types and names should reflect the upstream kubelet types. https://pkg.go.dev/k8s.io/kubelet/config/v1beta1#KubeletConfiguration https://github.com/kubernetes/kubernetes/blob/9f82d81e55cafdedab619ea25cabf5d42736dacf/cmd/kubelet/app/options/options.go#L53",
+  "type": "object",
+  "properties": {
+    "clusterDNS": {
+      "description": "clusterDNS is a list of IP addresses for the cluster DNS server. Note that not all providers may use all addresses.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "cpuCFSQuota": {
+      "description": "CPUCFSQuota enables CPU CFS quota enforcement for containers that specify CPU limits.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evictionHard": {
+      "description": "EvictionHard is the map of signal names to quantities that define hard eviction thresholds",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "evictionMaxPodGracePeriod": {
+      "description": "EvictionMaxPodGracePeriod is the maximum allowed grace period (in seconds) to use when terminating pods in response to soft eviction thresholds being met.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "evictionSoft": {
+      "description": "EvictionSoft is the map of signal names to quantities that define soft eviction thresholds",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "evictionSoftGracePeriod": {
+      "description": "EvictionSoftGracePeriod is the map of signal names to quantities that define grace periods for each eviction signal",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+      }
+    },
+    "failSwapOn": {
+      "description": "FailSwapOn tells the kubelet to fail to start if swap is enabled on the node. Must be explicitly set to false for memorySwap.swapBehavior LimitedSwap, unless linuxNodeConfig.swapConfig creates the swap file: the provider then defaults it to false for the node. Default: true",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "imageGCHighThresholdPercent": {
+      "description": "ImageGCHighThresholdPercent is the percent of disk usage after which image garbage collection is always run. The percent is calculated by dividing this field value by 100, so this field must be between 0 and 100, inclusive. When specified, the value must be greater than ImageGCLowThresholdPercent.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "imageGCLowThresholdPercent": {
+      "description": "ImageGCLowThresholdPercent is the percent of disk usage before which image garbage collection is never run. Lowest disk usage to garbage collect to. The percent is calculated by dividing this field value by 100, so the field value must be between 0 and 100, inclusive. When specified, the value must be less than imageGCHighThresholdPercent",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "kubeReserved": {
+      "description": "KubeReserved contains resources reserved for Kubernetes system components.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "maxParallelImagePulls": {
+      "description": "MaxParallelImagePulls sets the maximum number of image pulls in parallel. Values above 1 require SerializeImagePulls to be explicitly set to false. Nodes with many DaemonSets pulling cold images concurrently (a common case right after a fresh node joins the cluster) benefit most from raising this above the kubelet default of 1.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "maxPods": {
+      "description": "MaxPods is an override for the maximum number of pods that can run on a worker node instance.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "memorySwap": {
+      "description": "MemorySwap configures swap memory available to container workloads. Swap that the provider creates is requested separately through linuxNodeConfig.swapConfig; without it, providing a swap device or file is up to the node image or a DaemonSet.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.MemorySwapConfiguration"
+    },
+    "podsPerCore": {
+      "description": "PodsPerCore is an override for the number of pods that can run on a worker node instance based on the number of cpu cores. This value cannot exceed MaxPods, so, if MaxPods is a lower value, that value will be used.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "serializeImagePulls": {
+      "description": "SerializeImagePulls, when enabled, tells the kubelet to pull images one at a time. Must be explicitly set to false to set MaxParallelImagePulls above 1. Default: true",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "shutdownGracePeriod": {
+      "description": "ShutdownGracePeriod is how long the node delays its shutdown so that pods can terminate, for example when GCE stops or deletes the VM. It turns on graceful node shutdown. Spot nodes default to 30s; on-demand nodes default to 0s. Source node pool shutdown settings are not inherited.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    },
+    "shutdownGracePeriodCriticalPods": {
+      "description": "ShutdownGracePeriodCriticalPods is the part of shutdownGracePeriod reserved for critical pods, which terminate after all other pods. Spot nodes default to 15s; on-demand nodes default to 0s. When only shutdownGracePeriod is set, a larger Spot default is lowered to it.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    },
+    "systemReserved": {
+      "description": "SystemReserved contains resources reserved for OS system daemons and kernel memory.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

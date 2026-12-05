@@ -1,0 +1,24 @@
+{
+  "description": "OTLPGRPCSpec defines OTLP gRPC ingestion server configuration",
+  "type": "object",
+  "required": [
+    "listenPort"
+  ],
+  "properties": {
+    "listenPort": {
+      "description": "ListenPort defines listen port for OTLP gRPC requests",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    },
+    "tlsConfig": {
+      "description": "TLSConfig enables TLS for incoming gRPC requests at the given ListenPort. If unset, TLS is disabled for the gRPC listener.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1.TLSServerConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

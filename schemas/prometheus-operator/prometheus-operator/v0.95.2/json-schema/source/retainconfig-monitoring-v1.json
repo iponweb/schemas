@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": [
+    "retentionPeriod"
+  ],
+  "properties": {
+    "retentionPeriod": {
+      "description": "retentionPeriod defines how long the scaled-down shard(s) need to be kept before being deleted.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

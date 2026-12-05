@@ -1,0 +1,29 @@
+{
+  "description": "ExtensionBackend binds an extension's backend alias to a backend resource.",
+  "type": "object",
+  "required": [
+    "name",
+    "backendRef"
+  ],
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references the backend for HTTP callouts. References to another namespace require a ReferenceGrant allowing the policy that declares this binding.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendSettings": {
+      "description": "BackendSettings configures connections and traffic for this binding's cluster. Request timeouts and retries are controlled by the extension's callout API. RequestTimeout and StreamIdleTimeout are not supported here. DynamicModule load balancing is not supported here. HTTP3 is not supported for extension backends.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClusterSettings"
+    },
+    "name": {
+      "description": "Name is the alias used by extensions. It must be a lowercase DNS label and unique within this policy.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

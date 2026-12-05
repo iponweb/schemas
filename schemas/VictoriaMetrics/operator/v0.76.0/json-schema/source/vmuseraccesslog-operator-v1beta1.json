@@ -1,0 +1,26 @@
+{
+  "description": "VMUserAccessLog defines per-user access log configuration for vmauth.",
+  "type": "object",
+  "properties": {
+    "filters": {
+      "description": "Filters defines optional filters that control which requests are logged.",
+      "$ref": "_definitions.json#/definitions/com.victoriametrics.operator.v1beta1.VMUserAccessLogFilters"
+    },
+    "headers": {
+      "description": "Headers lists request header names to include in access log entries. Requires vmauth v1.153.0 or newer.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

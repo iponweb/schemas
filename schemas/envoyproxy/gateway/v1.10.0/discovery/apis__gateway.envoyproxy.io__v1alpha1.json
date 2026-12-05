@@ -1,0 +1,265 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "gateway.envoyproxy.io/v1alpha1",
+  "resources": [
+    {
+      "name": "securitypolicies",
+      "singularName": "securitypolicy",
+      "namespaced": true,
+      "kind": "SecurityPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "sp"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "PT4oeEnhlIA="
+    },
+    {
+      "name": "securitypolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "SecurityPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "backends",
+      "singularName": "backend",
+      "namespaced": true,
+      "kind": "Backend",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "be"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "7+Hlwwtgg50="
+    },
+    {
+      "name": "backends/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "Backend",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "backendtrafficpolicies",
+      "singularName": "backendtrafficpolicy",
+      "namespaced": true,
+      "kind": "BackendTrafficPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "btp"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "3OLJ36VFN/Y="
+    },
+    {
+      "name": "backendtrafficpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "BackendTrafficPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "clienttrafficpolicies",
+      "singularName": "clienttrafficpolicy",
+      "namespaced": true,
+      "kind": "ClientTrafficPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "ctp"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "0Yz8+J6EMKM="
+    },
+    {
+      "name": "clienttrafficpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "ClientTrafficPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "envoyextensionpolicies",
+      "singularName": "envoyextensionpolicy",
+      "namespaced": true,
+      "kind": "EnvoyExtensionPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "eep"
+      ],
+      "storageVersionHash": "wnrmh5sXUzY="
+    },
+    {
+      "name": "envoyextensionpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "EnvoyExtensionPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "envoypatchpolicies",
+      "singularName": "envoypatchpolicy",
+      "namespaced": true,
+      "kind": "EnvoyPatchPolicy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "epp"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "fSxVRvIw7W8="
+    },
+    {
+      "name": "envoypatchpolicies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "EnvoyPatchPolicy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "envoyproxies",
+      "singularName": "envoyproxy",
+      "namespaced": true,
+      "kind": "EnvoyProxy",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "eproxy"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "aioXKsOq8mk="
+    },
+    {
+      "name": "envoyproxies/status",
+      "singularName": "",
+      "namespaced": true,
+      "kind": "EnvoyProxy",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    },
+    {
+      "name": "httproutefilters",
+      "singularName": "httproutefilter",
+      "namespaced": true,
+      "kind": "HTTPRouteFilter",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "shortNames": [
+        "hrf"
+      ],
+      "categories": [
+        "envoy-gateway"
+      ],
+      "storageVersionHash": "Rp2jJBNEzH8="
+    }
+  ]
+}

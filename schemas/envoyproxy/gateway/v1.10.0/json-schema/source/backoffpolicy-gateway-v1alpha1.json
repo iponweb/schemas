@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "baseInterval": {
+      "description": "BaseInterval is the base interval between retries.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maxInterval": {
+      "description": "MaxInterval is the maximum interval between retries. This parameter is optional, but must be greater than or equal to the base_interval if set. The default is 10 times the base_interval",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

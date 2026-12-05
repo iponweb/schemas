@@ -1,0 +1,15 @@
+{
+  "description": "SwapEncryptionConfig defines the encryption of the swap file.",
+  "type": "object",
+  "properties": {
+    "disabled": {
+      "description": "Disabled turns off the encryption of the swap file.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,59 @@
+{
+  "description": "NegCondition contains details for the current condition of this NEG.",
+  "type": "object",
+  "required": [
+    "type",
+    "status",
+    "lastTransitionTime",
+    "reason",
+    "message"
+  ],
+  "properties": {
+    "lastTransitionTime": {
+      "description": "Last time the condition transitioned from one status to another.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "message": {
+      "description": "A human readable message indicating details about the transition. This field may be empty.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "observedGeneration": {
+      "description": "ObservedGeneration will not be set for ServiceNetworkEndpointGroup as the spec is empty.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "reason": {
+      "description": "The reason for the condition's last transition",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "status": {
+      "description": "Status of the condition, one of True, False, Unknown.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "Type is the type of the condition.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

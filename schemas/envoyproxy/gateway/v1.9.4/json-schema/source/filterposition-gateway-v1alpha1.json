@@ -1,0 +1,33 @@
+{
+  "description": "FilterPosition defines the position of an Envoy HTTP filter in the filter chain.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "after": {
+      "description": "After defines the filter that should come after the filter. Only one of Before or After must be set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "before": {
+      "description": "Before defines the filter that should come before the filter. Only one of Before or After must be set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name of the filter.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,33 @@
+{
+  "description": "PathMatch defines the matching criteria for the HTTP path of a request.",
+  "type": "object",
+  "required": [
+    "value"
+  ],
+  "properties": {
+    "invert": {
+      "description": "Invert specifies whether the value match result will be inverted.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type specifies how to match against the value of the path.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value specifies the HTTP path.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

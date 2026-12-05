@@ -1,0 +1,14 @@
+{
+  "description": "OIDCCookieConfig defines the cookie configuration for OAuth2 cookies.",
+  "type": "object",
+  "properties": {
+    "sameSite": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

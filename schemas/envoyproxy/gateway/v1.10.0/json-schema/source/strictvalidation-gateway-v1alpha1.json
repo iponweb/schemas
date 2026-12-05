@@ -1,0 +1,36 @@
+{
+  "description": "StrictValidation defines the configuration that Strict Lua validation runs with.\n\nThis configuration only applies to the Strict validation mode; it has no effect on the InsecureSyntax and Disabled modes.",
+  "type": "object",
+  "properties": {
+    "allowedEnvVars": {
+      "description": "AllowedEnvVars is the list of environment variable names that Lua scripts are permitted to access during validation (via os.getenv, os.setenv). Matching is exact and case-sensitive. When empty, access to all environment variables is denied. Blank or whitespace-only entries are rejected.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "allowedPaths": {
+      "description": "AllowedPaths is the list of filesystem path prefixes that Lua scripts are permitted to access during validation (via io.open, io.input, io.output, io.lines, os.remove, os.rename). A path is allowed when it equals an entry or is contained within an entry's subtree (e.g. \"/tmp\" allows \"/tmp/file.txt\"). Paths are normalized (separators collapsed, made absolute) before matching, and any \".\" or \"..\" traversal segment is always rejected. When empty, all filesystem access is denied. Blank or whitespace-only entries are rejected, as they would otherwise match every path and disable the sandbox. The filesystem root (\"/\") is likewise rejected, as it would allow access to the entire filesystem and defeat the sandbox. Note that a built-in set of sensitive paths is always denied, even if they are added to the allowed paths here: /etc, /proc, /sys, /certs, /var/run/secrets, and /run/secrets.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

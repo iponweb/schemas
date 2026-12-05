@@ -1,0 +1,32 @@
+{
+  "description": "Retry defines the retry strategy to be applied.",
+  "type": "object",
+  "properties": {
+    "numAttemptsPerPriority": {
+      "description": "NumAttemptsPerPriority defines the number of requests (initial attempt + retries) that should be sent to the same priority before switching to a different one. If not specified or set to 0, all requests are sent to the highest priority that is healthy.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "numRetries": {
+      "description": "NumRetries is the number of retries to be attempted. Defaults to 2.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "perRetry": {
+      "description": "PerRetry is the retry policy to be applied per retry attempt.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PerRetryPolicy"
+    },
+    "retryOn": {
+      "description": "RetryOn specifies the retry trigger condition.\n\nIf not specified, the default is to retry on connect-failure,refused-stream,unavailable,cancelled,retriable-status-codes(503).",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RetryOn"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

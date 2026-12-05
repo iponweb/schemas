@@ -1,0 +1,23 @@
+{
+  "description": "TargetSelectorNamespaces determines which namespaces are considered for target selection.",
+  "type": "object",
+  "required": [
+    "from"
+  ],
+  "properties": {
+    "from": {
+      "description": "From indicates how namespaces are selected for this target selector.\n\nAll means all namespaces watched by Envoy Gateway. Selector means namespaces watched by Envoy Gateway that match Selector.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "selector": {
+      "description": "Selector selects namespaces when From is set to Selector.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

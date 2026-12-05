@@ -1,0 +1,51 @@
+{
+  "description": "BackendSpec describes the desired state of BackendSpec.",
+  "type": "object",
+  "properties": {
+    "appProtocols": {
+      "description": "AppProtocols defines the application protocols to be supported when connecting to the backend.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "endpoints": {
+      "description": "Endpoints defines the endpoints to be used when connecting to the backend.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendEndpoint"
+      }
+    },
+    "fallback": {
+      "description": "Fallback indicates whether the backend is designated as a fallback. It is highly recommended to configure active or passive health checks to ensure that failover can be detected when the active backends become unhealthy and to automatically readjust once the primary backends are healthy again. The overprovisioning factor is set to 1.4, meaning the fallback backends will only start receiving traffic when the health of the active backends falls below 72%.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "tls": {
+      "description": "TLS defines the TLS settings for the backend. If TLS is specified here and a BackendTLSPolicy is also configured for the backend, the final TLS settings will be a merge of both configurations. In case of overlapping fields, the values defined in the BackendTLSPolicy will take precedence.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTLSSettings"
+    },
+    "type": {
+      "description": "Type defines the type of the backend. Defaults to \"Endpoints\"",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

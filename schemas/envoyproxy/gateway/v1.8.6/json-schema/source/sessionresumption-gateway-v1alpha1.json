@@ -1,0 +1,16 @@
+{
+  "description": "SessionResumption defines supported tls session resumption methods and their associated configuration.",
+  "type": "object",
+  "properties": {
+    "stateful": {
+      "description": "Stateful defines setting for stateful (session-id based) session resumption",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatefulTLSSessionResumption"
+    },
+    "stateless": {
+      "description": "Stateless defines setting for stateless (session-ticket based) session resumption",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatelessTLSSessionResumption"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

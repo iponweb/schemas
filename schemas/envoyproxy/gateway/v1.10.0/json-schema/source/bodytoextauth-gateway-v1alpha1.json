@@ -1,0 +1,23 @@
+{
+  "description": "BodyToExtAuth defines the Body to Ext Auth configuration",
+  "type": "object",
+  "properties": {
+    "maxRequestBytes": {
+      "description": "MaxRequestBytes is the maximum size of a message body that the filter will hold in memory. Envoy will return HTTP 413 and will not initiate the authorization process when buffer reaches the number set in this field. Note that this setting will have precedence over failOpen mode. Defaults to 32768 bytes (32KiB), which matches the default per-connection buffer limit.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "packAsBytes": {
+      "description": "PackAsBytes, when true, sends the request body to the external authorization service as raw bytes, populating the raw_body field of the HTTP request attribute context. Otherwise, the body is sent as a UTF-8 string in the body field. This field is only supported for gRPC external authorization services. Defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

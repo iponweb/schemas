@@ -1,0 +1,15 @@
+{
+  "description": "ChunkEncodingSpec configures per-chunk-type encoding overrides.",
+  "type": "object",
+  "properties": {
+    "floats": {
+      "description": "floats selects the encoding used for float chunks. Valid values are \"Xor\" and \"Xor2\".\n\nNotice:\n * Setting \"Xor\" is incompatible with --enable-feature=st-storage\n(XOR chunks do not store start timestamps).\n * Setting \"Xor2\" automatically adds the `xor2-encoding` feature flag.\n\nIt requires Prometheus >= v3.13.0.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

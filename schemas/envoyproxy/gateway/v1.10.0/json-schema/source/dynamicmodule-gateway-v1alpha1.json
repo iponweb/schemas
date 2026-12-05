@@ -1,0 +1,37 @@
+{
+  "description": "DynamicModule defines a dynamic module HTTP filter to be loaded by Envoy. The module must be registered in the EnvoyProxy resource's dynamicModules allowlist by the infrastructure operator.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "config": {
+      "description": "Config is the configuration for the dynamic module filter. This is serialized as JSON and passed to the module's initialization function.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
+    },
+    "filterName": {
+      "description": "FilterName identifies a specific filter implementation within the dynamic module. A single shared library can contain multiple filter implementations. This value is passed to the module's HTTP filter config init function to select the appropriate implementation. If not specified, defaults to an empty string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name references a dynamic module registered in the EnvoyProxy resource's dynamicModules list. The referenced module must exist in the registry; otherwise, the policy will be rejected.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "terminalFilter": {
+      "description": "TerminalFilter indicates that this dynamic module handles requests without requiring an upstream backend. The module is responsible for generating and sending the response to downstream directly. Defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

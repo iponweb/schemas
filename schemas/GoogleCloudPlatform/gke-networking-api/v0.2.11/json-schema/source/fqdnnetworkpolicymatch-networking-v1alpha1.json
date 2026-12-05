@@ -1,0 +1,22 @@
+{
+  "description": "FQDNNetworkPolicyMatch specifies which FQDNs are allowed as peers of the selected pods.Exactly one of the sub-fields of FQDNNetworkPolicyMatch must be set. An empty struct is not allowed. A struct setting both Name and Pattern is not allowed.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "Name specifies the literal FQDN to match. If this is specified, no other match types may be specified in the same struct.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pattern": {
+      "description": "Pattern allows matching FQDNs using wildcard specifiers. If this is specified, no other match types may be specified in the same struct. \"*\" matches 0 or more DNS valid characters (except for \".\"), and may occur anywhere in the pattern. As a special case, the \"*\" character by itself acts as a wildcard, matching all domain names.\n\nExamples:\n\n  - `*.google.com` matches subdomains of google.com at that level\n    - \"www.google.com\" and \"mail.google.com\" match, however \"google.com\",\n      \"sub.subdomain.google.com\", and \"kubernetes.io\" do not.\n  - `sub*.google.com` matches subdomains of google.com where the subdomain\n    component begins with \"sub\"\n    - \"sub.google.com\" and \"subdomain.google.com\" match, however\n      \"www.google.com\", \"mail.google.com\", and \"google.com do not.\n  - `*.*.google.com` matches subdomains of google.com at that level\n    - \"sub.subdomain.google.com\" matches, however \"google.com\" and\n      \"mail.google.com\" do not.\n  - `*a*.google.com` matches subdomains of google.com that contain an \"a\" at\n    that level\n    - \"mail.google.com\", \"maps.google.com\", and\n      \"subdomain.maps.google.com\" match, however \"google.com\" and\n      \"cloud.google.com\" do not.\n  - `*` by itself is a wild-card that matches all domains\n    - \"www.google.com\", \"kubernetes.io\", and \"sub.subdomain.google.com\"\n      all match",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

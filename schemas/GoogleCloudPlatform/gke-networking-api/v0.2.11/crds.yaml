@@ -1,0 +1,2650 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: fqdnnetworkpolicies.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: FQDNNetworkPolicy
+    listKind: FQDNNetworkPolicyList
+    plural: fqdnnetworkpolicies
+    shortNames:
+    - fqdnnp
+    singular: fqdnnetworkpolicy
+  scope: Namespaced
+  versions:
+  - name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: 'FQDNNetworkPolicy specifies which Fully-Qualified Domain Names
+          a
+
+          workload is allowed to egress to. FQDNNetworkPolicy has no effect
+
+          on the allowed ingress traffic.
+
+
+          FQDNNetworkPolicy works additively with Kubernetes Network Policies.
+
+          Traffic matching either a Kubernetes NetworkPolicy or a FQDNNetworkPolicy
+
+          will be allowed to egress the workload.'
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: Spec is the desired configuration for FQDN Network Policy.
+            properties:
+              egress:
+                description: 'Egress specifies a list of rules applied to the selected
+                  pods.
+
+                  All egress rules are enforced using an implicit deny model
+
+                  (like Kubernetes Network Policies) -- only packets destined for
+
+                  IPs resolving the matching FQDNs and ports are allowed.
+
+
+                  Egress may not be missing or empty - it must contain at least 1
+
+                  entry.'
+                items:
+                  description: 'FQDNNetworkPolicyEgressRule identifies a set of endpoints
+                    traffic is allowed
+
+                    to. The exact L4 endpoints are constructed as a cross-product
+                    between the
+
+                    matches and ports lists.'
+                  properties:
+                    matches:
+                      description: 'Matches specifies the FQDN peers to which egress
+                        traffic is allowed.
+
+                        Matches may not be missing or empty - it must contain at least
+                        1
+
+                        entry.'
+                      items:
+                        description: 'FQDNNetworkPolicyMatch specifies which FQDNs
+                          are allowed as peers of the
+
+                          selected pods.Exactly one of the sub-fields of FQDNNetworkPolicyMatch
+                          must be
+
+                          set. An empty struct is not allowed. A struct setting both
+                          Name and Pattern
+
+                          is not allowed.'
+                        maxProperties: 1
+                        minProperties: 1
+                        properties:
+                          name:
+                            description: 'Name specifies the literal FQDN to match.
+                              If this is specified,
+
+                              no other match types may be specified in the same struct.'
+                            pattern: ^([a-zA-Z0-9]([-a-zA-Z0-9_]*[a-zA-Z0-9])*\.?)*$
+                            type: string
+                          pattern:
+                            description: "Pattern allows matching FQDNs using wildcard\
+                              \ specifiers. If this\nis specified, no other match\
+                              \ types may be specified in the same\nstruct.\n\"*\"\
+                              \ matches 0 or more DNS valid characters (except for\
+                              \ \".\"), and may occur\nanywhere in the pattern.\n\
+                              As a special case, the \"*\" character by itself acts\
+                              \ as a wildcard,\nmatching all domain names.\n\nExamples:\n\
+                              \n  - `*.google.com` matches subdomains of google.com\
+                              \ at that level\n    - \"www.google.com\" and \"mail.google.com\"\
+                              \ match, however \"google.com\",\n      \"sub.subdomain.google.com\"\
+                              , and \"kubernetes.io\" do not.\n  - `sub*.google.com`\
+                              \ matches subdomains of google.com where the subdomain\n\
+                              \    component begins with \"sub\"\n    - \"sub.google.com\"\
+                              \ and \"subdomain.google.com\" match, however\n    \
+                              \  \"www.google.com\", \"mail.google.com\", and \"google.com\
+                              \ do not.\n  - `*.*.google.com` matches subdomains of\
+                              \ google.com at that level\n    - \"sub.subdomain.google.com\"\
+                              \ matches, however \"google.com\" and\n      \"mail.google.com\"\
+                              \ do not.\n  - `*a*.google.com` matches subdomains of\
+                              \ google.com that contain an \"a\" at\n    that level\n\
+                              \    - \"mail.google.com\", \"maps.google.com\", and\n\
+                              \      \"subdomain.maps.google.com\" match, however\
+                              \ \"google.com\" and\n      \"cloud.google.com\" do\
+                              \ not.\n  - `*` by itself is a wild-card that matches\
+                              \ all domains\n    - \"www.google.com\", \"kubernetes.io\"\
+                              , and \"sub.subdomain.google.com\"\n      all match"
+                            pattern: ^([a-zA-Z0-9*]([-a-zA-Z0-9_*]*[a-zA-Z0-9*])*\.?)*$
+                            type: string
+                        type: object
+                      minItems: 1
+                      type: array
+                      x-kubernetes-list-type: atomic
+                    ports:
+                      description: 'Ports specifies the destination L4 port and protocol
+                        allowed to
+
+                        egress the pod.
+
+                        If ports is missing or empty, all ports and protocols are
+                        allowed.'
+                      items:
+                        description: 'FQDNNetworkPolicyPort specifies which remote
+                          port and protocol is a valid
+
+                          peer of the selected pod.'
+                        properties:
+                          port:
+                            description: 'Port is L4 Port.
+
+                              If Port is missing or empty, it matches all ports.'
+                            format: int32
+                            maximum: 65535
+                            minimum: 1
+                            type: integer
+                          protocol:
+                            description: 'Protocol is the L4 protocol. Valid options
+                              are "TCP", "UDP",
+
+                              or "ALL".
+
+                              If Protocol is missing or empty, it defaults to allowing
+                              all
+
+                              protocols.'
+                            enum:
+                            - TCP
+                            - UDP
+                            - ALL
+                            type: string
+                        type: object
+                      type: array
+                      x-kubernetes-list-type: atomic
+                  required:
+                  - matches
+                  type: object
+                minItems: 1
+                type: array
+                x-kubernetes-list-type: atomic
+              podSelector:
+                description: 'PodSelector defines which workloads are selected by
+                  the Policy.
+
+                  An empty PodSelector selects all pods in the namespace.'
+                properties:
+                  matchExpressions:
+                    description: matchExpressions is a list of label selector requirements.
+                      The requirements are ANDed.
+                    items:
+                      description: 'A label selector requirement is a selector that
+                        contains values, a key, and an operator that
+
+                        relates the key and values.'
+                      properties:
+                        key:
+                          description: key is the label key that the selector applies
+                            to.
+                          type: string
+                        operator:
+                          description: 'operator represents a key''s relationship
+                            to a set of values.
+
+                            Valid operators are In, NotIn, Exists and DoesNotExist.'
+                          type: string
+                        values:
+                          description: 'values is an array of string values. If the
+                            operator is In or NotIn,
+
+                            the values array must be non-empty. If the operator is
+                            Exists or DoesNotExist,
+
+                            the values array must be empty. This array is replaced
+                            during a strategic
+
+                            merge patch.'
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: atomic
+                      required:
+                      - key
+                      - operator
+                      type: object
+                    type: array
+                    x-kubernetes-list-type: atomic
+                  matchLabels:
+                    additionalProperties:
+                      type: string
+                    description: 'matchLabels is a map of {key,value} pairs. A single
+                      {key,value} in the matchLabels
+
+                      map is equivalent to an element of matchExpressions, whose key
+                      field is "key", the
+
+                      operator is "In", and the values array contains only "value".
+                      The requirements are ANDed.'
+                    type: object
+                type: object
+                x-kubernetes-map-type: atomic
+            required:
+            - egress
+            - podSelector
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: gcpfirewalls.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: GCPFirewall
+    listKind: GCPFirewallList
+    plural: gcpfirewalls
+    shortNames:
+    - gf
+    singular: gcpfirewall
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: 'GCPFirewall describes a GCP firewall spec that can be used to
+          configure GCE
+
+          firewalls. A GCPFirewallSpec will correspond 1:1 with a GCE firewall rule.'
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          description:
+            description: 'Description describes a GCP firewall in a human-readable
+              way. Usually it
+
+              provides also information on the producer of this GCPFirewall
+
+              custom resource.'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: 'Spec is the desired configuration for GCP firewall
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status'
+            properties:
+              action:
+                default: ALLOW
+                description: 'Rule action of the firewall rule. Only allow action
+                  is supported. If not
+
+                  specified, defaults to ALLOW.'
+                enum:
+                - ALLOW
+                type: string
+              disabled:
+                description: If set to true, the GCPFirewall is not synced by the
+                  controller.
+                type: boolean
+              ingress:
+                description: 'A collection of sources and destinations to determine
+                  which ingress traffic is allowed.
+
+                  If source is nil or empty, the traffic is allowed from all sources
+                  (0.0.0.0/0).
+
+                  If destination is nil or empty, the traffic is allowed to all kubernetes
+                  cluster entities
+
+                  (nodes, pods and services) from the specified sources.
+
+                  If both are nil, the traffic is allowed from all sources (0.0.00/0)
+                  to the cluster entities.'
+                properties:
+                  destination:
+                    description: ' Destination specifies the target of the firewall
+                      rule. If this field is empty,
+
+                      this rule allows traffic from specified sources to all kubernetes
+                      cluster entities.'
+                    properties:
+                      ipBlocks:
+                        description: 'IPBlocks specify the set of destination CIDRs
+                          that the rule applies to. If this field
+
+                          is present and contains at least one item, this rule allows
+                          traffic only if
+
+                          the traffic matches at least one item in the list. If this
+                          field is empty,
+
+                          this rule allows all destinations.
+
+                          Valid example list items are "192.168.1.1/24" or "2001:db9::/64".'
+                        items:
+                          description: CIDR defines a IP block.
+                          maxLength: 64
+                          type: string
+                          x-kubernetes-validations:
+                          - message: Please provide valid IPv4 or IPv6 CIDR value
+                            rule: isIP(self) || isCIDR(self)
+                        maxItems: 256
+                        minItems: 1
+                        type: array
+                        x-kubernetes-list-type: atomic
+                    type: object
+                  source:
+                    description: Source describes a peer to allow traffic from.
+                    properties:
+                      ipBlocks:
+                        description: 'IPBlocks specify the set of source CIDR ranges
+                          that the rule applies to. If this field
+
+                          is present and contains at least one item, this rule allows
+                          traffic only if
+
+                          the traffic matches at least one item in the list. If this
+                          field is empty,
+
+                          this rule allows all sources.
+
+                          Valid example list items are "192.168.1.1/24" or "2001:db9::/64".'
+                        items:
+                          description: CIDR defines a IP block.
+                          maxLength: 64
+                          type: string
+                          x-kubernetes-validations:
+                          - message: Please provide valid IPv4 or IPv6 CIDR value
+                            rule: isIP(self) || isCIDR(self)
+                        maxItems: 256
+                        minItems: 1
+                        type: array
+                        x-kubernetes-list-type: atomic
+                    type: object
+                type: object
+              ports:
+                description: 'List of protocol/ ports which needs to be selected by
+                  this rule.
+
+                  If this field is empty or missing, this rule matches all protocol/
+                  ports.
+
+                  If this field is present and contains at least one item, then this
+                  rule
+
+                  allows traffic only if the traffic matches at least one port in
+                  the list.'
+                items:
+                  description: ProtocolPort describes the protocol and ports to allow
+                    traffic on.
+                  properties:
+                    endPort:
+                      description: 'EndPort is the last port of the port range that
+                        is selected on the firewall
+
+                        rule targets. If StartPort is not specified or greater than
+                        this value, then
+
+                        this field is ignored.'
+                      format: int32
+                      maximum: 65535
+                      minimum: 1
+                      type: integer
+                    protocol:
+                      description: The protocol which the traffic must match.
+                      enum:
+                      - TCP
+                      - UDP
+                      - ICMP
+                      - SCTP
+                      - AH
+                      - ESP
+                      type: string
+                    startPort:
+                      description: 'StartPort is the starting port of the port range
+                        that is selected on the
+
+                        firewall rule targets for the specified protocol. If EndPort
+                        is not
+
+                        specified, this is the only port selected.
+
+                        If StartPort is not provided, all ports are matched.'
+                      format: int32
+                      maximum: 65535
+                      minimum: 1
+                      type: integer
+                  required:
+                  - protocol
+                  type: object
+                type: array
+                x-kubernetes-list-type: atomic
+            type: object
+          status:
+            default:
+              conditions:
+              - lastTransitionTime: '1970-01-01T00:00:00Z'
+                message: Waiting for controller
+                reason: Pending
+                status: Unknown
+                type: Enforced
+            description: 'Status is the runtime status of this GCP firewall
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status'
+            properties:
+              conditions:
+                default:
+                - lastTransitionTime: '1970-01-01T00:00:00Z'
+                  message: Waiting for controller
+                  reason: Pending
+                  status: Unknown
+                  type: Enforced
+                description: Conditions describe the current condition of the firewall
+                  rule.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: 'lastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+
+                        This should be when the underlying condition changed.  If
+                        that is not known, then using the time when the API field
+                        changed is acceptable.'
+                      format: date-time
+                      type: string
+                    message:
+                      description: 'message is a human readable message indicating
+                        details about the transition.
+
+                        This may be an empty string.'
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: 'observedGeneration represents the .metadata.generation
+                        that the condition was set based upon.
+
+                        For instance, if .metadata.generation is currently 12, but
+                        the .status.conditions[x].observedGeneration is 9, the condition
+                        is out of date
+
+                        with respect to the current state of the instance.'
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: 'reason contains a programmatic identifier indicating
+                        the reason for the condition''s last transition.
+
+                        Producers of specific condition types may define expected
+                        values and meanings for this field,
+
+                        and whether the values are considered a guaranteed API.
+
+                        The value should be a CamelCase string.
+
+                        This field may not be empty.'
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - 'True'
+                      - 'False'
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                maxItems: 8
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              priority:
+                description: Priority of the GCP firewall rule.
+                format: int32
+                type: integer
+              resourceURL:
+                description: 'Resource link for the GCE firewall rule. In case of
+                  FW 3.0, this is the GCE
+
+                  Network Firewall Policy resource.'
+                type: string
+              type:
+                description: 'Type specifies the underlying GCE firewall implementation
+                  type.
+
+                  Takes one of the values from [VPC, REGIONAL, GLOBAL]'
+                enum:
+                - VPC
+                - REGIONAL
+                - GLOBAL
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: gkenetworkparamsets.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: GKENetworkParamSet
+    listKind: GKENetworkParamSetList
+    plural: gkenetworkparamsets
+    singular: gkenetworkparamset
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: GKENetworkParamSet represent GKE specific parameters for the
+          network.
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: GKENetworkParamSetSpec contains the specifications for network
+              object
+            properties:
+              deviceMode:
+                description: 'DeviceMode indicates the mode in which the devices will
+                  be used by the Pod.
+
+                  This field is required and valid only for "Device" typed network.
+                  Mutually exclusive with
+
+                  NetworkAttachment'
+                enum:
+                - DPDK-VFIO
+                - NetDevice
+                - RDMA
+                type: string
+              networkAttachment:
+                description: 'NetworkAttachment specifies the network attachment to
+                  connect to. Mutually exclusive with VPC,
+
+                  VPCSubnet, DeviceMode, and PodIPv4Ranges'
+                type: string
+              podIPv4Ranges:
+                description: 'PodIPv4Ranges specify the names of the secondary ranges
+                  of the VPC subnet
+
+                  used to allocate pod IPs for the network.
+
+                  This field is required and valid only for L3 typed network. Mutually
+                  exclusive with
+
+                  NetworkAttachment'
+                properties:
+                  rangeNames:
+                    items:
+                      type: string
+                    minItems: 1
+                    type: array
+                required:
+                - rangeNames
+                type: object
+              vpc:
+                description: 'VPC specifies the VPC to which the network belongs.
+                  Mutually exclusive with NetworkAttachment.
+
+                  This field is required when not connecting across a network attachment'
+                type: string
+              vpcSubnet:
+                description: 'VPCSubnet is the path of the VPC subnet. Must be set
+                  if specifying VPC. Mutually exclusive with
+
+                  NetworkAttachment. This field is required when not connecting across
+                  a network attachment'
+                type: string
+            type: object
+          status:
+            description: GKENetworkParamSetStatus contains the status information
+              related to the network.
+            properties:
+              conditions:
+                description: 'Conditions is a field representing the current conditions
+                  of the GKENetworkParamSet.
+
+
+                  Known condition types are:
+
+
+                  * "Ready"'
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: 'lastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+
+                        This should be when the underlying condition changed.  If
+                        that is not known, then using the time when the API field
+                        changed is acceptable.'
+                      format: date-time
+                      type: string
+                    message:
+                      description: 'message is a human readable message indicating
+                        details about the transition.
+
+                        This may be an empty string.'
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: 'observedGeneration represents the .metadata.generation
+                        that the condition was set based upon.
+
+                        For instance, if .metadata.generation is currently 12, but
+                        the .status.conditions[x].observedGeneration is 9, the condition
+                        is out of date
+
+                        with respect to the current state of the instance.'
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: 'reason contains a programmatic identifier indicating
+                        the reason for the condition''s last transition.
+
+                        Producers of specific condition types may define expected
+                        values and meanings for this field,
+
+                        and whether the values are considered a guaranteed API.
+
+                        The value should be a CamelCase string.
+
+                        This field may not be empty.'
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - 'True'
+                      - 'False'
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              networkName:
+                description: NetworkName specifies which Network object is currently
+                  referencing this GKENetworkParamSet
+                type: string
+              podCIDRs:
+                description: PodCIDRs specifies the CIDRs from which IPs will be used
+                  for Pod interfaces
+                properties:
+                  cidrBlocks:
+                    items:
+                      type: string
+                    minItems: 1
+                    type: array
+                required:
+                - cidrBlocks
+                type: object
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: networkinterfaces.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: NetworkInterface
+    listKind: NetworkInterfaceList
+    plural: networkinterfaces
+    singular: networkinterface
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - description: The age of this resource
+      jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    - description: IP address assigned to this interface
+      jsonPath: .status.ipAddresses[0]
+      name: IP
+      type: string
+    - description: MAC address assigned to this interface
+      jsonPath: .status.macAddress
+      name: MAC
+      type: string
+    - description: The Network this interface connects to
+      jsonPath: .spec.networkName
+      name: NETWORK
+      type: string
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: NetworkInterface defines the network interface for a pod to connect
+          to a network.
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NetworkInterfaceSpec is the specification for the NetworkInterface
+              resource.
+            properties:
+              ipAddresses:
+                description: 'IpAddresses specifies the static IP addresses on this
+                  NetworkInterface.
+
+                  Each IPAddress may contain subnet mask. If subnet mask is not included,
+                  /32 is taken as default.
+
+                  For example, IPAddress input 1.2.3.4 will be taken as 1.2.3.4/32.
+                  Alternatively, the input can be 1.2.3.4/24
+
+                  with subnet mask of /24.'
+                items:
+                  type: string
+                type: array
+              macAddress:
+                description: Macddress specifies the static MAC address on this NetworkInterface.
+                type: string
+              networkName:
+                description: NetworkName refers to a network object that this NetworkInterface
+                  is connected.
+                minLength: 1
+                type: string
+              subnetworkName:
+                description: SubnetworkName refers to a subnetwork of a network within
+                  the cluster.
+                type: string
+            required:
+            - networkName
+            type: object
+          status:
+            description: NetworkInterfaceStatus is the status for the NetworkInterface
+              resource.
+            properties:
+              dnsConfig:
+                description: Specifies the DNS configuration of the network this interface
+                  connects to.
+                properties:
+                  nameservers:
+                    description: 'A list of nameserver IP addresses.
+
+                      Duplicated nameservers will be removed.'
+                    items:
+                      type: string
+                    minItems: 1
+                    type: array
+                  searches:
+                    description: 'A list of DNS search domains for host-name lookup.
+
+                      Duplicated search paths will be removed.'
+                    items:
+                      type: string
+                    type: array
+                required:
+                - nameservers
+                type: object
+              gateway4:
+                description: Gateway4 defines the gateway IPv4 address for the network
+                  this interface connects to.
+                type: string
+              gateway6:
+                description: Gateway6 defines the gateway IPv6 address for the network
+                  this interface connects to.
+                type: string
+              ipAddresses:
+                description: IpAddresses are the IP addresses assigned to the NetworkInterface.
+                items:
+                  type: string
+                type: array
+              macAddress:
+                description: MacAddress is the MAC address assigned to the NetworkInterface.
+                type: string
+              podName:
+                description: PodName specifies the current pod name this interface
+                  is connected to
+                type: string
+              routes:
+                description: Routes contains a list of routes for the network this
+                  interface connects to.
+                items:
+                  description: Route defines a routing table entry to a specific subnetwork.
+                  properties:
+                    to:
+                      description: 'To defines a destination IPv4 block in CIDR annotation.
+                        e.g. 192.168.0.0/24.
+
+                        The CIDR 0.0.0.0/0 will be rejected.'
+                      type: string
+                  required:
+                  - to
+                  type: object
+                type: array
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: networks.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: Network
+    listKind: NetworkList
+    plural: networks
+    singular: network
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: 'Network represent a logical network on the K8s Cluster.
+
+          This logical network depends on the host networking setup on cluster nodes.'
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NetworkSpec contains the specifications for network object
+            properties:
+              IPAMMode:
+                description: 'IPAMMode specifies the IPAM mode for the network.
+
+                  Valid options include: internal, external'
+                enum:
+                - Internal
+                - External
+                type: string
+              IPAMMode6:
+                description: 'IPAMMode6 specifies the IPAM mode for the IPv6 network.
+
+                  Valid options include: internal, external'
+                enum:
+                - Internal
+                - External
+                type: string
+              dnsConfig:
+                description: 'Specifies the DNS configuration of the network.
+
+                  Required if ExternalDHCP4 is false or not set on L2 type network.'
+                properties:
+                  nameservers:
+                    description: 'A list of nameserver IP addresses.
+
+                      Duplicated nameservers will be removed.'
+                    items:
+                      type: string
+                    minItems: 1
+                    type: array
+                  searches:
+                    description: 'A list of DNS search domains for host-name lookup.
+
+                      Duplicated search paths will be removed.'
+                    items:
+                      type: string
+                    type: array
+                required:
+                - nameservers
+                type: object
+              externalDHCP4:
+                description: ExternalDHCP4 indicates whether the IPAM is static or
+                  allocation by the external DHCP server
+                type: boolean
+              gateway4:
+                description: 'Gateway4 defines the gateway IPv4 address for the network.
+
+                  Required if ExternalDHCP4 is false or not set on L2 type network.'
+                type: string
+              gateway6:
+                description: Gateway6 defines the gateway IPv6 address for the network.
+                type: string
+              l2NetworkConfig:
+                description: L2NetworkConfig includes all the network config related
+                  to L2 type network
+                properties:
+                  prefixLength4:
+                    description: 'PrefixLength4 denotes the IPv4 prefix length of
+                      the range
+
+                      corresponding to the network. It is used to assign IPs to the
+                      pods for
+
+                      multi-networking. This field is required when IPAM is handled
+                      internally and dynamically
+
+                      via CCC. It''s disallowed for other cases. For static IP, the
+                      prefix length is set as
+
+                      part of the address in NetworkInterface object.'
+                    format: int32
+                    maximum: 32
+                    minimum: 1
+                    type: integer
+                  vlanID:
+                    description: 'VlanID is the vlan ID used for the network.
+
+                      If unspecified, vlan tagging is not enabled.'
+                    format: int32
+                    maximum: 4094
+                    minimum: 1
+                    type: integer
+                type: object
+              networkLifecycle:
+                description: 'NetworkLifecycle specifies who manages the lifecycle
+                  of the network.
+
+                  This field can only be used when L2NetworkConfig.VlanID is specified.
+                  Otherwise the value will be ignored. If
+
+                  L2NetworkConfig.VlanID is specified and this field is empty, the
+                  value is assumed to be AnthosManaged.'
+                enum:
+                - AnthosManaged
+                - UserManaged
+                type: string
+              nodeInterfaceMatcher:
+                description: 'NodeInterfaceMatcher defines the matcher to discover
+                  the corresponding node interface associated with the network.
+
+                  This field is required for L2 network.'
+                properties:
+                  interfaceName:
+                    description: InterfaceName specifies the interface name to search
+                      on the node.
+                    minLength: 1
+                    type: string
+                type: object
+              parametersRef:
+                description: 'ParametersRef is a reference to a resource that contains
+                  vendor or implementation specific
+
+                  configurations for the network.'
+                properties:
+                  group:
+                    description: Group is the API group of k8s resource, e.g. "networking.k8s.io".
+                    type: string
+                  kind:
+                    description: Kind is kind of the referent, e.g. "networkpolicy".
+                    type: string
+                  name:
+                    description: Name is the name of the resource object.
+                    type: string
+                  namespace:
+                    description: 'Namespace is the namespace of the referent. This
+                      field is required when referring to a
+
+                      Namespace-scoped resource and MUST be unset when referring to
+                      a Cluster-scoped resource.'
+                    type: string
+                required:
+                - group
+                - kind
+                - name
+                type: object
+              provider:
+                description: Provider specifies the provider implementing this network,
+                  e.g. "GKE".
+                enum:
+                - GKE
+                type: string
+              routes:
+                description: Routes contains a list of routes for the network.
+                items:
+                  description: Route defines a routing table entry to a specific subnetwork.
+                  properties:
+                    to:
+                      description: 'To defines a destination IPv4 block in CIDR annotation.
+                        e.g. 192.168.0.0/24.
+
+                        The CIDR 0.0.0.0/0 will be rejected.'
+                      type: string
+                  required:
+                  - to
+                  type: object
+                type: array
+              stackType:
+                default: ipv4
+                description: 'StackType specifies the IP stack mode of the network.
+
+                  Valid options include: ipv4, ipv6, ipv4-ipv6'
+                enum:
+                - ipv4
+                - ipv6
+                - ipv4-ipv6
+                type: string
+              type:
+                description: 'Type defines type of network.
+
+                  Valid options include: L2, L3, Device.
+
+                  L2 network type enables L2 connectivity on the network.
+
+                  L3 network type enables L3 connectivity on the network.
+
+                  Device network type enables direct device access on the network.'
+                enum:
+                - L2
+                - L3
+                - Device
+                type: string
+            required:
+            - type
+            type: object
+          status:
+            description: NetworkStatus contains the status information related to
+              the network.
+            properties:
+              conditions:
+                description: 'Conditions is a field representing the current conditions
+                  of the Network.
+
+
+                  Known condition types are:
+
+
+                  * "Ready"
+
+                  * "ParamsReady"'
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: 'lastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+
+                        This should be when the underlying condition changed.  If
+                        that is not known, then using the time when the API field
+                        changed is acceptable.'
+                      format: date-time
+                      type: string
+                    message:
+                      description: 'message is a human readable message indicating
+                        details about the transition.
+
+                        This may be an empty string.'
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: 'observedGeneration represents the .metadata.generation
+                        that the condition was set based upon.
+
+                        For instance, if .metadata.generation is currently 12, but
+                        the .status.conditions[x].observedGeneration is 9, the condition
+                        is out of date
+
+                        with respect to the current state of the instance.'
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: 'reason contains a programmatic identifier indicating
+                        the reason for the condition''s last transition.
+
+                        Producers of specific condition types may define expected
+                        values and meanings for this field,
+
+                        and whether the values are considered a guaranteed API.
+
+                        The value should be a CamelCase string.
+
+                        This field may not be empty.'
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - 'True'
+                      - 'False'
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              podCIDRs:
+                description: PodCIDRs defines the IP ranges assigned to the pods in
+                  the network.
+                items:
+                  type: string
+                type: array
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: nodenetworkconfigs.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: NodeNetworkConfig
+    listKind: NodeNetworkConfigList
+    plural: nodenetworkconfigs
+    shortNames:
+    - nnc
+    singular: nodenetworkconfig
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: NodeNetworkConfig describes the network configuration for a Node.
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NodeNetworkConfigSpec is the spec for a NodeNetworkConfig
+              resource.
+            properties:
+              allocations:
+                description: Allocations is a list of network allocations.
+                items:
+                  description: Allocation describes the network allocation for a specific
+                    network.
+                  properties:
+                    network:
+                      default: default
+                      description: Network is the name of the network. The default
+                        is "default".
+                      type: string
+                    pods:
+                      description: Pods is the number of pods allocated from this
+                        network.
+                      format: int32
+                      minimum: 0
+                      type: integer
+                  required:
+                  - pods
+                  type: object
+                type: array
+                x-kubernetes-list-type: atomic
+              releasableCIDRs:
+                description: ReleasableCIDRs is a list of releasable pod CIDRs.
+                items:
+                  description: PodCIDR describes a pod CIDR.
+                  properties:
+                    cidr:
+                      description: CIDR is the pod CIDR range.
+                      type: string
+                    condition:
+                      description: Condition contains details for the current condition
+                        of this pod CIDR.
+                      properties:
+                        lastTransitionTime:
+                          description: 'lastTransitionTime is the last time the condition
+                            transitioned from one status to another.
+
+                            This should be when the underlying condition changed.  If
+                            that is not known, then using the time when the API field
+                            changed is acceptable.'
+                          format: date-time
+                          type: string
+                        message:
+                          description: 'message is a human readable message indicating
+                            details about the transition.
+
+                            This may be an empty string.'
+                          maxLength: 32768
+                          type: string
+                        observedGeneration:
+                          description: 'observedGeneration represents the .metadata.generation
+                            that the condition was set based upon.
+
+                            For instance, if .metadata.generation is currently 12,
+                            but the .status.conditions[x].observedGeneration is 9,
+                            the condition is out of date
+
+                            with respect to the current state of the instance.'
+                          format: int64
+                          minimum: 0
+                          type: integer
+                        reason:
+                          description: 'reason contains a programmatic identifier
+                            indicating the reason for the condition''s last transition.
+
+                            Producers of specific condition types may define expected
+                            values and meanings for this field,
+
+                            and whether the values are considered a guaranteed API.
+
+                            The value should be a CamelCase string.
+
+                            This field may not be empty.'
+                          maxLength: 1024
+                          minLength: 1
+                          pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                          type: string
+                        status:
+                          description: status of the condition, one of True, False,
+                            Unknown.
+                          enum:
+                          - 'True'
+                          - 'False'
+                          - Unknown
+                          type: string
+                        type:
+                          description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                          maxLength: 316
+                          pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                          type: string
+                      required:
+                      - lastTransitionTime
+                      - message
+                      - reason
+                      - status
+                      - type
+                      type: object
+                    id:
+                      description: Id is the identifier of the pod CIDR.
+                      type: string
+                    network:
+                      description: Network is the name of the network.
+                      type: string
+                    reusePolicy:
+                      default: Reusable
+                      description: ReusePolicy is the reuse policy of the pod CIDR.
+                        The default is "Reusable".
+                      enum:
+                      - Reusable
+                      - NonReusable
+                      type: string
+                  required:
+                  - cidr
+                  - id
+                  - network
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - id
+                x-kubernetes-list-type: map
+            type: object
+          status:
+            description: NodeNetworkConfigStatus is the status for a NodeNetworkConfig
+              resource.
+            properties:
+              conditions:
+                description: Conditions contains details for the current condition
+                  of this resource.
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: 'lastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+
+                        This should be when the underlying condition changed.  If
+                        that is not known, then using the time when the API field
+                        changed is acceptable.'
+                      format: date-time
+                      type: string
+                    message:
+                      description: 'message is a human readable message indicating
+                        details about the transition.
+
+                        This may be an empty string.'
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: 'observedGeneration represents the .metadata.generation
+                        that the condition was set based upon.
+
+                        For instance, if .metadata.generation is currently 12, but
+                        the .status.conditions[x].observedGeneration is 9, the condition
+                        is out of date
+
+                        with respect to the current state of the instance.'
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: 'reason contains a programmatic identifier indicating
+                        the reason for the condition''s last transition.
+
+                        Producers of specific condition types may define expected
+                        values and meanings for this field,
+
+                        and whether the values are considered a guaranteed API.
+
+                        The value should be a CamelCase string.
+
+                        This field may not be empty.'
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - 'True'
+                      - 'False'
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              podCIDRs:
+                description: PodCIDRs is a list of pod CIDRs.
+                items:
+                  description: PodCIDR describes a pod CIDR.
+                  properties:
+                    cidr:
+                      description: CIDR is the pod CIDR range.
+                      type: string
+                    condition:
+                      description: Condition contains details for the current condition
+                        of this pod CIDR.
+                      properties:
+                        lastTransitionTime:
+                          description: 'lastTransitionTime is the last time the condition
+                            transitioned from one status to another.
+
+                            This should be when the underlying condition changed.  If
+                            that is not known, then using the time when the API field
+                            changed is acceptable.'
+                          format: date-time
+                          type: string
+                        message:
+                          description: 'message is a human readable message indicating
+                            details about the transition.
+
+                            This may be an empty string.'
+                          maxLength: 32768
+                          type: string
+                        observedGeneration:
+                          description: 'observedGeneration represents the .metadata.generation
+                            that the condition was set based upon.
+
+                            For instance, if .metadata.generation is currently 12,
+                            but the .status.conditions[x].observedGeneration is 9,
+                            the condition is out of date
+
+                            with respect to the current state of the instance.'
+                          format: int64
+                          minimum: 0
+                          type: integer
+                        reason:
+                          description: 'reason contains a programmatic identifier
+                            indicating the reason for the condition''s last transition.
+
+                            Producers of specific condition types may define expected
+                            values and meanings for this field,
+
+                            and whether the values are considered a guaranteed API.
+
+                            The value should be a CamelCase string.
+
+                            This field may not be empty.'
+                          maxLength: 1024
+                          minLength: 1
+                          pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                          type: string
+                        status:
+                          description: status of the condition, one of True, False,
+                            Unknown.
+                          enum:
+                          - 'True'
+                          - 'False'
+                          - Unknown
+                          type: string
+                        type:
+                          description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                          maxLength: 316
+                          pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                          type: string
+                      required:
+                      - lastTransitionTime
+                      - message
+                      - reason
+                      - status
+                      - type
+                      type: object
+                    id:
+                      description: Id is the identifier of the pod CIDR.
+                      type: string
+                    network:
+                      description: Network is the name of the network.
+                      type: string
+                    reusePolicy:
+                      default: Reusable
+                      description: ReusePolicy is the reuse policy of the pod CIDR.
+                        The default is "Reusable".
+                      enum:
+                      - Reusable
+                      - NonReusable
+                      type: string
+                  required:
+                  - cidr
+                  - id
+                  - network
+                  type: object
+                type: array
+                x-kubernetes-list-type: atomic
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: nodetopologies.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: NodeTopology
+    listKind: NodeTopologyList
+    plural: nodetopologies
+    shortNames:
+    - tp
+    singular: nodetopology
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: 'NodeTopology describes the VPC network configuration for the
+          cluster.
+
+
+          This resource is a singleton.'
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: NodeTopologySpec is the spec for a NodeTopology resource
+            type: object
+          status:
+            description: NodeTopologyStatus is the status for a NodeTopology resource
+            properties:
+              conditions:
+                description: 'Conditions contains the latest conditions observed of
+                  this Node Tolology
+
+                  resource.'
+                items:
+                  description: 'PodCondition contains details for the current condition
+                    of this Node
+
+                    Topology resource.'
+                  properties:
+                    lastTransitionTime:
+                      description: Last time the condition transitioned from one status
+                        to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: A human readable message indicating details about
+                        the transition.
+                      type: string
+                    reason:
+                      description: The reason for the condition's last transition
+                      type: string
+                    status:
+                      description: Status of the condition, one of True, False, Unknown.
+                      type: string
+                    type:
+                      description: Type is the type of the condition.
+                      type: string
+                  required:
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              subnets:
+                description: 'Subnets contains the list of subnets used by the GKE
+                  cluster that
+
+                  corresponds to this Node Topology Resource.'
+                items:
+                  description: SubnetConfig describes the configuration of a GKE subnetwork.
+                  properties:
+                    name:
+                      description: 'Name is the short name of the subnetwork.
+
+                        More info: https://cloud.google.com/vpc/docs/subnets'
+                      type: string
+                    subnetPath:
+                      description: 'SubnetPath is the fully qualified resource path
+                        of this subnet.
+
+                        Examples: projects/my-project/regions/us-central1/subnetworks/my-subnet'
+                      type: string
+                  required:
+                  - name
+                  - subnetPath
+                  type: object
+                type: array
+                x-kubernetes-list-type: atomic
+              zones:
+                description: 'Zones specifies the current node zones of the GKE cluster
+                  that corresponds
+
+                  to this NodeTopology Resource.'
+                items:
+                  type: string
+                type: array
+                x-kubernetes-list-type: atomic
+            required:
+            - subnets
+            - zones
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: subnetworks.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: Subnetwork
+    listKind: SubnetworkList
+    plural: subnetworks
+    singular: subnetwork
+  scope: Cluster
+  versions:
+  - name: v1
+    schema:
+      openAPIV3Schema:
+        description: Subnetwork defines configuration for a subnetwork of a network.
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SubnetworkSpec is the desired configuration for the Subnetwork
+              resource.
+            properties:
+              gateway4:
+                description: 'Gateway4 defines the gateway IPv4 address for the Subnetwork.
+
+                  If specified, it will override the `Gateway4` field in the Network
+                  API.
+
+                  If not specfied, the Gateway IP will either be derived from the
+                  Network API
+
+                  or assigned automatically.'
+                format: ipv4
+                type: string
+              networkName:
+                description: NetworkName refers to a network object that this Subnetwork
+                  is connected.
+                minLength: 1
+                type: string
+            required:
+            - networkName
+            type: object
+          status:
+            description: SubnetworkStatus is the status for the Subnetwork resource.
+            properties:
+              gateway4:
+                description: Gateway4 defines the gateway IPv4 address for the Subnetwork.
+                format: ipv4
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: trafficselectors.networking.gke.io
+spec:
+  group: networking.gke.io
+  names:
+    kind: TrafficSelector
+    listKind: TrafficSelectorList
+    plural: trafficselectors
+    shortNames:
+    - ts
+    singular: trafficselector
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - description: Priority of the TrafficSelector (lower values have higher precedence)
+      jsonPath: .spec.priority
+      name: Priority
+      type: integer
+    - description: Kind of the target action resource
+      jsonPath: .spec.action.kind
+      name: Action Kind
+      type: string
+    - description: Name of the target action resource
+      jsonPath: .spec.action.name
+      name: Action Name
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    - description: Destination CIDR blocks for egress traffic
+      jsonPath: .spec.egress.to.ipBlock.cidrs
+      name: Egress CIDRs
+      priority: 1
+      type: string
+    - description: Source CIDR blocks for ingress traffic
+      jsonPath: .spec.ingress.from.ipBlock.cidrs
+      name: Ingress CIDRs
+      priority: 1
+      type: string
+    name: v2
+    schema:
+      openAPIV3Schema:
+        description: TrafficSelector is the Schema for the trafficselectors API
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation
+              of an object.
+
+              Servers should convert recognized schemas to the latest internal value,
+              and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this
+              object represents.
+
+              Servers may infer this from the endpoint the client submits requests
+              to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: TrafficSelectorSpec defines the desired state of TrafficSelector
+            properties:
+              action:
+                description: 'Action defines the specific behavior applied to matched
+                  traffic.
+
+                  This field defines what action should be taken for traffic selected
+                  by either Ingress
+
+                  or Egress rules.'
+                properties:
+                  apiVersion:
+                    description: API version of the referent.
+                    type: string
+                  description:
+                    description: Description is a human-readable description of this
+                      action step.
+                    type: string
+                  fieldPath:
+                    description: 'If referring to a piece of an object instead of
+                      an entire object, this string
+
+                      should contain a valid JSON/Go field access statement, such
+                      as desiredState.manifest.containers[2].
+
+                      For example, if the object reference is to a container within
+                      a pod, this would take on a value like:
+
+                      "spec.containers{name}" (where "name" refers to the name of
+                      the container that triggered
+
+                      the event) or if no container name is specified "spec.containers[2]"
+                      (container with
+
+                      index 2 in this pod). This syntax is chosen only to have some
+                      well-defined way of
+
+                      referencing a part of an object.'
+                    type: string
+                  kind:
+                    description: 'Kind of the referent.
+
+                      More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+                    type: string
+                  name:
+                    description: 'Name of the referent.
+
+                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names'
+                    type: string
+                  namespace:
+                    description: 'Namespace of the referent.
+
+                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/'
+                    type: string
+                  resourceVersion:
+                    description: 'Specific resourceVersion to which this reference
+                      is made, if any.
+
+                      More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency'
+                    type: string
+                  uid:
+                    description: 'UID of the referent.
+
+                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids'
+                    type: string
+                type: object
+                x-kubernetes-map-type: atomic
+              egress:
+                description: 'Egress rule to be applied to the selected objects with
+                  subject as the frame of reference.
+
+                  Exactly one of Ingress or Egress must be specified.'
+                minProperties: 1
+                properties:
+                  ports:
+                    description: 'Ports allow for matching traffic based on port and
+                      protocols.
+
+                      If Ports are not set then the rule does not filter traffic via
+                      port.
+
+                      Support for port matching depends on the configured action;
+                      some actions require at least 1 port while others do not support
+                      port filtering.'
+                    items:
+                      description: TrafficSelectorPort describes how to select network
+                        ports on pod(s).
+                      maxProperties: 1
+                      minProperties: 1
+                      properties:
+                        allPorts:
+                          description: AllPorts selects all ports for the specified
+                            protocol.
+                          properties:
+                            protocol:
+                              description: Protocol is the network protocol (TCP,
+                                UDP) which traffic must match.
+                              enum:
+                              - UDP
+                              - TCP
+                              type: string
+                          required:
+                          - protocol
+                          type: object
+                        portNumber:
+                          description: Port selects a port on a pod(s).
+                          properties:
+                            port:
+                              description: Port defines a network port value.
+                              format: int32
+                              maximum: 65535
+                              minimum: 1
+                              type: integer
+                            protocol:
+                              description: Protocol is the network protocol (TCP,
+                                UDP) which traffic must match.
+                              enum:
+                              - UDP
+                              - TCP
+                              type: string
+                          required:
+                          - port
+                          - protocol
+                          type: object
+                      type: object
+                    maxItems: 10
+                    minItems: 1
+                    type: array
+                  to:
+                    description: 'To defines the destination peer from which traffic
+                      will be steered by this TrafficSelector.
+
+                      If this field is not present or empty, this rule matches all
+                      destination IPs.'
+                    maxProperties: 1
+                    properties:
+                      ipBlock:
+                        description: IPBlock selects IP CIDR ranges.
+                        properties:
+                          cidrs:
+                            description: CIDRs is a list of strings representing multiple
+                              IP Blocks.
+                            items:
+                              description: 'CIDRString represents a string that should
+                                contain an IP address/CIDR blocks.
+
+                                We enforce a generous MaxLength to bound the CEL estimator
+                                cost during CRD validation.'
+                              maxLength: 48
+                              type: string
+                            maxItems: 100
+                            type: array
+                            x-kubernetes-list-type: atomic
+                            x-kubernetes-validations:
+                            - message: CIDRs elements must be valid CIDRs (e.g. 192.168.1.0/24)
+                              rule: self.all(x, isCIDR(x))
+                        required:
+                        - cidrs
+                        type: object
+                    type: object
+                type: object
+              ingress:
+                description: 'Ingress rule to be applied to the selected objects with
+                  subject as the frame of reference
+
+                  Exactly one of Ingress or Egress must be specified.'
+                minProperties: 1
+                properties:
+                  from:
+                    description: 'From defines the source peer from which traffic
+                      will be steered by this TrafficSelector.
+
+                      If this field is not present or empty, this rule matches all
+                      source IPs.'
+                    maxProperties: 1
+                    properties:
+                      ipBlock:
+                        description: IPBlock selects IP CIDR ranges.
+                        properties:
+                          cidrs:
+                            description: CIDRs is a list of strings representing multiple
+                              IP Blocks.
+                            items:
+                              description: 'CIDRString represents a string that should
+                                contain an IP address/CIDR blocks.
+
+                                We enforce a generous MaxLength to bound the CEL estimator
+                                cost during CRD validation.'
+                              maxLength: 48
+                              type: string
+                            maxItems: 100
+                            type: array
+                            x-kubernetes-list-type: atomic
+                            x-kubernetes-validations:
+                            - message: CIDRs elements must be valid CIDRs (e.g. 192.168.1.0/24)
+                              rule: self.all(x, isCIDR(x))
+                        required:
+                        - cidrs
+                        type: object
+                    type: object
+                  ports:
+                    description: 'Ports allows for matching traffic based on port
+                      and protocols.
+
+                      If Ports is not set then the rule does not filter traffic via
+                      port.
+
+                      However, this is not currently supported and Ports (with at
+                      least 1 item) is required.'
+                    items:
+                      description: TrafficSelectorPort describes how to select network
+                        ports on pod(s).
+                      maxProperties: 1
+                      minProperties: 1
+                      properties:
+                        allPorts:
+                          description: AllPorts selects all ports for the specified
+                            protocol.
+                          properties:
+                            protocol:
+                              description: Protocol is the network protocol (TCP,
+                                UDP) which traffic must match.
+                              enum:
+                              - UDP
+                              - TCP
+                              type: string
+                          required:
+                          - protocol
+                          type: object
+                        portNumber:
+                          description: Port selects a port on a pod(s).
+                          properties:
+                            port:
+                              description: Port defines a network port value.
+                              format: int32
+                              maximum: 65535
+                              minimum: 1
+                              type: integer
+                            protocol:
+                              description: Protocol is the network protocol (TCP,
+                                UDP) which traffic must match.
+                              enum:
+                              - UDP
+                              - TCP
+                              type: string
+                          required:
+                          - port
+                          - protocol
+                          type: object
+                      type: object
+                    maxItems: 10
+                    minItems: 1
+                    type: array
+                type: object
+              priority:
+                default: 1000
+                description: 'Priority of the TrafficSelector. Lower values have higher
+                  precedence.
+
+                  Default value is 1000 if not specified.'
+                format: int32
+                maximum: 65535
+                minimum: 0
+                type: integer
+              subject:
+                description: Subject defines the objects to which the TrafficSelector
+                  applies.
+                properties:
+                  network:
+                    description: 'The TrafficSelector will be applicable to only the
+                      interfaces that belong to the specified Network.
+
+                      All service functions in the referenced service chain must belong
+                      to the same network as the
+
+                      TrafficSelector to maintain network isolation. The default pod
+                      network is chosen if not
+
+                      present.'
+                    type: string
+                  pods:
+                    description: Pods allows the user to select a given set of pod(s)
+                      in selected namespace(s).
+                    properties:
+                      namespaceSelector:
+                        description: NamespaceSelector is used to explicitly select
+                          namespaces; if empty, it selects all Namespaces.
+                        properties:
+                          matchExpressions:
+                            description: matchExpressions is a list of label selector
+                              requirements. The requirements are ANDed.
+                            items:
+                              description: 'A label selector requirement is a selector
+                                that contains values, a key, and an operator that
+
+                                relates the key and values.'
+                              properties:
+                                key:
+                                  description: key is the label key that the selector
+                                    applies to.
+                                  type: string
+                                operator:
+                                  description: 'operator represents a key''s relationship
+                                    to a set of values.
+
+                                    Valid operators are In, NotIn, Exists and DoesNotExist.'
+                                  type: string
+                                values:
+                                  description: 'values is an array of string values.
+                                    If the operator is In or NotIn,
+
+                                    the values array must be non-empty. If the operator
+                                    is Exists or DoesNotExist,
+
+                                    the values array must be empty. This array is
+                                    replaced during a strategic
+
+                                    merge patch.'
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: atomic
+                              required:
+                              - key
+                              - operator
+                              type: object
+                            type: array
+                            x-kubernetes-list-type: atomic
+                          matchLabels:
+                            additionalProperties:
+                              type: string
+                            description: 'matchLabels is a map of {key,value} pairs.
+                              A single {key,value} in the matchLabels
+
+                              map is equivalent to an element of matchExpressions,
+                              whose key field is "key", the
+
+                              operator is "In", and the values array contains only
+                              "value". The requirements are ANDed.'
+                            type: object
+                        type: object
+                        x-kubernetes-map-type: atomic
+                      nodeSelector:
+                        description: 'NodeSelector restricts the selection to Pods
+                          running on Nodes whose labels
+
+                          match this selector. If empty, Pods on all Nodes are eligible
+                          for selection.'
+                        properties:
+                          matchExpressions:
+                            description: matchExpressions is a list of label selector
+                              requirements. The requirements are ANDed.
+                            items:
+                              description: 'A label selector requirement is a selector
+                                that contains values, a key, and an operator that
+
+                                relates the key and values.'
+                              properties:
+                                key:
+                                  description: key is the label key that the selector
+                                    applies to.
+                                  type: string
+                                operator:
+                                  description: 'operator represents a key''s relationship
+                                    to a set of values.
+
+                                    Valid operators are In, NotIn, Exists and DoesNotExist.'
+                                  type: string
+                                values:
+                                  description: 'values is an array of string values.
+                                    If the operator is In or NotIn,
+
+                                    the values array must be non-empty. If the operator
+                                    is Exists or DoesNotExist,
+
+                                    the values array must be empty. This array is
+                                    replaced during a strategic
+
+                                    merge patch.'
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: atomic
+                              required:
+                              - key
+                              - operator
+                              type: object
+                            type: array
+                            x-kubernetes-list-type: atomic
+                          matchLabels:
+                            additionalProperties:
+                              type: string
+                            description: 'matchLabels is a map of {key,value} pairs.
+                              A single {key,value} in the matchLabels
+
+                              map is equivalent to an element of matchExpressions,
+                              whose key field is "key", the
+
+                              operator is "In", and the values array contains only
+                              "value". The requirements are ANDed.'
+                            type: object
+                        type: object
+                        x-kubernetes-map-type: atomic
+                      podSelector:
+                        description: PodSelector is used to explicitly select pods;
+                          if empty, it selects all Pods.
+                        properties:
+                          matchExpressions:
+                            description: matchExpressions is a list of label selector
+                              requirements. The requirements are ANDed.
+                            items:
+                              description: 'A label selector requirement is a selector
+                                that contains values, a key, and an operator that
+
+                                relates the key and values.'
+                              properties:
+                                key:
+                                  description: key is the label key that the selector
+                                    applies to.
+                                  type: string
+                                operator:
+                                  description: 'operator represents a key''s relationship
+                                    to a set of values.
+
+                                    Valid operators are In, NotIn, Exists and DoesNotExist.'
+                                  type: string
+                                values:
+                                  description: 'values is an array of string values.
+                                    If the operator is In or NotIn,
+
+                                    the values array must be non-empty. If the operator
+                                    is Exists or DoesNotExist,
+
+                                    the values array must be empty. This array is
+                                    replaced during a strategic
+
+                                    merge patch.'
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: atomic
+                              required:
+                              - key
+                              - operator
+                              type: object
+                            type: array
+                            x-kubernetes-list-type: atomic
+                          matchLabels:
+                            additionalProperties:
+                              type: string
+                            description: 'matchLabels is a map of {key,value} pairs.
+                              A single {key,value} in the matchLabels
+
+                              map is equivalent to an element of matchExpressions,
+                              whose key field is "key", the
+
+                              operator is "In", and the values array contains only
+                              "value". The requirements are ANDed.'
+                            type: object
+                        type: object
+                        x-kubernetes-map-type: atomic
+                    type: object
+                  services:
+                    description: Services allows the user to select a given set of
+                      services in selected namespace(s).
+                    properties:
+                      namespaceSelector:
+                        description: NamespaceSelector is used to explicitly select
+                          namespaces; if empty, it selects all Namespaces.
+                        properties:
+                          matchExpressions:
+                            description: matchExpressions is a list of label selector
+                              requirements. The requirements are ANDed.
+                            items:
+                              description: 'A label selector requirement is a selector
+                                that contains values, a key, and an operator that
+
+                                relates the key and values.'
+                              properties:
+                                key:
+                                  description: key is the label key that the selector
+                                    applies to.
+                                  type: string
+                                operator:
+                                  description: 'operator represents a key''s relationship
+                                    to a set of values.
+
+                                    Valid operators are In, NotIn, Exists and DoesNotExist.'
+                                  type: string
+                                values:
+                                  description: 'values is an array of string values.
+                                    If the operator is In or NotIn,
+
+                                    the values array must be non-empty. If the operator
+                                    is Exists or DoesNotExist,
+
+                                    the values array must be empty. This array is
+                                    replaced during a strategic
+
+                                    merge patch.'
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: atomic
+                              required:
+                              - key
+                              - operator
+                              type: object
+                            type: array
+                            x-kubernetes-list-type: atomic
+                          matchLabels:
+                            additionalProperties:
+                              type: string
+                            description: 'matchLabels is a map of {key,value} pairs.
+                              A single {key,value} in the matchLabels
+
+                              map is equivalent to an element of matchExpressions,
+                              whose key field is "key", the
+
+                              operator is "In", and the values array contains only
+                              "value". The requirements are ANDed.'
+                            type: object
+                        type: object
+                        x-kubernetes-map-type: atomic
+                      serviceSelector:
+                        description: ServiceSelector is used to explicitly select
+                          services; if empty, it selects all Services.
+                        properties:
+                          matchExpressions:
+                            description: matchExpressions is a list of label selector
+                              requirements. The requirements are ANDed.
+                            items:
+                              description: 'A label selector requirement is a selector
+                                that contains values, a key, and an operator that
+
+                                relates the key and values.'
+                              properties:
+                                key:
+                                  description: key is the label key that the selector
+                                    applies to.
+                                  type: string
+                                operator:
+                                  description: 'operator represents a key''s relationship
+                                    to a set of values.
+
+                                    Valid operators are In, NotIn, Exists and DoesNotExist.'
+                                  type: string
+                                values:
+                                  description: 'values is an array of string values.
+                                    If the operator is In or NotIn,
+
+                                    the values array must be non-empty. If the operator
+                                    is Exists or DoesNotExist,
+
+                                    the values array must be empty. This array is
+                                    replaced during a strategic
+
+                                    merge patch.'
+                                  items:
+                                    type: string
+                                  type: array
+                                  x-kubernetes-list-type: atomic
+                              required:
+                              - key
+                              - operator
+                              type: object
+                            type: array
+                            x-kubernetes-list-type: atomic
+                          matchLabels:
+                            additionalProperties:
+                              type: string
+                            description: 'matchLabels is a map of {key,value} pairs.
+                              A single {key,value} in the matchLabels
+
+                              map is equivalent to an element of matchExpressions,
+                              whose key field is "key", the
+
+                              operator is "In", and the values array contains only
+                              "value". The requirements are ANDed.'
+                            type: object
+                        type: object
+                        x-kubernetes-map-type: atomic
+                    type: object
+                type: object
+                x-kubernetes-validations:
+                - message: Exactly one of Pods or Services must be set
+                  rule: has(self.pods) != has(self.services)
+            required:
+            - action
+            - subject
+            type: object
+            x-kubernetes-validations:
+            - message: Exactly one of ingress or egress must be specified
+              rule: (has(self.ingress) && !has(self.egress)) || (!has(self.ingress)
+                && has(self.egress))
+          status:
+            description: TrafficSelectorStatus defines the observed state of TrafficSelector
+            properties:
+              conditions:
+                description: "Conditions describe the current conditions of the TrafficSelector.\n\
+                  Implementations should ahere to standard Kubernetes condition conventions.\n\
+                  \nKnown condition types are:\n\n* \"Accepted\": This condition indicates\
+                  \ whether the TrafficSelector\n  resource spec is valid and has\
+                  \ been acknowledged by the controller.\n  Reasons for a False status\
+                  \ could include syntax errors, invalid\n  references, or unsupported\
+                  \ configurations.\n\n* \"Programmed\": This condition indicates\
+                  \ whether the desired state\n  specified in the TrafficSelector\
+                  \ has been successfully programmed into\n  the underlying dataplane.\
+                  \ A True status means the rule and action\n  is active. A False\
+                  \ status indicates that the controller was unable to\n  apply the\
+                  \ configuration."
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: 'lastTransitionTime is the last time the condition
+                        transitioned from one status to another.
+
+                        This should be when the underlying condition changed.  If
+                        that is not known, then using the time when the API field
+                        changed is acceptable.'
+                      format: date-time
+                      type: string
+                    message:
+                      description: 'message is a human readable message indicating
+                        details about the transition.
+
+                        This may be an empty string.'
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: 'observedGeneration represents the .metadata.generation
+                        that the condition was set based upon.
+
+                        For instance, if .metadata.generation is currently 12, but
+                        the .status.conditions[x].observedGeneration is 9, the condition
+                        is out of date
+
+                        with respect to the current state of the instance.'
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: 'reason contains a programmatic identifier indicating
+                        the reason for the condition''s last transition.
+
+                        Producers of specific condition types may define expected
+                        values and meanings for this field,
+
+                        and whether the values are considered a guaranteed API.
+
+                        The value should be a CamelCase string.
+
+                        This field may not be empty.'
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - 'True'
+                      - 'False'
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                maxItems: 8
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

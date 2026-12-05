@@ -1,0 +1,26 @@
+{
+  "description": "JWTHeaderExtractor defines an HTTP header location to extract JWT token",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the HTTP header name to retrieve the token",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "valuePrefix": {
+      "description": "ValuePrefix is the prefix that should be stripped before extracting the token. The format would be used by Envoy like \"{ValuePrefix}<TOKEN>\". For example, \"Authorization: Bearer <TOKEN>\", then the ValuePrefix=\"Bearer \" with a space at the end.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,15 @@
+{
+  "description": "AdvancedMachineFeatures defines advanced CPU and virtualisation options for a GCE instance.",
+  "type": "object",
+  "properties": {
+    "enableNestedVirtualization": {
+      "description": "EnableNestedVirtualization defines whether the instance can run nested virtual machines. Only supported on Intel-based machine families; not supported on E2, AMD, Arm or Confidential VM instances.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

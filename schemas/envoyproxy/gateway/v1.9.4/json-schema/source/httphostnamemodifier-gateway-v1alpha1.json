@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "header": {
+      "description": "Header is the name of the header whose value would be used to rewrite the Host header",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pathRegex": {
+      "description": "PathRegex defines a regex match and substitution applied to the request path to compute the rewritten Host header. For example, with: pathRegex:\n  pattern: \"^/tenant/([a-z0-9-]+)/.*\"\n  substitution: \"\\\\1.example.internal\"\na request to \"http://foo.bar.com/tenant/tenant1/api/v1\" has its upstream Host header rewritten to \"tenant1.example.internal\" (the request path \"/tenant/tenant1/api/v1\" is preserved).",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HostnamePathRegexRewrite"
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}
