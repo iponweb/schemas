@@ -38,3 +38,7 @@ host_conversion_rules:
 # the metav1.Condition schema.
 type_aliases:
   "github.com/awslabs/operatorpkg/status.Condition": "io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+  # NillableDuration is a struct in Go but marshals to a string ("720h" or "Never").
+  # patch-vendor.diff excludes it from openapi-gen, so we reuse the metav1.Duration
+  # schema, which is a string.
+  "sigs.k8s.io/karpenter/pkg/apis/v1.NillableDuration": "io.k8s.apimachinery.pkg.apis.meta.v1.Duration"

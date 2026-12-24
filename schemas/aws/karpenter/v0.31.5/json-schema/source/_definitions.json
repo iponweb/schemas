@@ -1502,18 +1502,8 @@
       "additionalProperties": false
     },
     "sh.karpenter.v1beta1.NillableDuration": {
-      "description": "NillableDuration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. It uses the value \"Never\" to signify that the duration is disabled and sets the inner duration as nil",
-      "type": "object",
-      "required": [
-        "Duration"
-      ],
-      "properties": {
-        "Duration": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "additionalProperties": false
+      "description": "Duration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. In particular, it marshals into strings, which can be used as map keys in json.",
+      "type": "string"
     },
     "sh.karpenter.v1beta1.NodeClaim": {
       "description": "NodeClaim is the Schema for the NodeClaims API",

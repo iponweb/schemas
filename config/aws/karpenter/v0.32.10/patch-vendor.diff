@@ -8,3 +8,15 @@ index 73ae032..ef7937c 100644
  // +k8s:deepcopy-gen=package
 +// +k8s:openapi-gen=true
  package apis
+diff --git a/vendor/github.com/aws/karpenter-core/pkg/apis/v1beta1/duration.go b/vendor/github.com/aws/karpenter-core/pkg/apis/v1beta1/duration.go
+index 30a6872..94e7393 100644
+--- a/vendor/github.com/aws/karpenter-core/pkg/apis/v1beta1/duration.go
++++ b/vendor/github.com/aws/karpenter-core/pkg/apis/v1beta1/duration.go
+@@ -24,6 +24,7 @@ const Never = "Never"
+ // NillableDuration is a wrapper around time.Duration which supports correct
+ // marshaling to YAML and JSON. It uses the value "Never" to signify
+ // that the duration is disabled and sets the inner duration as nil
++// +k8s:openapi-gen=false
+ type NillableDuration struct {
+ 	*time.Duration
+ }
