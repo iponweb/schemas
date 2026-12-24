@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "assignDomain": {
+      "description": "assignDomain sets the domain component on an image string. The trailing slash should not be included.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assignPath": {
+      "description": "assignPath sets the path component on an image string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assignTag": {
+      "description": "assignTag sets the tag or digest component on an image string. It must start with a `:` or `@`.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pathTests": {
+      "description": "pathTests are a series of existence tests that can be checked before a mutation is applied.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.mutations.v1alpha1.PathTest"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

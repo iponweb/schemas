@@ -1,0 +1,56 @@
+{
+  "description": "CircuitBreaker defines the Circuit Breaker configuration.",
+  "type": "object",
+  "properties": {
+    "maxConnections": {
+      "description": "The maximum number of connections that Envoy will establish to the referenced backend defined within a xRoute rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxParallelRequests": {
+      "description": "The maximum number of parallel requests that Envoy will make to the referenced backend defined within a xRoute rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxParallelRetries": {
+      "description": "The maximum number of parallel retries that Envoy will make to the referenced backend defined within a xRoute rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxPendingRequests": {
+      "description": "The maximum number of pending requests that Envoy will queue to the referenced backend defined within a xRoute rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "maxRequestsPerConnection": {
+      "description": "The maximum number of requests that Envoy will make over a single connection to the referenced backend defined within a xRoute rule. Default: unlimited.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "perEndpoint": {
+      "description": "PerEndpoint defines Circuit Breakers that will apply per-endpoint for an upstream cluster",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PerEndpointCircuitBreakers"
+    },
+    "retryBudget": {
+      "description": "RetryBudget provides settings for retry budget, which limits the number of retries in a given percentage. RetryBudget take precedence over maxParallelRetries.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RetryBudget"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

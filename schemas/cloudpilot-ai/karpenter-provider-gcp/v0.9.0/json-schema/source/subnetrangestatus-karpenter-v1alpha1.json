@@ -1,0 +1,27 @@
+{
+  "description": "SubnetRangeStatus is a resolved pod secondary range considered for node launch.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the subnetwork secondary IPv4 range name.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "totalFreeIP": {
+      "description": "TotalFreeIP is the Compute-reported number of free IPv4 addresses in this secondary range. Omitted when unknown; zero means no free addresses were reported. Counts are snapshots, not a guarantee of an allocatable contiguous pod CIDR block.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

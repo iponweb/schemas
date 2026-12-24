@@ -1,0 +1,19 @@
+{
+  "description": "EnvoyProxyStatus defines the observed state of EnvoyProxy.",
+  "type": "object",
+  "properties": {
+    "ancestors": {
+      "description": "Ancestors represent the status information for all the GatewayClass or Gateway reference this EnvoyProxy with ParametersReference.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyAncestorStatus"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

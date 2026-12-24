@@ -1,0 +1,98 @@
+{
+  "description": "QueueConfig allows the tuning of remote write's queue_config parameters. This object is referenced in the RemoteWriteSpec object.",
+  "type": "object",
+  "properties": {
+    "batchSendDeadline": {
+      "description": "batchSendDeadline defines the maximum time a sample will wait in buffer.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capacity": {
+      "description": "capacity defines the number of samples to buffer per shard before we start dropping them.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "maxBackoff": {
+      "description": "maxBackoff defines the maximum retry delay.\n\nIf unset, the operator assumes 5s.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "maxRetries": {
+      "description": "maxRetries defines the maximum number of times to retry a batch on recoverable errors.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "maxSamplesPerSend": {
+      "description": "maxSamplesPerSend defines the maximum number of samples per send.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "maxShards": {
+      "description": "maxShards defines the maximum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 50.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "minBackoff": {
+      "description": "minBackoff defines the initial retry delay. Gets doubled for every retry.\n\nIf unset, the operator assumes 30ms.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "minShards": {
+      "description": "minShards defines the minimum number of shards, i.e. amount of concurrency.\n\nIf unset or zero, the operator assumes 1.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "retryOnRateLimit": {
+      "description": "retryOnRateLimit defines the retry upon receiving a 429 status code from the remote-write storage.\n\nThis is an *experimental feature*, it may change in any upcoming release in a breaking way.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sampleAgeLimit": {
+      "description": "sampleAgeLimit drops samples older than the limit. It requires Prometheus >= v2.50.0 or Thanos >= v0.32.0.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shardByLabels": {
+      "description": "shardByLabels defines an optional list of label names used to assign series to shards instead of hashing by internal series reference ID. Series sharing the same values for these labels are grouped together, improving batch locality and Remote Write 2.0 symbol-table deduplication.\n\nIt requires Prometheus >= v3.17.0. Currently not supported by Thanos.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "set"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

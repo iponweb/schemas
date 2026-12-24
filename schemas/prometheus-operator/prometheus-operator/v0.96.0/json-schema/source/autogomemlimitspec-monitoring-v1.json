@@ -1,0 +1,26 @@
+{
+  "description": "AutoGomemlimitSpec defines the automatic GOMEMLIMIT command line flags when starting Alertmanager. It requires Alertmanager >= v0.35.0.",
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "description": "enabled sets GOMEMLIMIT to match the Linux container or system memory limit. This corresponds to the Alertmanager's `--auto-gomemlimit` flag.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ratio": {
+      "description": "ratio defines the ratio of reserved GOMEMLIMIT memory to the detected maximum container or system memory. The value must be greater than 0 and less than or equal to 1. This corresponds to the Alertmanager's `--auto-gomemlimit.ratio` flag.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    },
+    "refreshInterval": {
+      "description": "refreshInterval defines the interval at which to re-detect the container or system memory limit and update GOMEMLIMIT accordingly. It is useful when the limit can change at runtime, e.g. with a Vertical Pod Autoscaler. This corresponds to the Alertmanager's `--auto-gomemlimit.refresh-interval` flag.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,38 @@
+resources:
+- kind: CapacityBuffer
+  group: autoscaling.x-k8s.io
+  version: v1beta1
+  plural: capacitybuffers
+  scope: Namespaced
+  shortNames:
+  - cb
+  definitionKey: io.x-k8s.autoscaling.v1beta1.CapacityBuffer
+- kind: EC2NodeClass
+  group: karpenter.k8s.aws
+  version: v1
+  plural: ec2nodeclasses
+  scope: Cluster
+  shortNames:
+  - ec2nc
+  - ec2ncs
+  definitionKey: aws.k8s.karpenter.v1.EC2NodeClass
+- kind: NodeClaim
+  group: karpenter.sh
+  version: v1
+  plural: nodeclaims
+  scope: Cluster
+  definitionKey: sh.karpenter.v1.NodeClaim
+- kind: NodePool
+  group: karpenter.sh
+  version: v1
+  plural: nodepools
+  scope: Cluster
+  definitionKey: sh.karpenter.v1.NodePool
+- kind: NodeOverlay
+  group: karpenter.sh
+  version: v1alpha1
+  plural: nodeoverlays
+  scope: Cluster
+  shortNames:
+  - overlays
+  definitionKey: sh.karpenter.v1alpha1.NodeOverlay

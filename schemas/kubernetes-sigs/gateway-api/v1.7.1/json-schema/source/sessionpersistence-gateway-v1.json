@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "absoluteTimeout": {
+      "description": "AbsoluteTimeout defines the absolute timeout of the persistent session. Once the AbsoluteTimeout duration has elapsed, the session becomes invalid.\n\nSupport: Extended",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cookie": {
+      "description": "Cookie provides configuration settings that are specific to cookie-based session persistence.\n\nSupport: Core",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.CookieConfig"
+    },
+    "header": {
+      "description": "Header provides configuration settings that are specific to header-based session persistence.\n\nSupport: Extended",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HeaderConfig"
+    },
+    "type": {
+      "description": "Type defines the type of session persistence such as through the use of a header or cookie. Defaults to cookie based session persistence.\n\nSupport: Core for \"Cookie\" type\n\nSupport: Extended for \"Header\" type",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

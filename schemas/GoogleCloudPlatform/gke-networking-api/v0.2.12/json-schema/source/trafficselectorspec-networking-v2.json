@@ -1,0 +1,38 @@
+{
+  "description": "TrafficSelectorSpec defines the desired state of TrafficSelector",
+  "type": "object",
+  "required": [
+    "subject",
+    "action"
+  ],
+  "properties": {
+    "action": {
+      "description": "Action defines the specific behavior applied to matched traffic. This field defines what action should be taken for traffic selected by either Ingress or Egress rules.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.Action"
+    },
+    "egress": {
+      "description": "Egress rule to be applied to the selected objects with subject as the frame of reference. Exactly one of Ingress or Egress must be specified.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorEgressRule"
+    },
+    "ingress": {
+      "description": "Ingress rule to be applied to the selected objects with subject as the frame of reference Exactly one of Ingress or Egress must be specified.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorIngressRule"
+    },
+    "priority": {
+      "description": "Priority of the TrafficSelector. Lower values have higher precedence. Default value is 1000 if not specified.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "subject": {
+      "description": "Subject defines the objects to which the TrafficSelector applies.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorSubject"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

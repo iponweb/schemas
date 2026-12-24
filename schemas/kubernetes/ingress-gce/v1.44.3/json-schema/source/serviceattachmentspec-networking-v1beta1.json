@@ -1,0 +1,81 @@
+{
+  "description": "ServiceAttachmentSpec is the spec for a ServiceAttachment resource",
+  "type": "object",
+  "required": [
+    "connectionPreference",
+    "natSubnets",
+    "resourceRef"
+  ],
+  "properties": {
+    "connectionPreference": {
+      "description": "ConnectionPreference determines how consumers are accepted.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consumerAllowList": {
+      "description": "ConsumerAllowList is list of consumer projects that should be allow listed for this ServiceAttachment",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.ConsumerProject"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "consumerRejectList": {
+      "description": "ConsumerRejectList is the list of Consumer Project IDs or Numbers that should be rejected for this ServiceAttachment",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "natSubnets": {
+      "description": "NATSubnets contains the list of subnet names for PSC or nat subnet resource urls",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "proxyProtocol": {
+      "description": "ProxyProtocol when set will expose client information TCP/IP information",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "reconcileConnections": {
+      "description": "ReconcileConnections allows users to control whether changes to consumer accept/reject lists affect existing PENDING PSC endpoints only (when disabled) or existing ACCEPTED/REJECTED PSC endpoints as well (when enabled)",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "resourceRef": {
+      "description": "ResourceRef is the reference to the K8s resource that created the forwarding rule Only Services can be used as a reference",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

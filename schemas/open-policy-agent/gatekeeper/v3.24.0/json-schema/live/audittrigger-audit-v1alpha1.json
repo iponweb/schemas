@@ -1,0 +1,158 @@
+{
+  "description": "AuditTrigger requests an audit as soon as possible.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "audit.gatekeeper.sh/v1alpha1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "AuditTrigger"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "spec requests an audit by changing its nonce.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "auditNonce"
+      ],
+      "properties": {
+        "auditNonce": {
+          "description": "auditNonce requests an audit as soon as possible when changed. It is a\nchange token, not an execution ID; use metadata.generation to track completion.",
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "status reports generation watermarks and the most recently reported execution.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "acknowledgedGeneration": {
+          "description": "acknowledgedGeneration is the highest generation accepted by Gatekeeper.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "minimum": 0
+        },
+        "failedGeneration": {
+          "description": "failedGeneration is the highest generation covered by a failed audit.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "minimum": 0
+        },
+        "lastRun": {
+          "description": "lastRun describes the most recently reported execution and is not authoritative for request completion.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "coveredGeneration",
+            "message",
+            "phase",
+            "reason",
+            "startedAt"
+          ],
+          "properties": {
+            "completedAt": {
+              "description": "completedAt is the time the audit run finished, if a terminal result was reported.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "coveredGeneration": {
+              "description": "coveredGeneration is frozen when the run starts. Later requests need another run.",
+              "type": "integer",
+              "format": "int64"
+            },
+            "message": {
+              "description": "message is a human-readable explanation of the reported state.",
+              "type": "string"
+            },
+            "phase": {
+              "description": "phase is the reported execution state; Running does not guarantee that the executing pod is still alive.",
+              "type": "string",
+              "enum": [
+                "Running",
+                "Succeeded",
+                "Failed",
+                "Unknown"
+              ]
+            },
+            "reason": {
+              "description": "reason is a machine-readable explanation of the reported state.",
+              "type": "string"
+            },
+            "startedAt": {
+              "description": "startedAt is the time the audit run started.",
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        },
+        "successfulGeneration": {
+          "description": "successfulGeneration is the highest generation covered by a successful audit.\nCheck this before FailedGeneration; a later failure does not invalidate success.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "audit.gatekeeper.sh",
+      "kind": "AuditTrigger",
+      "version": "v1alpha1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "x-kubernetes-validations": [
+    {
+      "message": "AuditTrigger must be named audit-trigger",
+      "rule": "self.metadata.name == 'audit-trigger'"
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

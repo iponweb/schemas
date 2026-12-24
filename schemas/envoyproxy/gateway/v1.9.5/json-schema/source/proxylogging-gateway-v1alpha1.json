@@ -1,0 +1,22 @@
+{
+  "description": "ProxyLogging defines logging parameters for managed proxies.",
+  "type": "object",
+  "properties": {
+    "level": {
+      "description": "Level is a map of logging level per component, where the component is the key and the log level is the value. If unspecified, defaults to \"default: warn\".",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

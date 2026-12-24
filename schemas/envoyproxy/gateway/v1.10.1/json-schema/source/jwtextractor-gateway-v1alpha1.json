@@ -1,0 +1,47 @@
+{
+  "description": "JWTExtractor defines a custom JWT token extraction from HTTP request. If specified, Envoy will extract the JWT token from the listed extractors (headers, cookies, or params) and validate each of them. If any value extracted is found to be an invalid JWT, a 401 error will be returned.",
+  "type": "object",
+  "properties": {
+    "cookies": {
+      "description": "Cookies represents a list of cookie names to extract the JWT token from.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "headers": {
+      "description": "Headers represents a list of HTTP request headers to extract the JWT token from.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTHeaderExtractor"
+      }
+    },
+    "params": {
+      "description": "Params represents a list of query parameters to extract the JWT token from.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

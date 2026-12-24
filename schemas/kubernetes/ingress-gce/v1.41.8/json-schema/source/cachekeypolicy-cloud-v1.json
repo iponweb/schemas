@@ -1,0 +1,57 @@
+{
+  "description": "CacheKeyPolicy contains configuration for how requests to a CDN-enabled backend are cached.",
+  "type": "object",
+  "properties": {
+    "includeHost": {
+      "description": "If true, requests to different hosts will be cached separately.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "includeProtocol": {
+      "description": "If true, http and https requests will be cached separately.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "includeQueryString": {
+      "description": "If true, query string parameters are included in the cache key according to QueryStringBlacklist and QueryStringWhitelist. If neither is set, the entire query string is included and if false the entire query string is excluded.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "queryStringBlacklist": {
+      "description": "Names of query strint parameters to exclude from cache keys. All other parameters are included. Either specify QueryStringBlacklist or QueryStringWhitelist, but not both.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "queryStringWhitelist": {
+      "description": "Names of query string parameters to include in cache keys. All other parameters are excluded. Either specify QueryStringBlacklist or QueryStringWhitelist, but not both.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

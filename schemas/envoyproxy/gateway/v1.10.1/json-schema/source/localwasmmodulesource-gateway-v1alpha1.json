@@ -1,0 +1,19 @@
+{
+  "description": "LocalWasmModuleSource defines a Wasm module loaded from the local filesystem.",
+  "type": "object",
+  "required": [
+    "path"
+  ],
+  "properties": {
+    "path": {
+      "description": "Path is the absolute filesystem path to the Wasm module on the Envoy proxy.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

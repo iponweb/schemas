@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "assign": {
+      "description": "assign holds the value to be assigned via its `value` field.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.mutations.v1beta1.AssignField"
+    },
+    "pathTests": {
+      "description": "pathTests are a series of existence tests that can be checked before a mutation is applied.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.mutations.v1beta1.PathTest"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

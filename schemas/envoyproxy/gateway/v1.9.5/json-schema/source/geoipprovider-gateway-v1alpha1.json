@@ -1,0 +1,22 @@
+{
+  "description": "GeoIPProvider defines provider-specific settings.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "maxMind": {
+      "description": "MaxMind configures the MaxMind provider.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPMaxMind"
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

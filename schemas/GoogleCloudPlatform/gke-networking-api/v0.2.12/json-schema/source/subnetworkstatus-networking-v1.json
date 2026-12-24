@@ -1,0 +1,15 @@
+{
+  "description": "SubnetworkStatus is the status for the Subnetwork resource.",
+  "type": "object",
+  "properties": {
+    "gateway4": {
+      "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

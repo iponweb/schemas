@@ -1,0 +1,6 @@
+{
+  "description": "NodeTopologySpec is the spec for a NodeTopology resource",
+  "type": "object",
+  "$schema": "http://json-schema.org/schema#",
+  "additionalProperties": false
+}

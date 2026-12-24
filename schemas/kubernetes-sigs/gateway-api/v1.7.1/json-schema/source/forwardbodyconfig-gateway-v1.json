@@ -1,0 +1,16 @@
+{
+  "description": "ForwardBody configures if requests to the authorization server should include the body of the client request; and if so, how big that body is allowed to be.\n\nIf empty or unset, do not forward the body.",
+  "type": "object",
+  "properties": {
+    "maxSize": {
+      "description": "MaxSize specifies how large in bytes the largest body that will be buffered and sent to the authorization server. If the body size is larger than `maxSize`, then the request must be rejected with a 413 status code, and fail processing of the filter.\n\nIf unset, or set to 0, the body will not be sent to the authorization server.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

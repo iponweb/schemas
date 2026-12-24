@@ -1,0 +1,49 @@
+{
+  "description": "Tracing defines the configuration for tracing.",
+  "type": "object",
+  "properties": {
+    "clientSamplingFraction": {
+      "description": "ClientSamplingFraction represents the fraction of requests that should be selected for tracing when requested by the client. If unspecified, client-forced tracing is disabled by default and users must set this field to opt in.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    },
+    "customTags": {
+      "description": "CustomTags defines the custom tags to add to each span. If provider is kubernetes, pod name and namespace are added by default.\n\nDeprecated: Use Tags instead.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomTag"
+      }
+    },
+    "overallSamplingFraction": {
+      "description": "OverallSamplingFraction represents the fraction of requests that should be selected for tracing after all other sampling checks have been applied.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    },
+    "samplingFraction": {
+      "description": "SamplingFraction represents the fraction of requests that should be selected for tracing if no prior sampling decision has been made.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    },
+    "spanName": {
+      "description": "SpanName defines the name of the span which will be used for tracing. Envoy [command operators](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators) may be used in the value. The [format string documentation](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#config-access-log-format-strings) provides more information.\n\nIf not set, the span name is provider specific. e.g. Datadog use `ingress` as the default client span name, and `router <UPSTREAM_CLUSTER> egress` as the server span name.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TracingSpanName"
+    },
+    "tags": {
+      "description": "Tags defines the custom tags to add to each span. Envoy [command operators](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators) may be used in the value. The [format string documentation](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#config-access-log-format-strings) provides more information. If provider is kubernetes, pod name and namespace are added by default.\n\nSame keys take precedence over CustomTags.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

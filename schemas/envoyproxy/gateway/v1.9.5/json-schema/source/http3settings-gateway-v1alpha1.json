@@ -1,0 +1,6 @@
+{
+  "description": "HTTP3Settings provides HTTP/3 configuration on the listener.",
+  "type": "object",
+  "$schema": "http://json-schema.org/schema#",
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+{
+  "description": "AuditTriggerSpec requests an immediate audit.",
+  "type": "object",
+  "required": [
+    "auditNonce"
+  ],
+  "properties": {
+    "auditNonce": {
+      "description": "auditNonce requests an audit as soon as possible when changed. It is a change token, not an execution ID; use metadata.generation to track completion.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

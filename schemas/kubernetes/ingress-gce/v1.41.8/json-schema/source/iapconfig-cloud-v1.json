@@ -1,0 +1,21 @@
+{
+  "description": "IAPConfig contains configuration for IAP-enabled backends.",
+  "type": "object",
+  "required": [
+    "enabled"
+  ],
+  "properties": {
+    "enabled": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "oauthclientCredentials": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1.OAuthClientCredentials"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

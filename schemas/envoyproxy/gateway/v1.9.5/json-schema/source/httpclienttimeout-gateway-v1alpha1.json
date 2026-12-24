@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "idleTimeout": {
+      "description": "IdleTimeout for an HTTP connection. Idle time is defined as a period in which there are no active requests in the connection. Default: 1 hour.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requestHeadersReceivedTimeout": {
+      "description": "RequestHeadersReceivedTimeout is the duration envoy waits for the request headers to arrive. The timer is activated when the first byte of the headers is received, and is disarmed when the last byte of the headers has been received. If not specified or set to 0, this timeout is disabled.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requestReceivedTimeout": {
+      "description": "RequestReceivedTimeout is the duration envoy waits for the complete request reception. This timer starts upon request initiation and stops when either the last byte of the request is sent upstream or when the response begins.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "streamIdleTimeout": {
+      "description": "The stream idle timeout defines the amount of time a stream can exist without any upstream or downstream activity.\n Default: 5 minutes.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

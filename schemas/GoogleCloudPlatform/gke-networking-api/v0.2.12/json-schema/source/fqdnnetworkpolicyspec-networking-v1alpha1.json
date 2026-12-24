@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "podSelector",
+    "egress"
+  ],
+  "properties": {
+    "egress": {
+      "description": "Egress specifies a list of rules applied to the selected pods. All egress rules are enforced using an implicit deny model (like Kubernetes Network Policies) -- only packets destined for IPs resolving the matching FQDNs and ports are allowed.\n\nEgress may not be missing or empty - it must contain at least 1 entry.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyEgressRule"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "podSelector": {
+      "description": "PodSelector defines which workloads are selected by the Policy. An empty PodSelector selects all pods in the namespace.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

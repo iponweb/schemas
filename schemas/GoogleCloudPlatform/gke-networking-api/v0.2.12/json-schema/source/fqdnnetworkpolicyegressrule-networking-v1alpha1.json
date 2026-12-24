@@ -1,0 +1,35 @@
+{
+  "description": "FQDNNetworkPolicyEgressRule identifies a set of endpoints traffic is allowed to. The exact L4 endpoints are constructed as a cross-product between the matches and ports lists.",
+  "type": "object",
+  "required": [
+    "matches"
+  ],
+  "properties": {
+    "matches": {
+      "description": "Matches specifies the FQDN peers to which egress traffic is allowed. Matches may not be missing or empty - it must contain at least 1 entry.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyMatch"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "ports": {
+      "description": "Ports specifies the destination L4 port and protocol allowed to egress the pod. If ports is missing or empty, all ports and protocols are allowed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyPort"
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

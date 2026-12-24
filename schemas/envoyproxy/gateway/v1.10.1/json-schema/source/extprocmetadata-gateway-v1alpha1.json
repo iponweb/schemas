@@ -1,0 +1,36 @@
+{
+  "description": "ExtProcMetadata defines options related to the sending and receiving of dynamic metadata to and from the external processor service",
+  "type": "object",
+  "properties": {
+    "accessibleNamespaces": {
+      "description": "AccessibleNamespaces are metadata namespaces that are sent to the external processor as context",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "writableNamespaces": {
+      "description": "WritableNamespaces are metadata namespaces that the external processor can write to",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "BandwidthLimitRequestConfig defines the bandwidth limit configuration for the request direction.",
+  "type": "object",
+  "required": [
+    "limit"
+  ],
+  "properties": {
+    "limit": {
+      "description": "Limit specifies the bandwidth limit as a bytes-per-unit throughput rate.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitValue"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

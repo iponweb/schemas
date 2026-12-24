@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "http": {
+      "description": "Timeout settings for HTTP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPClientTimeout"
+    },
+    "tcp": {
+      "description": "Timeout settings for TCP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPClientTimeout"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

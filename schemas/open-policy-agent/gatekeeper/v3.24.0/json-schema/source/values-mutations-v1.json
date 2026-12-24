@@ -1,0 +1,21 @@
+{
+  "description": "Values describes the values provided to the operation.",
+  "type": "object",
+  "properties": {
+    "fromList": {
+      "description": "fromList is the list of values provided to the operation.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

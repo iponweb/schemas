@@ -1,0 +1,23 @@
+{
+  "description": "Exactly one of {`Pods/VMs`, `Services`} pointers must be set.",
+  "type": "object",
+  "properties": {
+    "network": {
+      "description": "The TrafficSelector will be applicable to only the interfaces that belong to the specified Network. All service functions in the referenced service chain must belong to the same network as the TrafficSelector to maintain network isolation. The default pod network is chosen if not present.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pods": {
+      "description": "Pods allows the user to select a given set of pod(s) in selected namespace(s).",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.NamespacedPodsSubject"
+    },
+    "services": {
+      "description": "Services allows the user to select a given set of services in selected namespace(s).",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.ServiceSelectorSubject"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

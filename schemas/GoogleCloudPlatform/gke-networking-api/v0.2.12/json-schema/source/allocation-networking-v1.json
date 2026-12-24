@@ -1,0 +1,27 @@
+{
+  "description": "Allocation describes the network allocation for a specific network.",
+  "type": "object",
+  "required": [
+    "pods"
+  ],
+  "properties": {
+    "network": {
+      "description": "Network is the name of the network. The default is \"default\".",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pods": {
+      "description": "Pods is the number of pods allocated from this network.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,150 @@
+{
+  "description": "ConstraintTemplatePodStatus is the Schema for the constrainttemplatepodstatuses API.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "status.gatekeeper.sh/v1beta1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "ConstraintTemplatePodStatus"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "status": {
+      "description": "status is the observed state of the ConstraintTemplate for this pod.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "errors": {
+          "description": "errors lists any errors encountered while creating the CRD for the\nConstraintTemplate on this pod.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "CreateCRDError represents a single error caught during parsing, compiling, etc.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "location": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "id": {
+          "description": "id is the name of the pod that generated this status.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "observedGeneration": {
+          "description": "observedGeneration is the generation of the ConstraintTemplate that was last\nprocessed by this pod.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "operations": {
+          "description": "operations lists the Gatekeeper operations assigned to the pod that generated\nthis status.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "templateUID": {
+          "description": "templateUID is the UID of the ConstraintTemplate this status reports on. It\nis used to ignore statuses that belong to a previous ConstraintTemplate with\nthe same name, for example after it was deleted and recreated.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vapGenerationStatus": {
+          "description": "vapGenerationStatus reports the status of generating a ValidatingAdmissionPolicy\nfor the ConstraintTemplate on this pod.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "observedGeneration": {
+              "description": "observedGeneration is the generation of the ConstraintTemplate that was last\nprocessed for ValidatingAdmissionPolicy generation.",
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            },
+            "state": {
+              "description": "state is the current state of ValidatingAdmissionPolicy generation.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "warning": {
+              "description": "warning contains a human-readable warning encountered while generating the\nValidatingAdmissionPolicy, if any.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "status.gatekeeper.sh",
+      "kind": "ConstraintTemplatePodStatus",
+      "version": "v1beta1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

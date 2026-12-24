@@ -1,0 +1,28 @@
+{
+  "description": "ExternalWorkloadAddress represents an address used by an ExternalWorkload",
+  "type": "object",
+  "required": [
+    "address",
+    "addressType"
+  ],
+  "properties": {
+    "address": {
+      "description": "Address is the address of the workload exposed to the cluster.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "addressType": {
+      "description": "AddressType specifies the address type of the external workload.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "ProviderNetworkConfig specifies the network configuration for the provider config.",
+  "type": "object",
+  "required": [
+    "subnetInfo"
+  ],
+  "properties": {
+    "network": {
+      "description": "The network where the provider config is to be created.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subnetInfo": {
+      "description": "The default subnetwork where the provider config is to be created.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigSubnetInfo"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

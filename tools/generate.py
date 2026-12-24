@@ -732,4 +732,5 @@ def main():
         shutil.rmtree(_tmpdir, ignore_errors=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

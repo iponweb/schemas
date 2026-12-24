@@ -1,0 +1,16 @@
+{
+  "description": "ProtoDescriptor defines where to find the protobuf descriptor set.",
+  "type": "object",
+  "required": [
+    "valueRef"
+  ],
+  "properties": {
+    "valueRef": {
+      "description": "ValueRef references a ConfigMap in the same namespace that holds the descriptor set.\n\nThe descriptor set is read from the `proto-descriptor` key, either in `binaryData` or in `data`, where it can be base64-encoded. If the ConfigMap has no `data` and only one `binaryData` entry, that entry is used.\n\nThe descriptor set must include all the imported files. It can be generated with `protoc --include_imports --descriptor_set_out=...`.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

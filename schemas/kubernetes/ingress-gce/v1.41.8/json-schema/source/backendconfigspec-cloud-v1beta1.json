@@ -1,0 +1,36 @@
+{
+  "description": "BackendConfigSpec is the spec for a BackendConfig resource",
+  "type": "object",
+  "properties": {
+    "cdn": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CDNConfig"
+    },
+    "connectionDraining": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.ConnectionDrainingConfig"
+    },
+    "customRequestHeaders": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.CustomRequestHeadersConfig"
+    },
+    "healthCheck": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.HealthCheckConfig"
+    },
+    "iap": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.IAPConfig"
+    },
+    "securityPolicy": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.SecurityPolicyConfig"
+    },
+    "sessionAffinity": {
+      "$ref": "_definitions.json#/definitions/com.google.cloud.v1beta1.SessionAffinityConfig"
+    },
+    "timeoutSec": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

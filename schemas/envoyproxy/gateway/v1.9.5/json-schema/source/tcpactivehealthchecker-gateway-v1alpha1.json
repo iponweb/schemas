@@ -1,0 +1,16 @@
+{
+  "description": "TCPActiveHealthChecker defines the settings of tcp health check.",
+  "type": "object",
+  "properties": {
+    "receive": {
+      "description": "Receive defines the expected response payload.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheckPayload"
+    },
+    "send": {
+      "description": "Send defines the request payload.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheckPayload"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

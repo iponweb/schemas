@@ -1,0 +1,39 @@
+{
+  "description": "DynamicModuleEntry defines a dynamic module that is registered and allowed for use by EnvoyExtensionPolicy resources.",
+  "type": "object",
+  "required": [
+    "name",
+    "source"
+  ],
+  "properties": {
+    "doNotClose": {
+      "description": "DoNotClose prevents the module from being unloaded with dlclose when no more references exist. This is useful for modules that maintain global state that should not be destroyed on configuration updates. Defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "loadGlobally": {
+      "description": "LoadGlobally loads the dynamic module with the RTLD_GLOBAL flag. By default, modules are loaded with RTLD_LOCAL to avoid symbol conflicts. Set this to true when the module needs to share symbols with other dynamic libraries it loads. Defaults to false.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name is the logical name for this module. EnvoyExtensionPolicy resources reference modules by this name.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "source": {
+      "description": "Source defines where the dynamic module code is loaded from.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleSource"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

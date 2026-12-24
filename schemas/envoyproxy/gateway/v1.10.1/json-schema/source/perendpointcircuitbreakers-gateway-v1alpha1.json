@@ -1,0 +1,16 @@
+{
+  "description": "PerEndpointCircuitBreakers defines Circuit Breakers that will apply per-endpoint for an upstream cluster",
+  "type": "object",
+  "properties": {
+    "maxConnections": {
+      "description": "MaxConnections configures the maximum number of connections that Envoy will establish per-endpoint to the referenced backend defined within a xRoute rule.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

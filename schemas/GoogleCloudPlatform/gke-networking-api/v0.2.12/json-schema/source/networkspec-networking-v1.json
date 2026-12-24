@@ -1,0 +1,103 @@
+{
+  "description": "NetworkSpec contains the specifications for network object",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "IPAMMode": {
+      "description": "IPAMMode specifies the IPAM mode for the network. Valid options include: internal, external",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "IPAMMode6": {
+      "description": "IPAMMode6 specifies the IPAM mode for the IPv6 network. Valid options include: internal, external",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dnsConfig": {
+      "description": "Specifies the DNS configuration of the network. Required if ExternalDHCP4 is false or not set on L2 type network.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.DNSConfig"
+    },
+    "externalDHCP4": {
+      "description": "ExternalDHCP4 indicates whether the IPAM is static or allocation by the external DHCP server",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "gateway4": {
+      "description": "Gateway4 defines the gateway IPv4 address for the network. Required if ExternalDHCP4 is false or not set on L2 type network.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gateway6": {
+      "description": "Gateway6 defines the gateway IPv6 address for the network.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "l2NetworkConfig": {
+      "description": "L2NetworkConfig includes all the network config related to L2 type network",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.L2NetworkConfig"
+    },
+    "networkLifecycle": {
+      "description": "NetworkLifecycle specifies who manages the lifecycle of the network. This field can only be used when L2NetworkConfig.VlanID is specified. Otherwise the value will be ignored. If L2NetworkConfig.VlanID is specified and this field is empty, the value is assumed to be AnthosManaged.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nodeInterfaceMatcher": {
+      "description": "NodeInterfaceMatcher defines the matcher to discover the corresponding node interface associated with the network. This field is required for L2 network.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NodeInterfaceMatcher"
+    },
+    "parametersRef": {
+      "description": "ParametersRef is a reference to a resource that contains vendor or implementation specific configurations for the network.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1.NetworkParametersReference"
+    },
+    "provider": {
+      "description": "Provider specifies the provider implementing this network, e.g. \"GKE\".",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "routes": {
+      "description": "Routes contains a list of routes for the network.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Route"
+      }
+    },
+    "stackType": {
+      "description": "StackType specifies the IP stack mode of the network. Valid options include: ipv4, ipv6, ipv4-ipv6",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type defines type of network. Valid options include: L2, L3, Device. L2 network type enables L2 connectivity on the network. L3 network type enables L3 connectivity on the network. Device network type enables direct device access on the network.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

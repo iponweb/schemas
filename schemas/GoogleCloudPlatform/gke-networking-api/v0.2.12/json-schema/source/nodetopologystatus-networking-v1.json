@@ -1,0 +1,54 @@
+{
+  "description": "NodeTopologyStatus is the status for a NodeTopology resource",
+  "type": "object",
+  "required": [
+    "zones",
+    "subnets"
+  ],
+  "properties": {
+    "conditions": {
+      "description": "Conditions contains the latest conditions observed of this Node Tolology resource.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map"
+    },
+    "subnets": {
+      "description": "Subnets contains the list of subnets used by the GKE cluster that corresponds to this Node Topology Resource.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1.SubnetConfig"
+      },
+      "x-kubernetes-list-type": "atomic"
+    },
+    "zones": {
+      "description": "Zones specifies the current node zones of the GKE cluster that corresponds to this NodeTopology Resource.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

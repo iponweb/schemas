@@ -1,0 +1,23 @@
+{
+  "description": "HTTPHeaderMutation defines a single header mutation operation.",
+  "type": "object",
+  "properties": {
+    "remove": {
+      "description": "Remove removes the named header if it exists. Header names are case-insensitive.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "removeOnMatch": {
+      "description": "RemoveOnMatch removes every header whose name matches the specified string matcher. Matching is performed on the header name (case-insensitive).",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StringMatch"
+    },
+    "write": {
+      "description": "Write adds or modifies a header using the specified action.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPHeaderWrite"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

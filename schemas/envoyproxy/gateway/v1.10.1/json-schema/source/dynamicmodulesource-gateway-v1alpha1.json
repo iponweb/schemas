@@ -1,0 +1,32 @@
+{
+  "description": "DynamicModuleSource defines the source of the dynamic module code.",
+  "type": "object",
+  "properties": {
+    "local": {
+      "description": "Local specifies a module loaded from the proxy's local filesystem by absolute path.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalDynamicModuleSource"
+    },
+    "remote": {
+      "description": "Remote specifies a module fetched from a remote source. The module binary is downloaded and cached by Envoy.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RemoteDynamicModuleSource"
+    },
+    "type": {
+      "description": "Type is the type of the source of the dynamic module code. Defaults to Local.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "local": "Local",
+        "remote": "Remote"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

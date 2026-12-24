@@ -44,6 +44,7 @@ tools/
   generate.py                    # Shared generation pipeline script (single controller/version)
   run.py                         # Parallel runner: discovers configs, runs generate.py N-way
   discover.py                    # Populates index.yaml from API discovery
+  annotate.py                    # Adds definitionKey to index.yaml (used by generate-kubernetes)
   envtest.py                     # Live CRD discovery via envtest kube-apiserver
   envtest_openapi.py             # Fetches /openapi/v2 from envtest, produces json-schema/live/
   validate.py                    # Schema validation: JSON, $refs, index.yaml integrity, GVK

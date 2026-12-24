@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "configUID": {
+      "description": "configUID is the UID of the Config this status reports on. It is used to ignore statuses that belong to a previous Config with the same name, for example after the Config was deleted and recreated.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "errors lists any errors encountered while processing the Config.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1beta1.ConfigError"
+      }
+    },
+    "id": {
+      "description": "id is the name of the pod that generated this status.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the Config that was last processed by this pod.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "operations": {
+      "description": "operations lists the Gatekeeper operations assigned to the pod that generated this status.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

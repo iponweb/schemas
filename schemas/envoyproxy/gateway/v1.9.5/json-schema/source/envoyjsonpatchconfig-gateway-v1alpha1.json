@@ -1,0 +1,34 @@
+{
+  "description": "EnvoyJSONPatchConfig defines the configuration for patching a Envoy xDS Resource using JSONPatch semantic",
+  "type": "object",
+  "required": [
+    "type",
+    "name",
+    "operation"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the name of the resource",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "operation": {
+      "description": "Patch defines the JSON Patch Operation",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JSONPatchOperation"
+    },
+    "type": {
+      "description": "Type is the typed URL of the Envoy xDS Resource",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

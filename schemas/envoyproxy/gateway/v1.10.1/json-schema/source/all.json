@@ -1,0 +1,1231 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ALSEnvoyProxyAccessLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ALSEnvoyProxyHTTPAccessLogConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.APIKeyAuth"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ActiveHealthCheckPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AdmissionControl"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AdmissionControlSuccessCriteria"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Authorization"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AuthorizationHeaderMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AuthorizationRule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackOffPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Backend"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendConnection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendEndpoint"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP1Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP3Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendMetrics"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTLSConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTLSSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTelemetry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTrafficPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTrafficPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendUtilization"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitRequestConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitResponseConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitResponseTrailers"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitValue"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BasicAuth"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BodyToExtAuth"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BrotliCompressor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CORS"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CSRF"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CircuitBreaker"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClaimToHeader"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientConnection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientIPDetectionSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientIPGeoLocation"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTLSSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTimeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTrafficPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTrafficPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientValidationContext"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClusterSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Compression"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ConnectConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ConnectionLimit"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ConsistentHash"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ContextExtension"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Cookie"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CrlContext"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomHeaderExtensionSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomRedirect"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponse"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponseBody"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponseMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomTag"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DNS"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DirectSourceIPSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleLBPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EndpointOverride"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EndpointOverrideExtractFrom"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvironmentCustomTag"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyExtensionPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyExtensionPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyJSONPatchConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyPatchPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyPatchPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyAncestorStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyGeoIP"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyHostProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyKubernetesProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtAuth"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtProc"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtProcMetadata"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtProcProcessingMode"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtensionBackend"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ExtractFrom"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FQDNEndpoint"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjectionAbort"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjectionDelay"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FileEnvoyProxyAccessLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FileEnvoyProxyHealthCheckLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FilterPosition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ForceLocalZone"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ForwardProtoConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCActiveHealthChecker"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCExtAuthService"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCJSONTranscoder"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GRPCSuccessCriteria"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPAnonymousMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPDBSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPMaxMind"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GlobalRateLimit"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GzipCompressor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP10Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP1Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2KeepaliveSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP3Settings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPActiveHealthChecker"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPClientTimeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPCookieMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPCredentialInjectionFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPDirectResponseFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPExtAuthService"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPHeaderFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPHeaderMutation"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPHeaderWrite"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPHostnameModifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPPathModifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRequestMirrorFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteFilterSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteMatchFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPSuccessCriteria"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPTimeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPURLRewriteFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPWasmCodeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Header"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HeaderMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HeaderSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheckOverrides"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheckSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HostSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HostnamePathRegexRewrite"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.IPEndpoint"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ImageWasmCodeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.InjectedCredential"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JSONPatchOperation"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JSONPrintOptions"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWT"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTClaim"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTExtractor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTHeaderExtractor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTPrincipal"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.JWTProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesContainerSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesDaemonSetSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesDeploymentSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesHorizontalPodAutoscalerSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesPatchSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesPodDisruptionBudgetSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesPodSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesServiceAccountSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesServiceReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.KubernetesServiceSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LiteralCustomTag"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LoadBalancer"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalDynamicModuleSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalGeoIPDBSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalJWKS"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalObjectKeyReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalRateLimit"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalWasmModuleSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Lua"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LuaValidationConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.MergeBackendsConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.MethodMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDC"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCCookieConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCCookieNames"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCDenyRedirect"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCDenyRedirectHeader"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCPostLogoutRedirect"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCTokenForwarding"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OTelSampler"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OpenTelemetryEnvoyProxyAccessLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OpenTelemetryTracingProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Operation"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OtherSANMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OutOfBandReporting"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PassiveHealthCheck"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PathMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PathSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PerEndpointCircuitBreakers"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PerRetryPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PreconnectPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.PreferLocalZone"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Principal"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProcessingModeOptions"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProtoDescriptor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProtocolUpgradeConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLogFormat"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLogSetting"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyAccessLogSink"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyBootstrap"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyHealthCheckLog"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyHealthCheckLogSink"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyLogging"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyMetricSink"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyMetrics"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyOpenTelemetrySink"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyPrometheusProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocol"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocolSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyTelemetry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyTracing"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.QueryParam"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.QueryParamMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitCost"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitCostMetadata"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitCostSpecifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitRule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitSelectCondition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitValue"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitValueMetadata"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RemoteDynamicModuleSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RemoteJWKS"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ReplaceRegexMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestBuffer"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestHeaderCustomTag"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestIDSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestMirrorHostnameModifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ResponseOverride"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ResponseOverrideHeaderMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Retry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RetryBudget"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RetryOn"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SecurityPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SecurityPolicySpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Session"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SessionResumption"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ShutdownConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SlowStart"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SourceMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatefulTLSSessionResumption"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatelessTLSSessionResumption"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatusCodeMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatusCodeRange"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StrictValidation"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StringMatch"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SubjectAltNames"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPActiveHealthChecker"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPClientTimeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPKeepalive"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPTimeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TargetSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TargetSelectorNamespaces"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Timeout"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Tracing"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TracingProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TracingSpanName"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.UnixSocket"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Wasm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmCodeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmCodeSourceTLSConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmEnv"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmModuleEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmModuleSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WeightedZoneConfig"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.XForwardedClientCert"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.XForwardedForSettings"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZipkinTracingProvider"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZoneAware"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZstdCompressor"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.DaemonSetUpdateStrategy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.DeploymentStrategy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.RollingUpdateDaemonSet"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.apps.v1.RollingUpdateDeployment"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.ContainerResourceMetricSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.CrossVersionObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.ExternalMetricSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.HPAScalingPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.HPAScalingRules"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.HorizontalPodAutoscalerBehavior"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.MetricIdentifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.MetricSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.MetricTarget"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.ObjectMetricSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.PodsMetricSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.autoscaling.v2.ResourceMetricSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.AWSElasticBlockStoreVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Affinity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.AppArmorProfile"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.AzureDiskVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.AzureFileVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.CSIVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Capabilities"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.CephFSVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.CinderVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ClusterTrustBundleProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ConfigMapEnvSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ConfigMapKeySelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ConfigMapProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ConfigMapVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Container"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ContainerPort"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ContainerResizePolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ContainerRestartRule"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ContainerRestartRuleOnExitCodes"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.DownwardAPIProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeFile"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.DownwardAPIVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EmptyDirVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EnvFromSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EnvVar"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EnvVarSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EphemeralVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ExecAction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.FCVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.FileKeySelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.FlexVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.FlockerVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.GCEPersistentDiskVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.GRPCAction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.GitRepoVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.GlusterfsVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.HTTPGetAction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.HTTPHeader"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.HostPathVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ISCSIVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ImageVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.KeyToPath"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Lifecycle"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.LifecycleHandler"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.LocalObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NFSVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NodeAffinity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NodeSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NodeSelectorRequirement"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.NodeSelectorTerm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ObjectFieldSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimSpec"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimTemplate"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PersistentVolumeClaimVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PhotonPersistentDiskVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PodAffinity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PodAffinityTerm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PodAntiAffinity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PodCertificateProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PodSecurityContext"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PortworxVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.PreferredSchedulingTerm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Probe"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ProbeHandler"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ProjectedVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.QuobyteVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.RBDVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ResourceClaim"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ResourceFieldSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SELinuxOptions"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ScaleIOVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SeccompProfile"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretEnvSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecurityContext"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ServiceAccountTokenProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SleepAction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.StorageOSVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Sysctl"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TCPSocketAction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Toleration"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TopologySpreadConstraint"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TypedLocalObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TypedObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.Volume"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeDevice"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeMount"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeProjection"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeResourceRequirements"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VsphereVirtualDiskVolumeSource"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.WeightedPodAffinityTerm"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.WindowsSecurityContextOptions"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.Fraction"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPHeader"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPHeaderFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPPathModifier"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.ParentReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.PolicyAncestorStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.PolicyStatus"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    }
+  ]
+}

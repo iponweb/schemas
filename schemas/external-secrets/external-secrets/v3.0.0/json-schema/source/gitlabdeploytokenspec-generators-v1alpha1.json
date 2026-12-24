@@ -1,0 +1,72 @@
+{
+  "description": "GitlabDeployTokenSpec defines the desired state to generate a GitLab deploy token.",
+  "type": "object",
+  "required": [
+    "name",
+    "scopes",
+    "auth"
+  ],
+  "properties": {
+    "auth": {
+      "description": "Auth configures how ESO authenticates with the GitLab API.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.external-secrets.generators.v1alpha1.GitlabDeployTokenAuth"
+    },
+    "expiresAt": {
+      "description": "ExpiresAt is an optional expiry for the deploy token. If omitted the token does not expire on the GitLab side and is revoked only when the generator state is cleaned up (on regeneration or when the consuming ExternalSecret is deleted).",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "groupID": {
+      "description": "GroupID is the numeric ID or unescaped path (e.g. parent/group) of the group to create the deploy token in. The generator URL-escapes paths before calling the GitLab API, so do not pre-encode. Mutually exclusive with projectID.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name of the deploy token.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "projectID": {
+      "description": "ProjectID is the numeric ID or unescaped path (e.g. group/project) of the project to create the deploy token in. The generator URL-escapes paths before calling the GitLab API, so do not pre-encode. Mutually exclusive with groupID.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scopes": {
+      "description": "Scopes granted to the deploy token. At least one scope is required.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "url": {
+      "description": "URL configures the GitLab instance URL. Defaults to https://gitlab.com.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "username": {
+      "description": "Username is an optional username for the deploy token. GitLab defaults it to gitlab+deploy-token-{n} when omitted.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

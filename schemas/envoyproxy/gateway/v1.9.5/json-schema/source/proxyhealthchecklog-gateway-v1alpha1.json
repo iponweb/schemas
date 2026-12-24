@@ -1,0 +1,34 @@
+{
+  "description": "ProxyHealthCheckLog configures Envoy health check event logging. Health check events (state transitions, failures, successes) are emitted to each configured sink.\n\nSee the Envoy health check API reference for details on the underlying fields: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/health_check.proto",
+  "type": "object",
+  "properties": {
+    "matches": {
+      "description": "Matches defines which health check probe outcomes produce a log entry. When omitted or empty, all events are logged.\n\nEach value must be unique. Multiple values are ORed. If any failure type is specified then a success type must also be specified, and vice versa.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "set"
+    },
+    "sinks": {
+      "description": "Sinks defines where health check events are written. When omitted, events are written to /dev/stdout.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyHealthCheckLogSink"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

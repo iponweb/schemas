@@ -1,0 +1,29 @@
+{
+  "description": "ShieldedInstanceConfig defines the Shielded VM options for a GCE instance.",
+  "type": "object",
+  "properties": {
+    "enableIntegrityMonitoring": {
+      "description": "EnableIntegrityMonitoring defines whether the instance has integrity monitoring enabled.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enableSecureBoot": {
+      "description": "EnableSecureBoot defines whether the instance has Secure Boot enabled.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enableVtpm": {
+      "description": "EnableVtpm defines whether the instance has the vTPM enabled.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,31 @@
+{
+  "description": "RateLimitCostSpecifier specifies where the Envoy retrieves the number to reduce the rate limit counters.",
+  "type": "object",
+  "required": [
+    "from"
+  ],
+  "properties": {
+    "from": {
+      "description": "From specifies where to get the rate limit cost. Currently, only \"Number\" and \"Metadata\" are supported.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "metadata": {
+      "description": "Metadata specifies the per-request metadata to retrieve the usage number from.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitCostMetadata"
+    },
+    "number": {
+      "description": "Number specifies the fixed usage number to reduce the rate limit counters. Using zero can be used to only check the rate limit counters without reducing them.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

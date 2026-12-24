@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "group": {
+      "description": "group is the API group of the resource to sync.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "description": "kind is the kind of the resource to sync.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "version is the API version of the resource to sync.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

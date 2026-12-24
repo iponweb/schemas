@@ -1,0 +1,30 @@
+{
+  "description": "OutOfBandReporting configures out-of-band ORCA load reporting for the BackendUtilization load balancer.",
+  "type": "object",
+  "properties": {
+    "authority": {
+      "description": "Authority overrides the :authority header on the OutOfBand gRPC stream. If unset, Envoy uses the endpoint hostname, then the dialed address, then the cluster name.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "port": {
+      "description": "Port overrides the port used for the OutOfBand reporting connection, e.g. to reach a separate reporting sidecar. Defaults to the endpoint's port.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "reportingPeriod": {
+      "description": "ReportingPeriod is how often Envoy requests load reports from the server. Must be greater than 0. Defaults to 10s.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

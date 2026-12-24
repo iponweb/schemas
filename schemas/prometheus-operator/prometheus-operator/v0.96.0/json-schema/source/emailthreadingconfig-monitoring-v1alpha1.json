@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": [
+    "threadByDate"
+  ],
+  "properties": {
+    "threadByDate": {
+      "description": "threadByDate defines what granularity of current date to thread by. Accepted values: Daily, None. (None means group by alert group key, no date).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

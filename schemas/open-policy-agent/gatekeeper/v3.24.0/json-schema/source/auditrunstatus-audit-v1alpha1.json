@@ -1,0 +1,56 @@
+{
+  "description": "AuditRunStatus describes the most recently reported execution, regardless of its trigger. Audit expects a singleton audit pod; during pod overlap, lastRun may be overwritten out of order. Generation watermarks (auditTriggerStatus) remain monotonic and authoritative for request completion. Clients must use those watermarks, not lastRun, to determine whether a request is satisfied.",
+  "type": "object",
+  "required": [
+    "coveredGeneration",
+    "startedAt",
+    "phase",
+    "reason",
+    "message"
+  ],
+  "properties": {
+    "completedAt": {
+      "description": "completedAt is the time the audit run finished, if a terminal result was reported.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "coveredGeneration": {
+      "description": "coveredGeneration is frozen when the run starts. Later requests need another run.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "message": {
+      "description": "message is a human-readable explanation of the reported state.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "phase": {
+      "description": "phase is the reported execution state; Running does not guarantee that the executing pod is still alive.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "reason": {
+      "description": "reason is a machine-readable explanation of the reported state.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "startedAt": {
+      "description": "startedAt is the time the audit run started.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

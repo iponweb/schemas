@@ -1,0 +1,35 @@
+{
+  "kind": "APIResourceList",
+  "apiVersion": "v1",
+  "groupVersion": "audit.gatekeeper.sh/v1alpha1",
+  "resources": [
+    {
+      "name": "audittriggers",
+      "singularName": "audittrigger",
+      "namespaced": false,
+      "kind": "AuditTrigger",
+      "verbs": [
+        "delete",
+        "deletecollection",
+        "get",
+        "list",
+        "patch",
+        "create",
+        "update",
+        "watch"
+      ],
+      "storageVersionHash": "GfoQbOR2yJI="
+    },
+    {
+      "name": "audittriggers/status",
+      "singularName": "",
+      "namespaced": false,
+      "kind": "AuditTrigger",
+      "verbs": [
+        "get",
+        "patch",
+        "update"
+      ]
+    }
+  ]
+}

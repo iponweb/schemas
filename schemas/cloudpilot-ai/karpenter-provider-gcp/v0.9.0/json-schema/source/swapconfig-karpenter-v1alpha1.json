@@ -1,0 +1,23 @@
+{
+  "description": "SwapConfig defines the swap file that a node creates at boot. The GKE node bootstrap creates the file before the kubelet starts, so the kubelet finds the swap already active at its first start.",
+  "type": "object",
+  "properties": {
+    "bootDiskProfile": {
+      "description": "BootDiskProfile creates the swap file on the boot disk. Omit it to use the automatic size GKE derives from the machine's memory and the boot disk.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.SwapBootDiskProfile"
+    },
+    "enabled": {
+      "description": "Enabled creates the swap file on the node. Defaults to false, which neither creates a swap file nor inherits the source node pool's swap.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "encryptionConfig": {
+      "description": "EncryptionConfig configures the encryption of the swap file. The swap file is encrypted with a key that the node generates at boot, unless encryptionConfig.disabled is true.",
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.SwapEncryptionConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

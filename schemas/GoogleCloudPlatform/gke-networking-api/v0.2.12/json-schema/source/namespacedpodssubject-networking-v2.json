@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "namespaceSelector": {
+      "description": "NamespaceSelector is used to explicitly select namespaces; if empty, it selects all Namespaces.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    },
+    "nodeSelector": {
+      "description": "NodeSelector restricts the selection to Pods running on Nodes whose labels match this selector. If empty, Pods on all Nodes are eligible for selection.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    },
+    "podSelector": {
+      "description": "PodSelector is used to explicitly select pods; if empty, it selects all Pods.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

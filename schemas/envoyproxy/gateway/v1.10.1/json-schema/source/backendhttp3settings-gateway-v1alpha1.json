@@ -1,0 +1,15 @@
+{
+  "description": "BackendHTTP3Settings provides HTTP/3 configuration for backend connections.",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "description": "Mode determines when HTTP/3 is used to reach the backend. Defaults to Auto, which only uses HTTP/3 for backends advertising it via alt-svc.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

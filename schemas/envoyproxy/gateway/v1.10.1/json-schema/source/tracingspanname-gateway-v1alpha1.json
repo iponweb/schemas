@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "client",
+    "server"
+  ],
+  "properties": {
+    "client": {
+      "description": "Client defines operation name of the span which will be used for tracing.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "server": {
+      "description": "Server defines the operation name of the upstream span which will be used for tracing.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

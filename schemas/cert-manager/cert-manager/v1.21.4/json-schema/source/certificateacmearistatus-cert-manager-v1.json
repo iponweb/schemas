@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "certID": {
+      "description": "CertID is the ARI CertID (RFC 9773) of the certificate this renewal information was fetched for. This is used to determine if we need to re-fetch the renewal information as changed cert id means that ARI fetched before is stale.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "explanationURL": {
+      "description": "ExplanationURL is a human-readable URL that may explain why the suggested window has its current value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastChecked": {
+      "description": "LastChecked is the time at which the ACME server was last checked for renewal information.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "lastError": {
+      "description": "LastError is the last error encountered when checking the ACME server for renewal information, if any.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "nextCheck": {
+      "description": "NextCheck is the time at which the ACME server will next be checked for renewal information.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "suggestedWindow": {
+      "description": "SuggestedWindow is the suggested renewal window as returned by the ACME server in accordance with RFC 9773.",
+      "$ref": "_definitions.json#/definitions/io.cert-manager.v1.ACMERenewalWindow"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

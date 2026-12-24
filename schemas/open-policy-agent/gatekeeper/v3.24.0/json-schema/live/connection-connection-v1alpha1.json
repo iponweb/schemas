@@ -1,0 +1,238 @@
+{
+  "description": "Connection is the Schema for the connections API.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "connection.gatekeeper.sh/v1alpha1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "Connection"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "spec defines the desired state of Connection.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "config",
+        "driver"
+      ],
+      "properties": {
+        "config": {
+          "description": "config is the driver-specific configuration for this connection.",
+          "x-kubernetes-preserve-unknown-fields": true
+        },
+        "driver": {
+          "description": "driver is the name of one of the expected drivers i.e. disk",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "status is the observed state of Connection.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "byPod": {
+          "description": "byPod lists the observed status of this Connection for each pod.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "ConnectionPodStatusStatus defines the observed state of ConnectionPodStatus.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "connectionErrors": {
+                "description": "connectionErrors contains errors from creating or updating the Connection.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "maxItems": 500,
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "message",
+                    "type"
+                  ],
+                  "properties": {
+                    "message": {
+                      "description": "message is a human-readable description of the error.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "type indicates a specific class of error for use by controller code. If not\npresent, the error should be treated as not matching any known type.",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "connectionUID": {
+                "description": "connectionUID is the UID of the Connection this status reports on. It is\nused to ignore statuses that belong to a previous Connection with the same\nname, for example after the Connection was deleted and recreated.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "description": "id is the unique identifier for the pod that wrote the status",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observedGeneration": {
+                "description": "observedGeneration is the generation of the Connection that was last processed\nby this pod.",
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "operations": {
+                "description": "operations lists the Gatekeeper operations assigned to the pod that generated\nthis status.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "publishStatuses": {
+                "description": "publishStatuses reports publishing health independently for each source.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "maxItems": 2,
+                "items": {
+                  "description": "ConnectionPublishStatus reports publishing health for one producer.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "source"
+                  ],
+                  "properties": {
+                    "active": {
+                      "description": "active indicates that the source completed at least one publish in its\nlatest reporting window.",
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "errors": {
+                      "description": "errors contains publish failures reported by this source.",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "maxItems": 500,
+                      "items": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "required": [
+                          "message",
+                          "type"
+                        ],
+                        "properties": {
+                          "message": {
+                            "description": "message is a human-readable description of the error.",
+                            "type": "string"
+                          },
+                          "type": {
+                            "description": "type indicates a specific class of error for use by controller code. If not\npresent, the error should be treated as not matching any known type.",
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "lastAttemptTime": {
+                      "description": "lastAttemptTime is the most recent publish attempt represented by this status.",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "lastSuccessTime": {
+                      "description": "lastSuccessTime is the most recent successful publish by this source.",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "source": {
+                      "description": "source identifies the producer that owns this status.",
+                      "type": "string",
+                      "enum": [
+                        "audit",
+                        "webhook"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "x-kubernetes-list-map-keys": [
+                  "source"
+                ],
+                "x-kubernetes-list-type": "map"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "connection.gatekeeper.sh",
+      "kind": "Connection",
+      "version": "v1alpha1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

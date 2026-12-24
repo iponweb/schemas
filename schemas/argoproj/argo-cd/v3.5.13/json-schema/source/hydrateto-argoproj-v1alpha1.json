@@ -1,0 +1,19 @@
+{
+  "description": "HydrateTo specifies a branch to which hydrated manifests should be pushed as a \"staging area\" before being moved to the SyncSource. The repository and path are inherited from SyncSource.",
+  "type": "object",
+  "required": [
+    "targetBranch"
+  ],
+  "properties": {
+    "targetBranch": {
+      "description": "TargetBranch is the branch to which hydrated manifests should be committed",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

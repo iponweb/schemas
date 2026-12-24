@@ -1,0 +1,28 @@
+{
+  "description": "RateLimitValueMetadata specifies the dynamic metadata to retrieve the limit value from.",
+  "type": "object",
+  "required": [
+    "namespace",
+    "key"
+  ],
+  "properties": {
+    "key": {
+      "description": "Key is the key to retrieve the limit value from within the namespaced filter metadata.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "namespace": {
+      "description": "Namespace is the namespace of the dynamic metadata.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

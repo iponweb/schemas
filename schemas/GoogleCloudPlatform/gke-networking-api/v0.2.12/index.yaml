@@ -1,0 +1,65 @@
+resources:
+- kind: GCPFirewall
+  group: networking.gke.io
+  version: v1
+  plural: gcpfirewalls
+  scope: Cluster
+  shortNames:
+  - gf
+  definitionKey: io.gke.networking.v1.GCPFirewall
+- kind: GKENetworkParamSet
+  group: networking.gke.io
+  version: v1
+  plural: gkenetworkparamsets
+  scope: Cluster
+  definitionKey: io.gke.networking.v1.GKENetworkParamSet
+- kind: Network
+  group: networking.gke.io
+  version: v1
+  plural: networks
+  scope: Cluster
+  definitionKey: io.gke.networking.v1.Network
+- kind: NetworkInterface
+  group: networking.gke.io
+  version: v1
+  plural: networkinterfaces
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.NetworkInterface
+- kind: NodeNetworkConfig
+  group: networking.gke.io
+  version: v1
+  plural: nodenetworkconfigs
+  scope: Cluster
+  shortNames:
+  - nnc
+  definitionKey: io.gke.networking.v1.NodeNetworkConfig
+- kind: NodeTopology
+  group: networking.gke.io
+  version: v1
+  plural: nodetopologies
+  scope: Cluster
+  shortNames:
+  - tp
+  definitionKey: io.gke.networking.v1.NodeTopology
+- kind: Subnetwork
+  group: networking.gke.io
+  version: v1
+  plural: subnetworks
+  scope: Cluster
+  definitionKey: io.gke.networking.v1.Subnetwork
+- kind: FQDNNetworkPolicy
+  group: networking.gke.io
+  version: v1alpha1
+  plural: fqdnnetworkpolicies
+  scope: Namespaced
+  shortNames:
+  - fqdnnp
+  definitionKey: io.gke.networking.v1alpha1.FQDNNetworkPolicy
+- kind: TrafficSelector
+  group: networking.gke.io
+  version: v2
+  plural: trafficselectors
+  scope: Cluster
+  shortNames:
+  - ts
+  definitionKey: io.gke.networking.v2.TrafficSelector

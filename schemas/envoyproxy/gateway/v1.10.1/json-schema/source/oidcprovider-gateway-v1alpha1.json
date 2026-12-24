@@ -1,0 +1,59 @@
+{
+  "description": "OIDCProvider defines the OIDC Provider configuration.\n\nBackendRefs is used to specify the address of the OIDC Provider. If the BackendRefs is not specified, The host and port of the OIDC Provider's token endpoint will be used as the address of the OIDC Provider.\n\nTLS configuration can be specified in a BackendTLSConfig resource and target the BackendRefs.\n\nOther settings for the connection to the OIDC Provider can be specified in the BackendSettings resource.",
+  "type": "object",
+  "required": [
+    "issuer"
+  ],
+  "properties": {
+    "authorizationEndpoint": {
+      "description": "The OIDC Provider's [authorization endpoint](https://openid.net/specs/openid-connect-core-1_0.html#AuthorizationEndpoint). If not provided, EG will try to discover it from the provider's [Well-Known Configuration Endpoint](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationResponse).",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "backendRef": {
+      "description": "BackendRef references a Kubernetes object that represents the backend server to which the authorization request will be sent.\n\nDeprecated: Use BackendRefs instead. This field will be removed in v1.11.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendRefs": {
+      "description": "BackendRefs references a Kubernetes object that represents the backend server to which the authorization request will be sent.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+      }
+    },
+    "backendSettings": {
+      "description": "BackendSettings holds configuration for managing the connection to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendSettings"
+    },
+    "endSessionEndpoint": {
+      "description": "The OIDC Provider's [end session endpoint](https://openid.net/specs/openid-connect-core-1_0.html#RPLogout).\n\nIf the end session endpoint is provided, EG will use it to log out the user from the OIDC Provider when the user accesses the logout path. EG will also try to discover the end session endpoint from the provider's [Well-Known Configuration Endpoint](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationResponse) when authorizationEndpoint or tokenEndpoint is not provided.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuer": {
+      "description": "The OIDC Provider's [issuer identifier](https://openid.net/specs/openid-connect-discovery-1_0.html#IssuerDiscovery). Issuer MUST be a URI RFC 3986 [RFC3986] with a scheme component that MUST be https, a host component, and optionally, port and path components and no query or fragment components.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "tokenEndpoint": {
+      "description": "The OIDC Provider's [token endpoint](https://openid.net/specs/openid-connect-core-1_0.html#TokenEndpoint). If not provided, EG will try to discover it from the provider's [Well-Known Configuration Endpoint](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfigurationResponse).",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

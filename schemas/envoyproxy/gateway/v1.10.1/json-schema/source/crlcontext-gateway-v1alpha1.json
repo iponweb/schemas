@@ -1,0 +1,29 @@
+{
+  "description": "CrlContext holds certificate revocation list configuration that can be used to validate the client initiating the TLS connection",
+  "type": "object",
+  "required": [
+    "refs"
+  ],
+  "properties": {
+    "onlyVerifyLeafCertificate": {
+      "description": "If this option is set to true,  Envoy will only verify the certificate at the end of the certificate chain against the CRL. Defaults to false, which will verify the entire certificate chain against the CRL.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "refs": {
+      "description": "Refs contains one or more references to a Kubernetes ConfigMap or a Kubernetes Secret, containing the certificate revocation list in PEM format Expects the content in a key named `ca.crl`.\n\nReferences to a resource in different namespace are invalid UNLESS there is a ReferenceGrant in the target namespace that allows the crl to be attached.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

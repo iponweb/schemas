@@ -1,0 +1,55 @@
+{
+  "description": "HTTPExtAuthService defines the HTTP External Authorization service",
+  "type": "object",
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references a Kubernetes object that represents the backend server to which the authorization request will be sent.\n\nDeprecated: Use BackendRefs instead. This field will be removed in v1.11.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.BackendObjectReference"
+    },
+    "backendRefs": {
+      "description": "BackendRefs references a Kubernetes object that represents the backend server to which the authorization request will be sent.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendRef"
+      }
+    },
+    "backendSettings": {
+      "description": "BackendSettings holds configuration for managing the connection to the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendSettings"
+    },
+    "headersToBackend": {
+      "description": "HeadersToBackend are the authorization response headers that will be added to the original client request before sending it to the backend server. Note that coexisting headers will be overridden. If not specified, no authorization response headers will be added to the original client request.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "path": {
+      "description": "Path is the path of the HTTP External Authorization service. If path is specified, the authorization request will be sent to that path, or else the authorization request will use the path of the original request.\n\nPlease note that the original request path will be appended to the path specified here. For example, if the original request path is \"/hello\", and the path specified here is \"/auth\", then the path of the authorization request will be \"/auth/hello\". If the path is not specified, the path of the authorization request will be \"/hello\". Only one of Path or PathOverride can be set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pathOverride": {
+      "description": "PathOverride replaces the original request path in the authorization request. If set, the path will be overridden to this value during authorization. For example, if the original request path is \"/hello\", and PathOverride is set to \"/auth\", then the path of the authorization request will be \"/auth\". Only one of Path or PathOverride can be set.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

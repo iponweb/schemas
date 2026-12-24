@@ -1,0 +1,73 @@
+{
+  "description": "ConstraintPodStatusStatus defines the observed state of ConstraintPodStatus.",
+  "type": "object",
+  "properties": {
+    "constraintUID": {
+      "description": "constraintUID is the UID of the Constraint this status reports on. Storing the constraint UID allows us to detect drift, such as when a constraint has been recreated after its CRD was deleted out from under it, interrupting the watch",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "enforced": {
+      "description": "enforced indicates whether the Constraint is currently enforced on this pod.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "enforcementPointsStatus": {
+      "description": "enforcementPointsStatus reports the enforcement status of the Constraint for each configured enforcement point.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1beta1.EnforcementPointStatus"
+      }
+    },
+    "errors": {
+      "description": "errors lists any errors encountered while adding the Constraint on this pod.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1beta1.Error"
+      }
+    },
+    "id": {
+      "description": "id is the name of the pod that generated this status.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the Constraint that was last processed by this pod.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "operations": {
+      "description": "operations lists the Gatekeeper operations assigned to the pod that generated this status.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

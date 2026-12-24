@@ -1,0 +1,65 @@
+resources:
+- kind: Backend
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: backends
+  scope: Namespaced
+  shortNames:
+  - be
+  definitionKey: io.envoyproxy.gateway.v1alpha1.Backend
+- kind: BackendTrafficPolicy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: backendtrafficpolicies
+  scope: Namespaced
+  shortNames:
+  - btp
+  definitionKey: io.envoyproxy.gateway.v1alpha1.BackendTrafficPolicy
+- kind: ClientTrafficPolicy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: clienttrafficpolicies
+  scope: Namespaced
+  shortNames:
+  - ctp
+  definitionKey: io.envoyproxy.gateway.v1alpha1.ClientTrafficPolicy
+- kind: EnvoyExtensionPolicy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: envoyextensionpolicies
+  scope: Namespaced
+  shortNames:
+  - eep
+  definitionKey: io.envoyproxy.gateway.v1alpha1.EnvoyExtensionPolicy
+- kind: EnvoyPatchPolicy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: envoypatchpolicies
+  scope: Namespaced
+  shortNames:
+  - epp
+  definitionKey: io.envoyproxy.gateway.v1alpha1.EnvoyPatchPolicy
+- kind: EnvoyProxy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: envoyproxies
+  scope: Namespaced
+  shortNames:
+  - eproxy
+  definitionKey: io.envoyproxy.gateway.v1alpha1.EnvoyProxy
+- kind: HTTPRouteFilter
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: httproutefilters
+  scope: Namespaced
+  shortNames:
+  - hrf
+  definitionKey: io.envoyproxy.gateway.v1alpha1.HTTPRouteFilter
+- kind: SecurityPolicy
+  group: gateway.envoyproxy.io
+  version: v1alpha1
+  plural: securitypolicies
+  scope: Namespaced
+  shortNames:
+  - sp
+  definitionKey: io.envoyproxy.gateway.v1alpha1.SecurityPolicy

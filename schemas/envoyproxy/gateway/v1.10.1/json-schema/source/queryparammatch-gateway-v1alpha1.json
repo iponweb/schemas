@@ -1,0 +1,40 @@
+{
+  "description": "QueryParamMatch defines the match attributes within the query parameters of the request.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "invert": {
+      "description": "Invert specifies whether the value match result will be inverted. Do not set this field when Type=\"Distinct\", implying matching on any/all unique values within the query parameter.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name of the query parameter.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "Type specifies how to match against the value of the query parameter.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value of the query parameter. Do not set this field when Type=\"Distinct\", implying matching on any/all unique values within the query parameter.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

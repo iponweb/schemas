@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "required": [
+    "protocol",
+    "port"
+  ],
+  "properties": {
+    "port": {
+      "description": "Port defines a network port value.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    },
+    "protocol": {
+      "description": "Protocol is the network protocol (TCP, UDP) which traffic must match.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

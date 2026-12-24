@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "gvks": {
+      "description": "gvks lists the group, version and kind of the resources to be synced.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.syncset.v1alpha1.GVKEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

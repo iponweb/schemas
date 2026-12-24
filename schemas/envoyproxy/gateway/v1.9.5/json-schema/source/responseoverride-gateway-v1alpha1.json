@@ -1,0 +1,31 @@
+{
+  "description": "ResponseOverride defines the configuration to override specific responses with a custom one.",
+  "type": "object",
+  "required": [
+    "match"
+  ],
+  "properties": {
+    "match": {
+      "description": "Match configuration.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponseMatch"
+    },
+    "redirect": {
+      "description": "Redirect configuration",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomRedirect"
+    },
+    "response": {
+      "description": "Response configuration.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomResponse"
+    },
+    "source": {
+      "description": "Source specifies which responses this rule applies to. Local overrides only Envoy-generated responses (e.g. auth failures). Backend overrides only upstream responses. All (default) overrides both.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

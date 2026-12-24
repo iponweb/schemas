@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": [
+    "ancestorRef"
+  ],
+  "properties": {
+    "ancestorRef": {
+      "description": "AncestorRef corresponds a GatewayClass or Gateway use this EnvoyProxy with ParametersReference.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.ParentReference"
+    },
+    "conditions": {
+      "description": "Conditions describes the status of the Policy with respect to the given Ancestor.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

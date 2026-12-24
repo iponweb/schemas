@@ -1,0 +1,15 @@
+{
+  "description": "HTTP10Settings provides HTTP/1.0 configuration on the listener.",
+  "type": "object",
+  "properties": {
+    "useDefaultHost": {
+      "description": "UseDefaultHost specifies whether a default Host header should be injected into HTTP/1.0 requests that do not include one.\n\nWhen set to true, Envoy Gateway injects the hostname associated with the listener or route into the request, in the following order:\n\n  1. If the targeted listener has a non-wildcard hostname, use that hostname.\n  2. If there is exactly one HTTPRoute with a non-wildcard hostname under\n     the targeted listener, use that hostname.\n\n Note: Setting this field to true without a non-wildcard hostname makes the\nClientTrafficPolicy invalid.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

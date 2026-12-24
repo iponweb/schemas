@@ -1,0 +1,27 @@
+{
+  "description": "LuaValidationConfig configures how Lua scripts from EnvoyExtensionPolicy resources are validated in the gateway controller.",
+  "type": "object",
+  "properties": {
+    "strictValidation": {
+      "description": "StrictValidation configures the security sandbox that the Strict validation mode executes Lua scripts in, defining the filesystem paths and environment variables the scripts are permitted to access during validation.\n\nIt has no effect for the InsecureSyntax or Disabled modes, which do not execute the security sandbox.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StrictValidation"
+    },
+    "validationType": {
+      "description": "ValidationType determines the strictness of the Lua script validation. Default: Strict",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "validationType",
+      "fields-to-discriminateBy": {
+        "strictValidation": "StrictValidation"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": [
+    "type",
+    "message"
+  ],
+  "properties": {
+    "message": {
+      "description": "message is a human-readable description of the error.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "type indicates a specific class of error for use by controller code. If not present, the error should be treated as not matching any known type.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

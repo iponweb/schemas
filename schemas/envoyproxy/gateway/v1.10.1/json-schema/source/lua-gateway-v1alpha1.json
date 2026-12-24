@@ -1,0 +1,34 @@
+{
+  "description": "Lua defines a Lua extension Only one of Inline or ValueRef must be set",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "filterContext": {
+      "description": "FilterContext is the filter context configuration for the Lua script. This must be a JSON object (key/value pairs). The values are made available to the Lua script via request_handle:filterContext(). This allows a shared script to be parameterized differently per EnvoyExtensionPolicy/route.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apiextensions-apiserver.pkg.apis.apiextensions.v1.JSON"
+    },
+    "inline": {
+      "description": "Inline contains the source code as an inline string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type is the type of method to use to read the Lua value. Valid values are Inline and ValueRef, default is Inline.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "valueRef": {
+      "description": "ValueRef has the source code specified as a local object reference. Only a reference to ConfigMap is supported. The value of key `lua` in the ConfigMap will be used. If the key is not found, the first value in the ConfigMap will be used.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

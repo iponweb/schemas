@@ -1,0 +1,27 @@
+{
+  "description": "WasmModuleSource defines where a registered Wasm module is loaded from. Mirrors DynamicModuleSource so additional source types can be added later.",
+  "type": "object",
+  "properties": {
+    "local": {
+      "description": "Local specifies a module loaded from the proxy's local filesystem by absolute path.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalWasmModuleSource"
+    },
+    "type": {
+      "description": "Type is the type of the source of the Wasm module. Defaults to Local.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "local": "Local"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

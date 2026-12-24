@@ -1,0 +1,39 @@
+{
+  "description": "DNSConfig defines the DNS configuration of a network. The fields follow k8s pod dnsConfig structure: https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/core/v1/types.go#L3555",
+  "type": "object",
+  "required": [
+    "nameservers"
+  ],
+  "properties": {
+    "nameservers": {
+      "description": "A list of nameserver IP addresses. Duplicated nameservers will be removed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "searches": {
+      "description": "A list of DNS search domains for host-name lookup. Duplicated search paths will be removed.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,42 @@
+{
+  "description": "ProviderError represents a single error caught while managing providers.",
+  "type": "object",
+  "required": [
+    "type",
+    "message",
+    "retryable",
+    "errorTimestamp"
+  ],
+  "properties": {
+    "errorTimestamp": {
+      "description": "errorTimestamp is the time at which the error occurred.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "message": {
+      "description": "message is a human-readable description of the error.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "retryable": {
+      "description": "retryable indicates whether the operation that produced this error can be retried.",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "default": false
+    },
+    "type": {
+      "description": "type indicates a specific class of error for use by controller code. If not present, the error should be treated as not matching any known type.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

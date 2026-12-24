@@ -1,0 +1,30 @@
+{
+  "description": "VAPGenerationStatus represents the status of VAP generation.",
+  "type": "object",
+  "properties": {
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the ConstraintTemplate that was last processed for ValidatingAdmissionPolicy generation.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "state": {
+      "description": "state is the current state of ValidatingAdmissionPolicy generation.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "warning": {
+      "description": "warning contains a human-readable warning encountered while generating the ValidatingAdmissionPolicy, if any.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

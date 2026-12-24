@@ -1,0 +1,48 @@
+{
+  "description": "PodCIDR describes a pod CIDR.",
+  "type": "object",
+  "required": [
+    "id",
+    "network",
+    "cidr"
+  ],
+  "properties": {
+    "cidr": {
+      "description": "CIDR is the pod CIDR range.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "condition": {
+      "description": "Condition contains details for the current condition of this pod CIDR.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+    },
+    "id": {
+      "description": "Id is the identifier of the pod CIDR.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "network": {
+      "description": "Network is the name of the network.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "reusePolicy": {
+      "description": "ReusePolicy is the reuse policy of the pod CIDR. The default is \"Reusable\".",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

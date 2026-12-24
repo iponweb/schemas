@@ -1,0 +1,37 @@
+{
+  "description": "OpenTelemetryTracingProvider defines the OpenTelemetry tracing provider configuration.",
+  "type": "object",
+  "properties": {
+    "headers": {
+      "description": "Headers is a list of additional headers to send with OTLP export requests. These headers are added as gRPC initial metadata for the OTLP gRPC service.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPHeader"
+      }
+    },
+    "resourceAttributes": {
+      "description": "ResourceAttributes is a set of labels that describe the source of traces. It's recommended to follow semantic conventions: https://opentelemetry.io/docs/reference/specification/resource/semantic_conventions/",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "sampler": {
+      "description": "Sampler controls whether spans are exported.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OTelSampler"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

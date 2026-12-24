@@ -1,0 +1,23 @@
+{
+  "description": "FQDNNetworkPolicyPort specifies which remote port and protocol is a valid peer of the selected pod.",
+  "type": "object",
+  "properties": {
+    "port": {
+      "description": "Port is L4 Port. If Port is missing or empty, it matches all ports.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "protocol": {
+      "description": "Protocol is the L4 protocol. Valid options are \"TCP\", \"UDP\", or \"ALL\". If Protocol is missing or empty, it defaults to allowing all protocols.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Timeout defines configuration for timeouts related to connections.",
+  "type": "object",
+  "properties": {
+    "http": {
+      "description": "Timeout settings for HTTP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPTimeout"
+    },
+    "tcp": {
+      "description": "Timeout settings for TCP.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPTimeout"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

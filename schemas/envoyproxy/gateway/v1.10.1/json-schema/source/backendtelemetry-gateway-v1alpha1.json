@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "metrics": {
+      "description": "Metrics defines metrics configuration for the backend or Route.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendMetrics"
+    },
+    "tracing": {
+      "description": "Tracing configures the tracing settings for the backend or HTTPRoute.\n\nThis takes precedence over EnvoyProxy tracing when set.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Tracing"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

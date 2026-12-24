@@ -1,0 +1,30 @@
+{
+  "description": "CustomResponseMatch defines the configuration for matching a user response to return a custom one. When both statusCodes and responseHeaders are specified, both must match.",
+  "type": "object",
+  "properties": {
+    "responseHeaders": {
+      "description": "Response headers to match on. The match evaluates to true if all matches are successful.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ResponseOverrideHeaderMatch"
+      }
+    },
+    "statusCodes": {
+      "description": "Status code to match on. The match evaluates to true if any of the matches are successful.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatusCodeMatch"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

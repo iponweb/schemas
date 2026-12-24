@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "excludedNamespaces": {
+      "description": "excludedNamespaces lists the namespaces excluded from the listed processes.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "processes": {
+      "description": "processes lists the Gatekeeper processes this exclusion applies to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

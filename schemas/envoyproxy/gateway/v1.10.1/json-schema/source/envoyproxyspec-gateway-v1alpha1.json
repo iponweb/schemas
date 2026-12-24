@@ -1,0 +1,150 @@
+{
+  "description": "EnvoyProxySpec defines the desired state of EnvoyProxy.",
+  "type": "object",
+  "properties": {
+    "backendTLS": {
+      "description": "BackendTLS is the TLS configuration for the Envoy proxy to use when connecting to backends. These settings are applied on backends for which TLS policies are specified.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTLSConfig"
+    },
+    "bootstrap": {
+      "description": "Bootstrap defines the Envoy Bootstrap as a YAML string. Visit https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/bootstrap/v3/bootstrap.proto#envoy-v3-api-msg-config-bootstrap-v3-bootstrap to learn more about the syntax. If set, this is the Bootstrap configuration used for the managed Envoy Proxy fleet instead of the default Bootstrap configuration set by Envoy Gateway. Some fields within the Bootstrap that are required to communicate with the xDS Server (Envoy Gateway) and receive xDS resources from it are not configurable and will result in the `EnvoyProxy` resource being rejected. Backward compatibility across minor versions is not guaranteed. We strongly recommend using `egctl x translate` to generate a `EnvoyProxy` resource with the `Bootstrap` field set to the default Bootstrap configuration used. You can edit this configuration, and rerun `egctl x translate` to ensure there are no validation errors.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyBootstrap"
+    },
+    "concurrency": {
+      "description": "Concurrency defines the number of worker threads to run. If unset, it defaults to the number of cpuset threads on the platform.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "dynamicModules": {
+      "description": "DynamicModules defines the set of dynamic modules that are allowed to be used by EnvoyExtensionPolicy resources and dynamic module load balancer policies. Each entry registers a module by a logical name and specifies the shared library that Envoy will load.\n\nThe EnvoyProxy owner is responsible for ensuring the module .so files are available on the proxy container's filesystem (e.g., via init containers, custom images, or shared volumes).",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DynamicModuleEntry"
+      },
+      "x-kubernetes-list-map-keys": [
+        "name"
+      ],
+      "x-kubernetes-list-type": "map"
+    },
+    "extraArgs": {
+      "description": "ExtraArgs defines additional command line options that are provided to Envoy. More info: https://www.envoyproxy.io/docs/envoy/latest/operations/cli#command-line-options Note: some command line options are used internally(e.g. --log-level) so they cannot be provided here.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "filterOrder": {
+      "description": "FilterOrder defines the order of filters in the Envoy proxy's HTTP filter chain. The FilterPosition in the list will be applied in the order they are defined. If unspecified, the default filter order is applied. Default filter order is:\n\n- envoy.filters.http.custom_response\n\n- envoy.filters.http.health_check\n\n- envoy.filters.http.fault\n\n- envoy.filters.http.cors\n\n- envoy.filters.http.header_mutation\n\n- envoy.filters.http.ext_authz\n\n- envoy.filters.http.api_key_auth\n\n- envoy.filters.http.basic_auth\n\n- envoy.filters.http.oauth2\n\n- envoy.filters.http.jwt_authn\n\n- envoy.filters.http.stateful_session\n\n- envoy.filters.http.buffer\n\n- envoy.filters.http.lua\n\n- envoy.filters.http.ext_proc\n\n- envoy.filters.http.wasm\n\n- envoy.filters.http.dynamic_modules\n\n- envoy.filters.http.geoip\n\n- envoy.filters.http.rbac\n\n- envoy.filters.http.local_ratelimit\n\n- envoy.filters.http.ratelimit\n\n- envoy.filters.http.bandwidth_limit\n\n- envoy.filters.http.grpc_web\n\n- envoy.filters.http.grpc_json_transcoder\n\n- envoy.filters.http.grpc_stats\n\n- envoy.filters.http.credential_injector\n\n- envoy.filters.http.compressor\n\n- envoy.filters.http.dynamic_forward_proxy\n\n- envoy.filters.http.alternate_protocols_cache\n\n- envoy.filters.http.router\n\nNote: \"envoy.filters.http.router\" cannot be reordered, it's always the last filter in the chain.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FilterPosition"
+      }
+    },
+    "geoIP": {
+      "description": "GeoIP defines shared GeoIP provider configuration for this EnvoyProxy fleet.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyGeoIP"
+    },
+    "ipFamily": {
+      "description": "IPFamily specifies the IP family for the EnvoyProxy fleet. This setting only affects the Gateway listener port and does not impact other aspects of the Envoy proxy configuration. If not specified, the system will operate as follows: - It defaults to IPv4 only. - IPv6 and dual-stack environments are not supported in this default configuration. Note: To enable IPv6 or dual-stack functionality, explicit configuration is required.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "logging": {
+      "description": "Logging defines logging parameters for managed proxies.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyLogging"
+    },
+    "lua": {
+      "description": "Lua configures how Lua scripts from EnvoyExtensionPolicy resources are validated in the gateway controller. It selects the validation mode and, for the Strict mode, defines the filesystem paths and environment variables the scripts are permitted to access during validation.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LuaValidationConfig"
+    },
+    "luaValidation": {
+      "description": "LuaValidation determines strictness of the Lua script validation for Lua EnvoyExtensionPolicies Default: Strict\n\nDeprecated: Use Lua.ValidationType instead. This field will be removed in a future release.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mergeBackends": {
+      "description": "MergeBackends configures cluster deduplication: routes that reference the same backend share a single Envoy cluster instead of Envoy Gateway generating one cluster per route rule. This reduces xDS size, active health-check traffic, and stats cardinality, and improves upstream connection pooling.\n\nOnly a route's own backendRefs (HTTPRoute, GRPCRoute, TLSRoute, TCPRoute, UDPRoute) are considered. A backend used any other way, such as a RequestMirror filter or an external service of a SecurityPolicy or EnvoyExtensionPolicy, is never merged. A BackendTrafficPolicy that targets a backend only reports status for Gateways where the backend is used as a route backendRef.\n\nDisabled when unset; specifying this field at all (even without further configuration) enables it. Mutually exclusive with MergeGateways.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.MergeBackendsConfig"
+    },
+    "mergeGateways": {
+      "description": "MergeGateways defines if Gateway resources should be merged onto the same Envoy Proxy Infrastructure. Setting this field to true would merge all Gateway Listeners under the parent Gateway Class. This means that the port, protocol and hostname tuple must be unique for every listener. If a duplicate listener is detected, the newer listener (based on timestamp) will be rejected and its status will be updated with a \"Accepted=False\" condition.\n\nMutually exclusive with MergeBackends.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "mergeType": {
+      "description": "MergeType controls how this EnvoyProxy merges with less specific configurations in the hierarchy (EnvoyGateway defaults < GatewayClass < Gateway). If unset, this EnvoyProxy completely replaces less specific settings. Note: this field has no effect when set in EnvoyGateway's default EnvoyProxySpec.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "preserveRouteOrder": {
+      "description": "PreserveRouteOrder determines if the order of matching for HTTPRoutes is determined by Gateway-API specification (https://gateway-api.sigs.k8s.io/reference/api-spec/main/spec/#httprouterule) or preserves the order defined by users in the HTTPRoute's HTTPRouteRule list. Default: False",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "provider": {
+      "description": "Provider defines the desired resource provider and provider-specific configuration. If unspecified, the \"Kubernetes\" resource provider is used with default configuration parameters.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyProvider"
+    },
+    "routingType": {
+      "description": "RoutingType can be set to \"Service\" to use the Service Cluster IP for routing to the backend, or it can be set to \"Endpoint\" to use Endpoint routing. The default is \"Endpoint\".",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shutdown": {
+      "description": "Shutdown defines configuration for graceful envoy shutdown process.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ShutdownConfig"
+    },
+    "telemetry": {
+      "description": "Telemetry defines telemetry parameters for managed proxies.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyTelemetry"
+    },
+    "wasmModules": {
+      "description": "WasmModules defines the set of Wasm modules that are allowed to be used by EnvoyExtensionPolicy resources. Each entry registers a module by a logical name and a source (currently Local path).\n\nWhen EnvoyExtensionPolicy.wasm[].code is omitted, wasm[].name is looked up in this list.\n\nThe EnvoyProxy owner is responsible for ensuring Local modules are available on the proxy container's filesystem (e.g., via init containers, custom images, or shared volumes). EnvoyExtensionPolicy never carries a raw filesystem path.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmModuleEntry"
+      },
+      "x-kubernetes-list-map-keys": [
+        "name"
+      ],
+      "x-kubernetes-list-type": "map"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

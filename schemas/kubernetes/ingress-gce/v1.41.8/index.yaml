@@ -1,0 +1,71 @@
+resources:
+- kind: ProviderConfig
+  group: cloud.gke.io
+  version: v1
+  plural: providerconfigs
+  scope: Cluster
+  definitionKey: io.gke.cloud.v1.ProviderConfig
+- kind: BackendConfig
+  group: cloud.google.com
+  version: v1
+  plural: backendconfigs
+  scope: Namespaced
+  shortNames:
+  - bc
+  definitionKey: com.google.cloud.v1.BackendConfig
+- kind: BackendConfig
+  group: cloud.google.com
+  version: v1beta1
+  plural: backendconfigs
+  scope: Namespaced
+  shortNames:
+  - bc
+  definitionKey: com.google.cloud.v1beta1.BackendConfig
+- kind: L4LBConfig
+  group: networking.gke.io
+  version: v1
+  plural: l4lbconfigs
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.L4LBConfig
+- kind: ServiceAttachment
+  group: networking.gke.io
+  version: v1
+  plural: serviceattachments
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1.ServiceAttachment
+- kind: Workload
+  group: networking.gke.io
+  version: v1alpha1
+  plural: workloads
+  scope: Namespaced
+  shortNames:
+  - wl
+  definitionKey: io.gke.networking.v1alpha1.Workload
+- kind: FrontendConfig
+  group: networking.gke.io
+  version: v1beta1
+  plural: frontendconfigs
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1beta1.FrontendConfig
+- kind: NetworkEndpointGroupBinding
+  group: networking.gke.io
+  version: v1beta1
+  plural: networkendpointgroupbindings
+  scope: Namespaced
+  shortNames:
+  - negbinding
+  definitionKey: io.gke.networking.v1beta1.NetworkEndpointGroupBinding
+- kind: ServiceAttachment
+  group: networking.gke.io
+  version: v1beta1
+  plural: serviceattachments
+  scope: Namespaced
+  definitionKey: io.gke.networking.v1beta1.ServiceAttachment
+- kind: ServiceNetworkEndpointGroup
+  group: networking.gke.io
+  version: v1beta1
+  plural: servicenetworkendpointgroups
+  scope: Namespaced
+  shortNames:
+  - svcneg
+  definitionKey: io.gke.networking.v1beta1.ServiceNetworkEndpointGroup

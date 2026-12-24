@@ -1,0 +1,154 @@
+{
+  "description": "NodeTopology describes the VPC network configuration for the cluster.\n\nThis resource is a singleton.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "networking.gke.io/v1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NodeTopology"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "NodeTopologySpec is the spec for a NodeTopology resource",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "status": {
+      "description": "NodeTopologyStatus is the status for a NodeTopology resource",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "subnets",
+        "zones"
+      ],
+      "properties": {
+        "conditions": {
+          "description": "Conditions contains the latest conditions observed of this Node Tolology\nresource.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "PodCondition contains details for the current condition of this Node\nTopology resource.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "status",
+              "type"
+            ],
+            "properties": {
+              "lastTransitionTime": {
+                "description": "Last time the condition transitioned from one status to another.",
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "message": {
+                "description": "A human readable message indicating details about the transition.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "description": "The reason for the condition's last transition",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "description": "Status of the condition, one of True, False, Unknown.",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type is the type of the condition.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "subnets": {
+          "description": "Subnets contains the list of subnets used by the GKE cluster that\ncorresponds to this Node Topology Resource.",
+          "type": "array",
+          "items": {
+            "description": "SubnetConfig describes the configuration of a GKE subnetwork.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "name",
+              "subnetPath"
+            ],
+            "properties": {
+              "name": {
+                "description": "Name is the short name of the subnetwork.\nMore info: https://cloud.google.com/vpc/docs/subnets",
+                "type": "string"
+              },
+              "subnetPath": {
+                "description": "SubnetPath is the fully qualified resource path of this subnet.\nExamples: projects/my-project/regions/us-central1/subnetworks/my-subnet",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "zones": {
+          "description": "Zones specifies the current node zones of the GKE cluster that corresponds\nto this NodeTopology Resource.",
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "networking.gke.io",
+      "kind": "NodeTopology",
+      "version": "v1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

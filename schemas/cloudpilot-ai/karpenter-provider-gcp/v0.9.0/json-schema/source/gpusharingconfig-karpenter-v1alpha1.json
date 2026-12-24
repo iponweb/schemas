@@ -1,0 +1,29 @@
+{
+  "description": "GPUSharingConfig configures GPU sharing on GPU nodes.",
+  "type": "object",
+  "required": [
+    "strategy",
+    "maxSharedClientsPerGPU"
+  ],
+  "properties": {
+    "maxSharedClientsPerGPU": {
+      "description": "MaxSharedClientsPerGPU is the number of containers that can share one physical GPU. The node advertises this many nvidia.com/gpu per GPU.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    },
+    "strategy": {
+      "description": "Strategy is the GPU sharing strategy.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

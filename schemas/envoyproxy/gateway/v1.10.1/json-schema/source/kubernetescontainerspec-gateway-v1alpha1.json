@@ -1,0 +1,56 @@
+{
+  "description": "KubernetesContainerSpec defines the desired state of the Kubernetes container resource.",
+  "type": "object",
+  "properties": {
+    "env": {
+      "description": "List of environment variables to set in the container.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.EnvVar"
+      },
+      "x-kubernetes-patch-merge-key": "name",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "image": {
+      "description": "Image specifies the EnvoyProxy container image to be used including a tag, instead of the default image. This field is mutually exclusive with ImageRepository.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageRepository": {
+      "description": "ImageRepository specifies the container image repository to be used without specifying a tag. The default tag will be used. This field is mutually exclusive with Image.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resources": {
+      "description": "Resources required by this container. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ResourceRequirements"
+    },
+    "securityContext": {
+      "description": "SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecurityContext"
+    },
+    "volumeMounts": {
+      "description": "VolumeMounts are volumes to mount into the container's filesystem. Cannot be updated.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.VolumeMount"
+      },
+      "x-kubernetes-patch-merge-key": "mountPath",
+      "x-kubernetes-patch-strategy": "merge"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

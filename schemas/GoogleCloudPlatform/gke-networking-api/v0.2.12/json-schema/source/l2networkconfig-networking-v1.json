@@ -1,0 +1,24 @@
+{
+  "description": "L2NetworkConfig contains configurations for L2 type network.",
+  "type": "object",
+  "properties": {
+    "prefixLength4": {
+      "description": "PrefixLength4 denotes the IPv4 prefix length of the range corresponding to the network. It is used to assign IPs to the pods for multi-networking. This field is required when IPAM is handled internally and dynamically via CCC. It's disallowed for other cases. For static IP, the prefix length is set as part of the address in NetworkInterface object.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "vlanID": {
+      "description": "VlanID is the vlan ID used for the network. If unspecified, vlan tagging is not enabled.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

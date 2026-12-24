@@ -1,0 +1,28 @@
+{
+  "description": "GCECustomMachineTypePrices are decimal-string USD/hour prices, matching the currency representation used at other API boundaries in this codebase to avoid float precision issues over the wire.",
+  "type": "object",
+  "required": [
+    "onDemand",
+    "spot"
+  ],
+  "properties": {
+    "onDemand": {
+      "description": "OnDemand is the on-demand hourly price in USD.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "spot": {
+      "description": "Spot is the Spot hourly price in USD.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

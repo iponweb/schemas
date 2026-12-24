@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": [
+    "repos",
+    "gpg"
+  ],
+  "properties": {
+    "gpg": {
+      "description": "Verify GPG commit/tag signatures",
+      "$ref": "_definitions.json#/definitions/io.argoproj.v1alpha1.SourceIntegrityGitPolicyGPG"
+    },
+    "repos": {
+      "description": "List of repository criteria restricting repositories the policy will apply to",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.argoproj.v1alpha1.SourceIntegrityGitPolicyRepo"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

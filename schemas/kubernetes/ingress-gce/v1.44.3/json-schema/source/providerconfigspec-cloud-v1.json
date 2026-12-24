@@ -1,0 +1,49 @@
+{
+  "description": "ProviderConfigSpec defines the desired state of ProviderConfig.",
+  "type": "object",
+  "required": [
+    "projectNumber",
+    "projectID",
+    "pscConnectionID",
+    "networkConfig",
+    "principalInfo"
+  ],
+  "properties": {
+    "networkConfig": {
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderNetworkConfig"
+    },
+    "principalInfo": {
+      "description": "PrincipalInfo contains information about the principal entity associated with this configuration. This field is optional.",
+      "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.PrincipalInfo"
+    },
+    "projectID": {
+      "description": "ProjectID is the GCP Project ID.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "projectNumber": {
+      "description": "ProjectNumber is the GCP project number.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    },
+    "pscConnectionID": {
+      "description": "PSC connection ID of the PSC endpoint.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

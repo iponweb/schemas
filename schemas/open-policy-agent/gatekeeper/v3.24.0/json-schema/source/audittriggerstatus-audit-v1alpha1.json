@@ -1,0 +1,36 @@
+{
+  "description": "AuditTriggerStatus describes the state of the requested audit.",
+  "type": "object",
+  "properties": {
+    "acknowledgedGeneration": {
+      "description": "acknowledgedGeneration is the highest generation accepted by Gatekeeper.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "failedGeneration": {
+      "description": "failedGeneration is the highest generation covered by a failed audit.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "lastRun": {
+      "description": "lastRun describes the most recently reported execution and is not authoritative for request completion.",
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.audit.v1alpha1.AuditRunStatus"
+    },
+    "successfulGeneration": {
+      "description": "successfulGeneration is the highest generation covered by a successful audit. Check this before FailedGeneration; a later failure does not invalidate success.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

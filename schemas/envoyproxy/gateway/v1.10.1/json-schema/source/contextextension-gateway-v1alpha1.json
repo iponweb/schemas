@@ -1,0 +1,39 @@
+{
+  "description": "ContextExtension is analogous to http_request.headers, however these contents will not be sent to the upstream server. This provides an extension mechanism for sending additional information to the auth server without modifying the proto definition. It maps to the internal opaque context in the filter chain.",
+  "type": "object",
+  "required": [
+    "name",
+    "type"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name of the context extension.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "Type is the type of method to use to read the ContextExtension value. Valid values are Value and ValueRef, default is Value.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "value": {
+      "description": "Value of the context extension.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valueRef": {
+      "description": "ValueRef for the context extension's value.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LocalObjectKeyReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

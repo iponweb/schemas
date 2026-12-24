@@ -1,0 +1,56 @@
+{
+  "description": "NetworkEndpointGroupBindingSpec is the spec for a NetworkEndpointGroupBinding resource",
+  "type": "object",
+  "required": [
+    "backendRef",
+    "networkEndpointGroups"
+  ],
+  "properties": {
+    "backendRef": {
+      "description": "BackendRef references backend to which NEGs should be attached",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.BackendRefConfig",
+      "x-kubernetes-validations": [
+        {
+          "message": "BackendRef can't be changed",
+          "rule": "oldSelf == self"
+        },
+        {
+          "message": "Field 'kind' must be set",
+          "rule": "has(self.kind)"
+        },
+        {
+          "message": "Field 'name' must be set",
+          "rule": "has(self.name)"
+        },
+        {
+          "message": "Field 'port' must be set",
+          "rule": "has(self.port)"
+        }
+      ]
+    },
+    "networkEndpointGroups": {
+      "description": "NetworkEndpointGroups references NEGs which should be managed by controller",
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 50,
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.SpecNegRef"
+      },
+      "x-kubernetes-list-map-keys": [
+        "name"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-validations": [
+        {
+          "message": "NegBinding can contain only one NEG name per subnet",
+          "rule": "self.all(i, self.filter(j, j.subnet == i.subnet).size() <= 1)"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "DirectSourceIPSettings configures client IP detection from the downstream connection source address. It currently has no fields; its presence opts the listener into using the TCP peer address as the client IP.",
+  "type": "object",
+  "$schema": "http://json-schema.org/schema#",
+  "additionalProperties": false
+}

@@ -1,0 +1,52 @@
+{
+  "description": "CapacityBufferStatus defines the observed state of CapacityBuffer.",
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "description": "conditions provide a standard mechanism for reporting the buffer's state. The \"Ready\" condition indicates if the buffer is successfully provisioned and active. Other conditions may report on various aspects of the buffer's health and provisioning process.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map",
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "podTemplateGeneration": {
+      "description": "podTemplateGeneration is the observed generation of the PodTemplate, used to determine if the status is up-to-date with the desired `spec.podTemplateRef`.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "podTemplateRef": {
+      "description": "podTemplateRef is the observed reference to the PodTemplate that was used to provision the buffer. If this field is not set, and the `conditions` indicate an error, it provides details about the error state.",
+      "$ref": "_definitions.json#/definitions/io.x-k8s.autoscaling.v1beta1.LocalObjectRef"
+    },
+    "provisioningStrategy": {
+      "description": "provisioningStrategy defines how the buffer should be utilized.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "replicas": {
+      "description": "replicas is the actual number of buffer chunks currently provisioned.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

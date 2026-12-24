@@ -1,0 +1,41 @@
+{
+  "description": "ServiceNetworkEndpointGroupStatus is the status for a ServiceNetworkEndpointGroup resource",
+  "type": "object",
+  "properties": {
+    "conditions": {
+      "description": "Last time the NEG syncer syncs associated NEGs.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.Condition"
+      },
+      "x-kubernetes-list-map-keys": [
+        "type"
+      ],
+      "x-kubernetes-list-type": "map"
+    },
+    "lastSyncTime": {
+      "description": "Last time the NEG syncer syncs associated NEGs.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "networkEndpointGroups": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.networking.v1beta1.NegObjectReference"
+      },
+      "x-kubernetes-list-map-keys": [
+        "id"
+      ],
+      "x-kubernetes-list-type": "map"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

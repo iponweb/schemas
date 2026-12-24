@@ -1,0 +1,51 @@
+{
+  "description": "AdmissionControl configures health-based load shedding for upstream backends.\n\nEnvoy tracks recent upstream responses over a sliding sampling window. When the observed success rate drops below the configured threshold, Envoy probabilistically rejects new requests before forwarding them upstream. This can reduce pressure on degraded backends and give them time to recover.\n\nAll fields are optional. When omitted, Envoy's admission control defaults are used.",
+  "type": "object",
+  "properties": {
+    "maxRejectionPercent": {
+      "description": "MaxRejectionPercent represents the upper limit of the rejection probability, expressed as a percentage in the range [0, 100]. Defaults to 80 if not specified.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "minRequestRate": {
+      "description": "MinRequestRate defines the minimum requests per second below which requests will pass through the filter without rejection. Defaults to 0 if not specified.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "minSuccessRate": {
+      "description": "MinSuccessRate is the lowest request success rate, as a percentage in the range [1, 100], at which the filter will not reject requests. Defaults to 95 if not specified. Envoy rejects values below 1%, so values lower than 1 are not allowed.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "rejectionAggression": {
+      "description": "RejectionAggression controls how steeply the rejection probability rises as the observed success rate falls below MinSuccessRate. A value of 1 produces a linear curve; higher values reject more aggressively for a given drop in success rate. Must be greater than 0; values below 1 are clamped to 1. Defaults to 1.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "samplingWindow": {
+      "description": "SamplingWindow defines the time window over which request success rates are calculated. Must be at least 1s; Envoy truncates the window to whole seconds and uses it as the denominator in RPS calculations, so sub-second values would produce a zero denominator. Defaults to 30s if not specified.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "successCriteria": {
+      "description": "SuccessCriteria defines what constitutes a successful request for both HTTP and gRPC.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AdmissionControlSuccessCriteria"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

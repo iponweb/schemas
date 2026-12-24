@@ -80,6 +80,7 @@ generate-kubernetes:
 	python3 tools/discover.py \
 		--discovery-base-url "$(K8S_DISCOVERY_BASE)/$(VERSION)/api/discovery" \
 		--output schemas/kubernetes/kubernetes/$(VERSION)/index.yaml
+	python3 tools/annotate.py schemas/kubernetes/kubernetes/$(VERSION)
 
 # ── Documentation site ─────────────────────────────────────────────────────────
 #

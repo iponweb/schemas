@@ -1,0 +1,30 @@
+{
+  "description": "HTTPWasmCodeSource defines the HTTP URL containing the Wasm code.",
+  "type": "object",
+  "required": [
+    "url"
+  ],
+  "properties": {
+    "sha256": {
+      "description": "SHA256 checksum that will be used to verify the Wasm code.\n\nIf not specified, Envoy Gateway will not verify the downloaded Wasm code. kubebuilder:validation:Pattern=`^[a-f0-9]{64}$`",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tls": {
+      "description": "TLS configuration when connecting to the Wasm code source. If unset, system trust store is used for HTTPS url.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmCodeSourceTLSConfig"
+    },
+    "url": {
+      "description": "URL is the URL containing the Wasm code.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

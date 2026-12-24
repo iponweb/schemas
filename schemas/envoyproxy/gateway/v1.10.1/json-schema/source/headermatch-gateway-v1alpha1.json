@@ -1,0 +1,40 @@
+{
+  "description": "HeaderMatch defines the match attributes within the HTTP Headers of the request.",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "properties": {
+    "invert": {
+      "description": "Invert specifies whether the value match result will be inverted. Do not set this field when Type=\"Distinct\", implying matching on any/all unique values within the header.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name of the HTTP header. The header name is case-insensitive unless PreserveHeaderCase is set to true. For example, \"Foo\" and \"foo\" are considered the same header.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "type": {
+      "description": "Type specifies how to match against the value of the header.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value within the HTTP header. Do not set this field when Type=\"Distinct\", implying matching on any/all unique values within the header.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

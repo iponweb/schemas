@@ -1,0 +1,29 @@
+{
+  "description": "CustomResponseBody",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "inline": {
+      "description": "Inline contains the value as an inline string.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "description": "Type is the type of method to use to read the body value. Valid values are Inline and ValueRef, default is Inline.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valueRef": {
+      "description": "ValueRef contains the contents of the body specified as a local object reference. Only a reference to ConfigMap is supported.\n\nThe value of key `response.body` in the ConfigMap will be used as the response body. If the key is not found, the first value in the ConfigMap will be used.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

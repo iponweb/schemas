@@ -1,0 +1,35 @@
+{
+  "description": "ScalableRef is a reference to an object with a scale subresource.",
+  "type": "object",
+  "required": [
+    "kind",
+    "name"
+  ],
+  "properties": {
+    "apiGroup": {
+      "description": "apiGroup is the API group of the referent. Empty string for the core API group.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "description": "kind is the kind of the referent.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "name": {
+      "description": "name is the name of the referent.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

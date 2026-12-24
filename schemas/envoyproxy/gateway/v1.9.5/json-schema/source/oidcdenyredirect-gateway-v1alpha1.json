@@ -1,0 +1,22 @@
+{
+  "description": "OIDCDenyRedirect defines headers to match against the request to deny redirect to the OIDC Provider.",
+  "type": "object",
+  "required": [
+    "headers"
+  ],
+  "properties": {
+    "headers": {
+      "description": "Defines the headers to match against the request to deny redirect to the OIDC Provider.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.OIDCDenyRedirectHeader"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

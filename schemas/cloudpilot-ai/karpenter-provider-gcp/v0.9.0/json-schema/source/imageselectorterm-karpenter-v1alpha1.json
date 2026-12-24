@@ -1,0 +1,50 @@
+{
+  "description": "ImageSelectorTerm defines selection logic for an image used by Karpenter to launch nodes. Exactly one of alias, id, or family (with channel or version) must be set.",
+  "type": "object",
+  "properties": {
+    "alias": {
+      "description": "Deprecated: use Family with Channel or Version instead. Alias specifies which GKE image to select. Valid families include: ContainerOptimizedOS, Ubuntu",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "channel": {
+      "description": "Channel specifies the GKE release channel to follow. Only valid when Family is ContainerOptimizedOS. Use \"cluster\" to track the channel the cluster is enrolled in.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "family": {
+      "description": "Family specifies the OS image family. Required when using Channel or Version. Valid values: ContainerOptimizedOS, Ubuntu (with an optional OSVersion), and the deprecated Ubuntu2404 and Ubuntu2204, which are equivalent to Ubuntu with osVersion 24.04 and 22.04.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "ID specifies a GKE image by its full resource URL.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "osVersion": {
+      "description": "OSVersion selects the Ubuntu release for family Ubuntu: a release such as \"24.04\", or \"default\" for the release GKE uses by default for the cluster's Kubernetes version. Omitting it for family Ubuntu means \"default\". It is not allowed for other families. A fixed release never changes on its own; \"default\" follows GKE and can change when the cluster is upgraded across a version GKE moved its default at, which drifts nodes to the new image. For cluster versions this Karpenter release has not verified, \"default\" uses GKE's current documented default (24.04) and logs a warning. GKE publishes each release only for some Kubernetes minors; an unavailable release fails image resolution instead of falling back to another release. Version still pins the image build within the release.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "description": "Version pins the image to a specific version or \"latest\". For ContainerOptimizedOS: \"latest\" or \"milestone.build.build.build\" (e.g. \"125.19216.104.126\"). For Ubuntu (and the deprecated Ubuntu2404/Ubuntu2204): \"latest\" or \"vYYYYMMDD\" with an optional release letter (e.g. \"v20260416\", \"v20251218a\").",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

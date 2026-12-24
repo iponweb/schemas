@@ -1,0 +1,30 @@
+{
+  "description": "StatusCodeRange defines the configuration for define a range of status codes.",
+  "type": "object",
+  "required": [
+    "start",
+    "end"
+  ],
+  "properties": {
+    "end": {
+      "description": "End of the range, including the end value.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    },
+    "start": {
+      "description": "Start of the range, including the start value.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

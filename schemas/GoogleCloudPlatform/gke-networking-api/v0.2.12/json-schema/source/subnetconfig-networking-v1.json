@@ -1,0 +1,28 @@
+{
+  "description": "SubnetConfig describes the configuration of a GKE subnetwork.",
+  "type": "object",
+  "required": [
+    "name",
+    "subnetPath"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the short name of the subnetwork. More info: https://cloud.google.com/vpc/docs/subnets",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "subnetPath": {
+      "description": "SubnetPath is the fully qualified resource path of this subnet. Examples: projects/my-project/regions/us-central1/subnetworks/my-subnet",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

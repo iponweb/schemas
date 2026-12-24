@@ -1,0 +1,26 @@
+{
+  "description": "MethodMatch defines the matching criteria for the HTTP method of a request.",
+  "type": "object",
+  "required": [
+    "value"
+  ],
+  "properties": {
+    "invert": {
+      "description": "Invert specifies whether the value match result will be inverted.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value specifies the HTTP method.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

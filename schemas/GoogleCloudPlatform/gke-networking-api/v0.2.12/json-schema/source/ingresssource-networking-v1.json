@@ -1,0 +1,23 @@
+{
+  "description": "IngressSource specifies the source of the firewall rules.",
+  "type": "object",
+  "properties": {
+    "ipBlocks": {
+      "description": "IPBlocks specify the set of source CIDR ranges that the rule applies to. If this field is present and contains at least one item, this rule allows traffic only if the traffic matches at least one item in the list. If this field is empty, this rule allows all sources. Valid example list items are \"192.168.1.1/24\" or \"2001:db9::/64\".",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

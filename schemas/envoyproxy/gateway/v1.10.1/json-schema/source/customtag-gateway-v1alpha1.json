@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "environment": {
+      "description": "Environment adds value from environment variable to each span. It's required when the type is \"Environment\".",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvironmentCustomTag"
+    },
+    "literal": {
+      "description": "Literal adds hard-coded value to each span. It's required when the type is \"Literal\".",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LiteralCustomTag"
+    },
+    "requestHeader": {
+      "description": "RequestHeader adds value from request header to each span. It's required when the type is \"RequestHeader\".",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestHeaderCustomTag"
+    },
+    "type": {
+      "description": "Type defines the type of custom tag.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "ConnectionDrainingConfig contains configuration for connection draining. For now the draining timeout. May manage more settings in the future.",
+  "type": "object",
+  "properties": {
+    "drainingTimeoutSec": {
+      "description": "Draining timeout in seconds.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

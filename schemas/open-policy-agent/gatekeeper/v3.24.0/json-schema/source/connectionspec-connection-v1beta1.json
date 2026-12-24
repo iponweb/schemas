@@ -1,0 +1,24 @@
+{
+  "description": "ConnectionSpec defines the desired state of Connection.",
+  "type": "object",
+  "required": [
+    "driver",
+    "config"
+  ],
+  "properties": {
+    "config": {
+      "description": "config is the driver-specific configuration for this connection.",
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.types.Anything"
+    },
+    "driver": {
+      "description": "driver is the name of one of the expected drivers i.e. disk",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "APIGroupList",
+  "apiVersion": "v1",
+  "groups": [
+    {
+      "name": "gateway.envoyproxy.io",
+      "versions": [
+        {
+          "groupVersion": "gateway.envoyproxy.io/v1alpha1",
+          "version": "v1alpha1"
+        }
+      ],
+      "preferredVersion": {
+        "groupVersion": "gateway.envoyproxy.io/v1alpha1",
+        "version": "v1alpha1"
+      }
+    }
+  ]
+}

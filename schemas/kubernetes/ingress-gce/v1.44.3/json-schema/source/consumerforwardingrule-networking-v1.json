@@ -1,0 +1,22 @@
+{
+  "description": "ConsumerForwardingRule is a reference to the PSC consumer forwarding rule",
+  "type": "object",
+  "properties": {
+    "forwardingRuleURL": {
+      "description": "Forwarding rule consumer created to use ServiceAttachment",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "description": "Status of consumer forwarding rule",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

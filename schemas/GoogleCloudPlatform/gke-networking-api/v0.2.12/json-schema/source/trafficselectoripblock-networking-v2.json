@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": [
+    "cidrs"
+  ],
+  "properties": {
+    "cidrs": {
+      "description": "CIDRs is a list of strings representing multiple IP Blocks.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      },
+      "x-kubernetes-list-type": "atomic"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

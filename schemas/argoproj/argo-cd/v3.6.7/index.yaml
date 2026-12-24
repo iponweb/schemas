@@ -1,0 +1,28 @@
+resources:
+- kind: AppProject
+  group: argoproj.io
+  version: v1alpha1
+  plural: appprojects
+  scope: Namespaced
+  shortNames:
+  - appproj
+  - appprojs
+  definitionKey: io.argoproj.v1alpha1.AppProject
+- kind: Application
+  group: argoproj.io
+  version: v1alpha1
+  plural: applications
+  scope: Namespaced
+  shortNames:
+  - app
+  - apps
+  definitionKey: io.argoproj.v1alpha1.Application
+- kind: ApplicationSet
+  group: argoproj.io
+  version: v1alpha1
+  plural: applicationsets
+  scope: Namespaced
+  shortNames:
+  - appset
+  - appsets
+  definitionKey: io.argoproj.v1alpha1.ApplicationSet

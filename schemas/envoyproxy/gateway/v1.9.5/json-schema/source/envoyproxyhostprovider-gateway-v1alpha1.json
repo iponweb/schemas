@@ -1,0 +1,15 @@
+{
+  "description": "EnvoyProxyHostProvider defines configuration for the \"Host\" resource provider.",
+  "type": "object",
+  "properties": {
+    "envoyVersion": {
+      "description": "EnvoyVersion is the version of Envoy to use. If unspecified, the version against which Envoy Gateway is built will be used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

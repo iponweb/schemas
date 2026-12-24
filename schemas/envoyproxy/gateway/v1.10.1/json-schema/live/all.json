@@ -1,0 +1,58 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Backend"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTrafficPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTrafficPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTrafficPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ClientTrafficPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyExtensionPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyExtensionPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyPatchPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyPatchPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.EnvoyProxyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteFilter"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTPRouteFilterList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SecurityPolicy"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.SecurityPolicyList"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    }
+  ]
+}

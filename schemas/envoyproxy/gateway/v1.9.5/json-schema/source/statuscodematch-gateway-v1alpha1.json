@@ -1,0 +1,30 @@
+{
+  "description": "StatusCodeMatch defines the configuration for matching a status code.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "range": {
+      "description": "Range contains the range of status codes.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.StatusCodeRange"
+    },
+    "type": {
+      "description": "Type is the type of value. Valid values are Value and Range, default is Value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {
+      "description": "Value contains the value of the status code.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

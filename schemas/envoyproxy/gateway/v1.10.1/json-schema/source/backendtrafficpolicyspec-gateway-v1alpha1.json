@@ -1,0 +1,173 @@
+{
+  "description": "BackendTrafficPolicySpec defines the desired state of BackendTrafficPolicy.\n\nBackend-targeted BackendTrafficPolicy (Service/ServiceImport/Backend targets) only applies to a backend that resolves into a merged Envoy cluster (requires the MergeBackends EnvoyProxy feature). A backend that never merges for any reason does not get the policy applied.",
+  "type": "object",
+  "properties": {
+    "admissionControl": {
+      "description": "AdmissionControl defines the admission control policy to be applied. This configuration probabilistically rejects requests based on the success rate of previous requests in a configurable sliding time window.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.AdmissionControl"
+    },
+    "bandwidthLimit": {
+      "description": "BandwidthLimit allows the user to limit the bandwidth of traffic sent to and received from the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BandwidthLimitSpec"
+    },
+    "circuitBreaker": {
+      "description": "Circuit Breaker settings for the upstream connections and requests. If not set, circuit breakers will be enabled with the default thresholds",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CircuitBreaker"
+    },
+    "compression": {
+      "description": "The compression config for the http streams.\n\nDeprecated: Use Compressor instead. This field will be removed in v1.11.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Compression"
+      },
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "compressor": {
+      "description": "The compressor config for the http streams. This provides more granular control over compression configuration. Order matters: The first compressor in the list is preferred when q-values in Accept-Encoding are equal.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Compression"
+      },
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "connection": {
+      "description": "Connection includes backend connection settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendConnection"
+    },
+    "dns": {
+      "description": "DNS includes dns resolution settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DNS"
+    },
+    "faultInjection": {
+      "description": "FaultInjection defines the fault injection policy to be applied. This configuration can be used to inject delays and abort requests to mimic failure scenarios such as service failures and overloads",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjection"
+    },
+    "healthCheck": {
+      "description": "HealthCheck allows gateway to perform active health checking on backends.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheck"
+    },
+    "http1": {
+      "description": "HTTP1 provides HTTP/1 configuration for backend connections. When both this field and the deprecated HTTP1 field on ClientTrafficPolicy are set, this field takes precedence for backend (upstream) traffic.\n\nBehavior when targeting route kinds that do not use HTTP/1:\n  - GRPCRoute, TCPRoute, TLSRoute, UDPRoute: targeting these route kinds\n    directly adds a Warning condition on the policy; the field is ignored.\n  - Gateway / ListenerSet / sectionName targets: this field is silently\n    ignored for any GRPCRoute, TCPRoute, TLSRoute, or UDPRoute destinations\n    beneath that target; no warning is emitted.\n  - gRPC-only external services (ExtProc, gRPC ExtAuth, ALS, OpenTelemetry\n    access log/metrics, tracing providers): rejected at admission on their\n    own BackendSettings via separate validation rules.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP1Settings"
+    },
+    "http2": {
+      "description": "HTTP2 provides HTTP/2 configuration for backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2Settings"
+    },
+    "http3": {
+      "description": "HTTP3 enables HTTP/3 for backend connections. HTTP/3 always runs over TLS, so the backend must be configured with TLS through a BackendTLSPolicy or the Backend's spec.tls. HTTP/3 is only supported for the backends of a route, through BackendTrafficPolicy. It is rejected for the backends of other resources, such as the external services of a SecurityPolicy or EnvoyExtensionPolicy and the sinks of an EnvoyProxy.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendHTTP3Settings"
+    },
+    "httpUpgrade": {
+      "description": "HTTPUpgrade defines the configuration for HTTP protocol upgrades. If not specified, the default upgrade configuration (websocket) will be used. However, if requestBuffer is configured with mode BufferAndLimit, the default upgrade configuration will be ignored.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProtocolUpgradeConfig"
+      },
+      "x-kubernetes-patch-merge-key": "type",
+      "x-kubernetes-patch-strategy": "merge"
+    },
+    "loadBalancer": {
+      "description": "LoadBalancer policy to apply when routing traffic from the gateway to the backend endpoints. Defaults to `LeastRequest`.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LoadBalancer"
+    },
+    "mergeType": {
+      "description": "MergeType determines how this configuration is merged with existing BackendTrafficPolicy configurations targeting a parent resource. When set, this configuration will be merged into the closest parent BackendTrafficPolicy in the route's attachment hierarchy (for example, one targeting a Gateway, Gateway listener, ListenerSet, or ListenerSet listener). This field can only be set when targeting xRoute or backend (Service/ServiceImport/Backend) resources, and is required when targeting a backend. If unset, no merging occurs, and only the most specific configuration takes effect.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "proxyProtocol": {
+      "description": "ProxyProtocol enables the Proxy Protocol when communicating with the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocol"
+    },
+    "rateLimit": {
+      "description": "RateLimit allows the user to limit the number of incoming requests to a predefined value based on attributes within the traffic flow.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RateLimitSpec"
+    },
+    "requestBuffer": {
+      "description": "RequestBuffer configures how much of a request body Envoy is allowed to buffer for a route, and whether the gateway fully buffers each request before forwarding it upstream.\n\nA request whose buffered body exceeds the configured limit is rejected with HTTP 413 Content Too Large. How much of a request is buffered, and therefore whether the limit acts as a maximum request body size, depends on the mode: see the mode field.\n\nBuffering increases memory usage for Envoy that should be accounted for in your deployment settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.RequestBuffer"
+    },
+    "responseOverride": {
+      "description": "ResponseOverride defines the configuration to override specific responses with a custom one. If multiple configurations are specified, the first one to match wins.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ResponseOverride"
+      }
+    },
+    "retry": {
+      "description": "Retry provides more advanced usage, allowing users to customize the number of retries, retry fallback strategy, and retry triggering conditions. If not set, retry will be disabled.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Retry"
+    },
+    "routingType": {
+      "description": "RoutingType can be set to \"Service\" to use the Service Cluster IP for routing to the backend, or it can be set to \"Endpoint\" to use Endpoint routing. When specified, this overrides the EnvoyProxy-level setting for the relevant targetRefs. If not specified, the EnvoyProxy-level setting is used.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetRef": {
+      "description": "TargetRef is the name of the resource this policy is being attached to. This policy and the TargetRef MUST be in the same namespace for this Policy to have effect\n\nDeprecated: use targetRefs/targetSelectors instead. This field will be removed in v1.11.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName"
+    },
+    "targetRefs": {
+      "description": "TargetRefs are the names of the Gateway resources this policy is being attached to.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.LocalPolicyTargetReferenceWithSectionName"
+      }
+    },
+    "targetSelectors": {
+      "description": "TargetSelectors allow targeting resources for this policy based on labels",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TargetSelector"
+      }
+    },
+    "tcpKeepalive": {
+      "description": "TcpKeepalive settings associated with the upstream client connection. Disabled by default.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPKeepalive"
+    },
+    "telemetry": {
+      "description": "Telemetry configures the telemetry settings for the policy target (Gateway or xRoute). This will override the telemetry settings in the EnvoyProxy resource.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendTelemetry"
+    },
+    "timeout": {
+      "description": "Timeout settings for the backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Timeout"
+    },
+    "useClientProtocol": {
+      "description": "UseClientProtocol configures Envoy to prefer sending requests to backends using the same HTTP protocol that the incoming request used. Defaults to false, which means that Envoy will use the protocol indicated by the attached BackendRef.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,34 @@
+{
+  "description": "BackendEndpoint describes a backend endpoint, which can be either a fully-qualified domain name, IP address or unix domain socket corresponding to Envoy's Address: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/address.proto#config-core-v3-address",
+  "type": "object",
+  "properties": {
+    "fqdn": {
+      "description": "FQDN defines a FQDN endpoint",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FQDNEndpoint"
+    },
+    "hostname": {
+      "description": "Hostname defines an optional hostname for the backend endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ip": {
+      "description": "IP defines an IP endpoint. Supports both IPv4 and IPv6 addresses.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.IPEndpoint"
+    },
+    "unix": {
+      "description": "Unix defines the unix domain socket endpoint",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.UnixSocket"
+    },
+    "zone": {
+      "description": "Zone defines the service zone of the backend endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

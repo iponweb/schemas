@@ -1,0 +1,12 @@
+{
+  "description": "GoogleIAM defines Google Cloud IAM authentication for remote write.",
+  "type": "object",
+  "properties": {
+    "credentials": {
+      "description": "credentials defines a key of a Secret in the namespace that contains the Google Cloud service account credentials JSON with monitoring write permissions.\n\nIf omitted, Prometheus uses Application Default Credentials (for example, Workload Identity Federation or the GOOGLE_APPLICATION_CREDENTIALS environment variable).",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.SecretKeySelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

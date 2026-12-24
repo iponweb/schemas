@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "dump": {
+      "description": "dump also dumps the state of OPA with the trace. Set to `All` to dump everything.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "description": "kind restricts tracing to requests of the following GroupVersionKind",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.config.v1alpha1.GVK"
+    },
+    "user": {
+      "description": "user restricts tracing to requests from the specified user",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,16 @@
+{
+  "description": "EnvoyProxyGeoIP defines shared GeoIP provider settings for EnvoyProxy.",
+  "type": "object",
+  "required": [
+    "provider"
+  ],
+  "properties": {
+    "provider": {
+      "description": "Provider defines the GeoIP provider configuration used by GeoIP filter instances.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GeoIPProvider"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

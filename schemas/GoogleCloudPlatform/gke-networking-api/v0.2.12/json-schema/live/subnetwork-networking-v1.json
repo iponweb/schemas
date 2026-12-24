@@ -1,0 +1,84 @@
+{
+  "description": "Subnetwork defines configuration for a subnetwork of a network.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "networking.gke.io/v1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "Subnetwork"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "SubnetworkSpec is the desired configuration for the Subnetwork resource.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "networkName"
+      ],
+      "properties": {
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork.\nIf specified, it will override the `Gateway4` field in the Network API.\nIf not specfied, the Gateway IP will either be derived from the Network API\nor assigned automatically.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "ipv4"
+        },
+        "networkName": {
+          "description": "NetworkName refers to a network object that this Subnetwork is connected.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "SubnetworkStatus is the status for the Subnetwork resource.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "ipv4"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "networking.gke.io",
+      "kind": "Subnetwork",
+      "version": "v1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

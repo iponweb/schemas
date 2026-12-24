@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "ipBlock": {
+      "description": "IPBlock selects IP CIDR ranges.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.TrafficSelectorIPBlock"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "ari": {
+      "description": "ARI stores the ACME Renewal Information that is fetched from the ACME server in accordance with RFC 9773. This is only populated if the ARI feature gate is enabled.",
+      "$ref": "_definitions.json#/definitions/io.cert-manager.v1.CertificateACMEARIStatus"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

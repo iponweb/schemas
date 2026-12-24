@@ -1,0 +1,34 @@
+{
+  "description": "ImageWasmCodeSource defines the OCI image containing the Wasm code.",
+  "type": "object",
+  "required": [
+    "url"
+  ],
+  "properties": {
+    "pullSecretRef": {
+      "description": "PullSecretRef is a reference to the secret containing the credentials to pull the image.",
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    },
+    "sha256": {
+      "description": "SHA256 checksum that will be used to verify the OCI image.\n\nIt must match the digest of the OCI image.\n\nIf not specified, Envoy Gateway will not verify the downloaded OCI image. kubebuilder:validation:Pattern=`^[a-f0-9]{64}$`",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tls": {
+      "description": "TLS configuration when connecting to the Wasm code source. If unset, system trust store is used.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmCodeSourceTLSConfig"
+    },
+    "url": {
+      "description": "URL is the URL of the OCI image. URL can be in the format of `registry/image:tag` or `registry/image@sha256:digest`.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

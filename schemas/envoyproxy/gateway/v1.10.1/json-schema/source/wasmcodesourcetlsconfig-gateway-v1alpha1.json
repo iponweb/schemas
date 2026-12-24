@@ -1,0 +1,16 @@
+{
+  "description": "WasmCodeSourceTLSConfig defines the TLS configuration when connecting to the Wasm code source.",
+  "type": "object",
+  "required": [
+    "caCertificateRef"
+  ],
+  "properties": {
+    "caCertificateRef": {
+      "description": "CACertificateRef contains a reference to Kubernetes objects that contain TLS certificates of the Certificate Authorities that can be used as a trust anchor to validate the certificates presented by the Wasm code source.\n\nKubernetes ConfigMap, Kubernetes Secret, and Kubernetes ClusterTrustBundle are supported.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.SecretObjectReference"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

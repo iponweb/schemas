@@ -1,0 +1,24 @@
+{
+  "description": "HugepagesConfig defines the static hugepages that a node allocates at boot. Karpenter does not add the hugepages to the instance type capacity. Use a NodeOverlay to advertise the hugepages capacity to the scheduling simulation.",
+  "type": "object",
+  "properties": {
+    "hugepageSize1g": {
+      "description": "HugepageSize1g is the number of 1 GiB hugepages to allocate.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "hugepageSize2m": {
+      "description": "HugepageSize2m is the number of 2 MiB hugepages to allocate.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

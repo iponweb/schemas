@@ -1,0 +1,30 @@
+{
+  "description": "CertificateRenewalWindows is the definition for renewal windows",
+  "type": "object",
+  "required": [
+    "windowDuration",
+    "cron"
+  ],
+  "properties": {
+    "cron": {
+      "description": "`cron` is a cron compliant string to allow when the renewal should be allowed. Format is as shown below: * * * * * | | | | | | | | | day of the week (0\u20136) (Sunday to Saturday; | | | month (1\u201312)             7 is also Sunday on some systems) | | day of the month (1\u201331) | hour (0\u201323) minute (0\u201359)",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "timezone": {
+      "description": "`timezone` is IANA compliant timezone. For example America/Denver. If this field is not set, timezone is treated as UTC.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "windowDuration": {
+      "description": "`windowDuration` is how long the cron definition is active for. Value must be in units accepted by Go time.ParseDuration https://golang.org/pkg/time/#ParseDuration.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Duration"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

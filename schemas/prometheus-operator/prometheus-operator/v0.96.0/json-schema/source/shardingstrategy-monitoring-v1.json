@@ -1,0 +1,19 @@
+{
+  "description": "ShardingStrategy defines the sharding strategy for Prometheus.",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "description": "mode defines the sharding mode. Can be 'Address' or 'Topology'.\n\n'Address' is the default mode and distributes targets across shards based on a hash of the target address.\n\n'Topology' enables zone-aware sharding where each shard is assigned to a specific topology zone and only scrapes targets in that zone. (Alpha) Using the 'Topology' mode requires the `PrometheusTopologySharding` feature gate to be enabled.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "topology": {
+      "description": "topology defines the configuration for topology-aware sharding. This field is only valid when mode is set to 'Topology'.",
+      "$ref": "_definitions.json#/definitions/com.coreos.monitoring.v1.TopologyShardingStrategy"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,1763 @@
+{
+  "definitions": {
+    "io.gke.networking.v1.Allocation": {
+      "description": "Allocation describes the network allocation for a specific network.",
+      "type": "object",
+      "required": [
+        "pods"
+      ],
+      "properties": {
+        "network": {
+          "description": "Network is the name of the network. The default is \"default\".",
+          "type": "string"
+        },
+        "pods": {
+          "description": "Pods is the number of pods allocated from this network.",
+          "type": "integer",
+          "format": "int32",
+          "default": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.Condition": {
+      "description": "PodCondition contains details for the current condition of this Node Topology resource.",
+      "type": "object",
+      "required": [
+        "type",
+        "status"
+      ],
+      "properties": {
+        "lastTransitionTime": {
+          "description": "Last time the condition transitioned from one status to another.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "description": "A human readable message indicating details about the transition.",
+          "type": "string",
+          "default": ""
+        },
+        "reason": {
+          "description": "The reason for the condition's last transition",
+          "type": "string",
+          "default": ""
+        },
+        "status": {
+          "description": "Status of the condition, one of True, False, Unknown.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "Type is the type of the condition.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.DNSConfig": {
+      "description": "DNSConfig defines the DNS configuration of a network. The fields follow k8s pod dnsConfig structure: https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/core/v1/types.go#L3555",
+      "type": "object",
+      "required": [
+        "nameservers"
+      ],
+      "properties": {
+        "nameservers": {
+          "description": "A list of nameserver IP addresses. Duplicated nameservers will be removed.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "searches": {
+          "description": "A list of DNS search domains for host-name lookup. Duplicated search paths will be removed.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GCPFirewall": {
+      "description": "GCPFirewall describes a GCP firewall spec that can be used to configure GCE firewalls. A GCPFirewallSpec will correspond 1:1 with a GCE firewall rule.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "description": {
+          "description": "Description describes a GCP firewall in a human-readable way. Usually it provides also information on the producer of this GCPFirewall custom resource.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "GCPFirewall"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "Spec is the desired configuration for GCP firewall More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.GCPFirewallSpec"
+        },
+        "status": {
+          "description": "Status is the runtime status of this GCP firewall More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.GCPFirewallStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "GCPFirewall",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GCPFirewallIngress": {
+      "description": "GCPFirewallIngress describes a source and a destination for the ingress firewall rule.",
+      "type": "object",
+      "properties": {
+        "destination": {
+          "description": "Destination specifies the target of the firewall rule. If this field is empty,\nthis rule allows traffic from specified sources to all kubernetes cluster entities.",
+          "$ref": "#/definitions/io.gke.networking.v1.IngressDestination"
+        },
+        "source": {
+          "description": "Source describes a peer to allow traffic from.",
+          "$ref": "#/definitions/io.gke.networking.v1.IngressSource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GCPFirewallSpec": {
+      "description": "GCPFirewallSpec provides the specification of a GCPFirewall. The firewall rule apply to the cluster associated targets (network tags or secure tags) which are deduced by the controller. As a result, the specified rule applies to ALL nodes and pods in the cluster.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "description": "Rule action of the firewall rule. Only allow action is supported. If not specified, defaults to ALLOW.",
+          "type": "string",
+          "default": ""
+        },
+        "disabled": {
+          "description": "If set to true, the GCPFirewall is not synced by the controller.",
+          "type": "boolean"
+        },
+        "ingress": {
+          "description": "A collection of sources and destinations to determine which ingress traffic is allowed. If source is nil or empty, the traffic is allowed from all sources (0.0.0.0/0). If destination is nil or empty, the traffic is allowed to all kubernetes cluster entities (nodes, pods and services) from the specified sources. If both are nil, the traffic is allowed from all sources (0.0.00/0) to the cluster entities.",
+          "$ref": "#/definitions/io.gke.networking.v1.GCPFirewallIngress"
+        },
+        "ports": {
+          "description": "List of protocol/ ports which needs to be selected by this rule. If this field is empty or missing, this rule matches all protocol/ ports. If this field is present and contains at least one item, then this rule allows traffic only if the traffic matches at least one port in the list.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.ProtocolPort"
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GCPFirewallStatus": {
+      "description": "GCPFirewallStatus is the runtime status of a GCP firewall",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions describe the current condition of the firewall rule.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "priority": {
+          "description": "Priority of the GCP firewall rule.",
+          "type": "integer",
+          "format": "int64",
+          "default": 0
+        },
+        "resourceURL": {
+          "description": "Resource link for the GCE firewall rule. In case of FW 3.0, this is the GCE Network Firewall Policy resource.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "Type specifies the underlying GCE firewall implementation type. Takes one of the values from [VPC, REGIONAL, GLOBAL]",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GKENetworkParamSet": {
+      "description": "GKENetworkParamSet represent GKE specific parameters for the network.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "GKENetworkParamSet"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.GKENetworkParamSetSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.GKENetworkParamSetStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "GKENetworkParamSet",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GKENetworkParamSetSpec": {
+      "description": "GKENetworkParamSetSpec contains the specifications for network object",
+      "type": "object",
+      "properties": {
+        "deviceMode": {
+          "description": "DeviceMode indicates the mode in which the devices will be used by the Pod. This field is required and valid only for \"Device\" typed network. Mutually exclusive with NetworkAttachment",
+          "type": "string"
+        },
+        "networkAttachment": {
+          "description": "NetworkAttachment specifies the network attachment to connect to. Mutually exclusive with VPC, VPCSubnet, DeviceMode, and PodIPv4Ranges",
+          "type": "string"
+        },
+        "podIPv4Ranges": {
+          "description": "PodIPv4Ranges specify the names of the secondary ranges of the VPC subnet used to allocate pod IPs for the network. This field is required and valid only for L3 typed network. Mutually exclusive with NetworkAttachment",
+          "$ref": "#/definitions/io.gke.networking.v1.SecondaryRanges"
+        },
+        "vpc": {
+          "description": "VPC specifies the VPC to which the network belongs. Mutually exclusive with NetworkAttachment. This field is required when not connecting across a network attachment",
+          "type": "string"
+        },
+        "vpcSubnet": {
+          "description": "VPCSubnet is the path of the VPC subnet. Must be set if specifying VPC. Mutually exclusive with NetworkAttachment. This field is required when not connecting across a network attachment",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.GKENetworkParamSetStatus": {
+      "description": "GKENetworkParamSetStatus contains the status information related to the network.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is a field representing the current conditions of the GKENetworkParamSet.\n\nKnown condition types are:\n\n* \"Ready\"",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "networkName": {
+          "description": "NetworkName specifies which Network object is currently referencing this GKENetworkParamSet",
+          "type": "string",
+          "default": ""
+        },
+        "podCIDRs": {
+          "description": "PodCIDRs specifies the CIDRs from which IPs will be used for Pod interfaces",
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkRanges"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.IngressDestination": {
+      "description": "IngressDestination specifies the target of the firewall rules. The destination entities specified are ANDed with GCE node network tags of the kubernetes cluster. In other words, the traffic is allowed to a destination IP address only if it belongs to one of the cluster nodes.",
+      "type": "object",
+      "properties": {
+        "ipBlocks": {
+          "description": "IPBlocks specify the set of destination CIDRs that the rule applies to. If this field is present and contains at least one item, this rule allows traffic only if the traffic matches at least one item in the list. If this field is empty, this rule allows all destinations. Valid example list items are \"192.168.1.1/24\" or \"2001:db9::/64\".",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.IngressSource": {
+      "description": "IngressSource specifies the source of the firewall rules.",
+      "type": "object",
+      "properties": {
+        "ipBlocks": {
+          "description": "IPBlocks specify the set of source CIDR ranges that the rule applies to. If this field is present and contains at least one item, this rule allows traffic only if the traffic matches at least one item in the list. If this field is empty, this rule allows all sources. Valid example list items are \"192.168.1.1/24\" or \"2001:db9::/64\".",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.L2NetworkConfig": {
+      "description": "L2NetworkConfig contains configurations for L2 type network.",
+      "type": "object",
+      "properties": {
+        "prefixLength4": {
+          "description": "PrefixLength4 denotes the IPv4 prefix length of the range corresponding to the network. It is used to assign IPs to the pods for multi-networking. This field is required when IPAM is handled internally and dynamically via CCC. It's disallowed for other cases. For static IP, the prefix length is set as part of the address in NetworkInterface object.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "vlanID": {
+          "description": "VlanID is the vlan ID used for the network. If unspecified, vlan tagging is not enabled.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.Network": {
+      "description": "Network represent a logical network on the K8s Cluster. This logical network depends on the host networking setup on cluster nodes.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "Network"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "Network",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkInterface": {
+      "description": "NetworkInterface defines the network interface for a pod to connect to a network.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "NetworkInterface"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkInterfaceSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkInterfaceStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "NetworkInterface",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkInterfaceSpec": {
+      "description": "NetworkInterfaceSpec is the specification for the NetworkInterface resource.",
+      "type": "object",
+      "required": [
+        "networkName"
+      ],
+      "properties": {
+        "ipAddresses": {
+          "description": "IpAddresses specifies the static IP addresses on this NetworkInterface. Each IPAddress may contain subnet mask. If subnet mask is not included, /32 is taken as default. For example, IPAddress input 1.2.3.4 will be taken as 1.2.3.4/32. Alternatively, the input can be 1.2.3.4/24 with subnet mask of /24.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "macAddress": {
+          "description": "Macddress specifies the static MAC address on this NetworkInterface.",
+          "type": "string"
+        },
+        "networkName": {
+          "description": "NetworkName refers to a network object that this NetworkInterface is connected.",
+          "type": "string",
+          "default": ""
+        },
+        "subnetworkName": {
+          "description": "SubnetworkName refers to a subnetwork of a network within the cluster.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkInterfaceStatus": {
+      "description": "NetworkInterfaceStatus is the status for the NetworkInterface resource.",
+      "type": "object",
+      "properties": {
+        "dnsConfig": {
+          "description": "Specifies the DNS configuration of the network this interface connects to.",
+          "$ref": "#/definitions/io.gke.networking.v1.DNSConfig"
+        },
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the network this interface connects to.",
+          "type": "string"
+        },
+        "gateway6": {
+          "description": "Gateway6 defines the gateway IPv6 address for the network this interface connects to.",
+          "type": "string"
+        },
+        "ipAddresses": {
+          "description": "IpAddresses are the IP addresses assigned to the NetworkInterface.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "macAddress": {
+          "description": "MacAddress is the MAC address assigned to the NetworkInterface.",
+          "type": "string"
+        },
+        "podName": {
+          "description": "PodName specifies the current pod name this interface is connected to",
+          "type": "string"
+        },
+        "routes": {
+          "description": "Routes contains a list of routes for the network this interface connects to.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.Route"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkParametersReference": {
+      "description": "NetworkParametersReference identifies an API object containing additional parameters for the network.",
+      "type": "object",
+      "required": [
+        "group",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "group": {
+          "description": "Group is the API group of k8s resource, e.g. \"networking.k8s.io\".",
+          "type": "string",
+          "default": ""
+        },
+        "kind": {
+          "description": "Kind is kind of the referent, e.g. \"networkpolicy\".",
+          "type": "string",
+          "default": ""
+        },
+        "name": {
+          "description": "Name is the name of the resource object.",
+          "type": "string",
+          "default": ""
+        },
+        "namespace": {
+          "description": "Namespace is the namespace of the referent. This field is required when referring to a Namespace-scoped resource and MUST be unset when referring to a Cluster-scoped resource.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkRanges": {
+      "description": "NetworkRanges represents ranges of network addresses.",
+      "type": "object",
+      "required": [
+        "cidrBlocks"
+      ],
+      "properties": {
+        "cidrBlocks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkSpec": {
+      "description": "NetworkSpec contains the specifications for network object",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "IPAMMode": {
+          "description": "IPAMMode specifies the IPAM mode for the network. Valid options include: internal, external",
+          "type": "string"
+        },
+        "IPAMMode6": {
+          "description": "IPAMMode6 specifies the IPAM mode for the IPv6 network. Valid options include: internal, external",
+          "type": "string"
+        },
+        "dnsConfig": {
+          "description": "Specifies the DNS configuration of the network. Required if ExternalDHCP4 is false or not set on L2 type network.",
+          "$ref": "#/definitions/io.gke.networking.v1.DNSConfig"
+        },
+        "externalDHCP4": {
+          "description": "ExternalDHCP4 indicates whether the IPAM is static or allocation by the external DHCP server",
+          "type": "boolean"
+        },
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the network. Required if ExternalDHCP4 is false or not set on L2 type network.",
+          "type": "string"
+        },
+        "gateway6": {
+          "description": "Gateway6 defines the gateway IPv6 address for the network.",
+          "type": "string"
+        },
+        "l2NetworkConfig": {
+          "description": "L2NetworkConfig includes all the network config related to L2 type network",
+          "$ref": "#/definitions/io.gke.networking.v1.L2NetworkConfig"
+        },
+        "networkLifecycle": {
+          "description": "NetworkLifecycle specifies who manages the lifecycle of the network. This field can only be used when L2NetworkConfig.VlanID is specified. Otherwise the value will be ignored. If L2NetworkConfig.VlanID is specified and this field is empty, the value is assumed to be AnthosManaged.",
+          "type": "string"
+        },
+        "nodeInterfaceMatcher": {
+          "description": "NodeInterfaceMatcher defines the matcher to discover the corresponding node interface associated with the network. This field is required for L2 network.",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NodeInterfaceMatcher"
+        },
+        "parametersRef": {
+          "description": "ParametersRef is a reference to a resource that contains vendor or implementation specific configurations for the network.",
+          "$ref": "#/definitions/io.gke.networking.v1.NetworkParametersReference"
+        },
+        "provider": {
+          "description": "Provider specifies the provider implementing this network, e.g. \"GKE\".",
+          "type": "string"
+        },
+        "routes": {
+          "description": "Routes contains a list of routes for the network.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.Route"
+          }
+        },
+        "stackType": {
+          "description": "StackType specifies the IP stack mode of the network. Valid options include: ipv4, ipv6, ipv4-ipv6",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type defines type of network. Valid options include: L2, L3, Device. L2 network type enables L2 connectivity on the network. L3 network type enables L3 connectivity on the network. Device network type enables direct device access on the network.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NetworkStatus": {
+      "description": "NetworkStatus contains the status information related to the network.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions is a field representing the current conditions of the Network.\n\nKnown condition types are:\n\n* \"Ready\" * \"ParamsReady\"",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "podCIDRs": {
+          "description": "PodCIDRs defines the IP ranges assigned to the pods in the network.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeInterfaceMatcher": {
+      "description": "NodeInterfaceMatcher defines criteria to find the matching interface on host networking.",
+      "type": "object",
+      "properties": {
+        "interfaceName": {
+          "description": "InterfaceName specifies the interface name to search on the node.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeNetworkConfig": {
+      "description": "NodeNetworkConfig describes the network configuration for a Node.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "NodeNetworkConfig"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NodeNetworkConfigSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NodeNetworkConfigStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "NodeNetworkConfig",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeNetworkConfigSpec": {
+      "description": "NodeNetworkConfigSpec is the spec for a NodeNetworkConfig resource.",
+      "type": "object",
+      "properties": {
+        "allocations": {
+          "description": "Allocations is a list of network allocations.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.Allocation"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "releasableCIDRs": {
+          "description": "ReleasableCIDRs is a list of releasable pod CIDRs.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.PodCIDR"
+          },
+          "x-kubernetes-list-map-keys": [
+            "id"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "id",
+          "x-kubernetes-patch-strategy": "merge"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeNetworkConfigStatus": {
+      "description": "NodeNetworkConfigStatus is the status for a NodeNetworkConfig resource.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions contains details for the current condition of this resource.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "type",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "podCIDRs": {
+          "description": "PodCIDRs is a list of pod CIDRs.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.PodCIDR"
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeTopology": {
+      "description": "NodeTopology describes the VPC network configuration for the cluster.\n\nThis resource is a singleton.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "NodeTopology"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NodeTopologySpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.NodeTopologyStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "NodeTopology",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.NodeTopologySpec": {
+      "description": "NodeTopologySpec is the spec for a NodeTopology resource",
+      "type": "object"
+    },
+    "io.gke.networking.v1.NodeTopologyStatus": {
+      "description": "NodeTopologyStatus is the status for a NodeTopology resource",
+      "type": "object",
+      "required": [
+        "zones",
+        "subnets"
+      ],
+      "properties": {
+        "conditions": {
+          "description": "Conditions contains the latest conditions observed of this Node Tolology resource.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "subnets": {
+          "description": "Subnets contains the list of subnets used by the GKE cluster that corresponds to this Node Topology Resource.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1.SubnetConfig"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "zones": {
+          "description": "Zones specifies the current node zones of the GKE cluster that corresponds to this NodeTopology Resource.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.PodCIDR": {
+      "description": "PodCIDR describes a pod CIDR.",
+      "type": "object",
+      "required": [
+        "id",
+        "network",
+        "cidr"
+      ],
+      "properties": {
+        "cidr": {
+          "description": "CIDR is the pod CIDR range.",
+          "type": "string",
+          "default": ""
+        },
+        "condition": {
+          "description": "Condition contains details for the current condition of this pod CIDR.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+        },
+        "id": {
+          "description": "Id is the identifier of the pod CIDR.",
+          "type": "string",
+          "default": ""
+        },
+        "network": {
+          "description": "Network is the name of the network.",
+          "type": "string",
+          "default": ""
+        },
+        "reusePolicy": {
+          "description": "ReusePolicy is the reuse policy of the pod CIDR. The default is \"Reusable\".",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.ProtocolPort": {
+      "description": "ProtocolPort describes the protocol and ports to allow traffic on.",
+      "type": "object",
+      "required": [
+        "protocol"
+      ],
+      "properties": {
+        "endPort": {
+          "description": "EndPort is the last port of the port range that is selected on the firewall rule targets. If StartPort is not specified or greater than this value, then this field is ignored.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "protocol": {
+          "description": "The protocol which the traffic must match.",
+          "type": "string",
+          "default": ""
+        },
+        "startPort": {
+          "description": "StartPort is the starting port of the port range that is selected on the firewall rule targets for the specified protocol. If EndPort is not specified, this is the only port selected. If StartPort is not provided, all ports are matched.",
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.Route": {
+      "description": "Route defines a routing table entry to a specific subnetwork.",
+      "type": "object",
+      "required": [
+        "to"
+      ],
+      "properties": {
+        "to": {
+          "description": "To defines a destination IPv4 block in CIDR annotation. e.g. 192.168.0.0/24. The CIDR 0.0.0.0/0 will be rejected.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.SecondaryRanges": {
+      "description": "SecondaryRanges represents ranges of network addresses.",
+      "type": "object",
+      "required": [
+        "rangeNames"
+      ],
+      "properties": {
+        "rangeNames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.SubnetConfig": {
+      "description": "SubnetConfig describes the configuration of a GKE subnetwork.",
+      "type": "object",
+      "required": [
+        "name",
+        "subnetPath"
+      ],
+      "properties": {
+        "name": {
+          "description": "Name is the short name of the subnetwork. More info: https://cloud.google.com/vpc/docs/subnets",
+          "type": "string",
+          "default": ""
+        },
+        "subnetPath": {
+          "description": "SubnetPath is the fully qualified resource path of this subnet. Examples: projects/my-project/regions/us-central1/subnetworks/my-subnet",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.Subnetwork": {
+      "description": "Subnetwork defines configuration for a subnetwork of a network.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "Subnetwork"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.SubnetworkSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1.SubnetworkStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "Subnetwork",
+          "version": "v1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.SubnetworkSpec": {
+      "description": "SubnetworkSpec is the desired configuration for the Subnetwork resource.",
+      "type": "object",
+      "required": [
+        "networkName"
+      ],
+      "properties": {
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork. If specified, it will override the `Gateway4` field in the Network API. If not specfied, the Gateway IP will either be derived from the Network API or assigned automatically.",
+          "type": "string"
+        },
+        "networkName": {
+          "description": "NetworkName refers to a network object that this Subnetwork is connected.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1.SubnetworkStatus": {
+      "description": "SubnetworkStatus is the status for the Subnetwork resource.",
+      "type": "object",
+      "properties": {
+        "gateway4": {
+          "description": "Gateway4 defines the gateway IPv4 address for the Subnetwork.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1alpha1.FQDNNetworkPolicy": {
+      "description": "FQDNNetworkPolicy specifies which Fully-Qualified Domain Names a workload is allowed to egress to. FQDNNetworkPolicy has no effect on the allowed ingress traffic.\n\nFQDNNetworkPolicy works additively with Kubernetes Network Policies. Traffic matching either a Kubernetes NetworkPolicy or a FQDNNetworkPolicy will be allowed to egress the workload.",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v1alpha1"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "FQDNNetworkPolicy"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "Spec is the desired configuration for FQDN Network Policy.",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicySpec"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "FQDNNetworkPolicy",
+          "version": "v1alpha1"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1alpha1.FQDNNetworkPolicyEgressRule": {
+      "description": "FQDNNetworkPolicyEgressRule identifies a set of endpoints traffic is allowed to. The exact L4 endpoints are constructed as a cross-product between the matches and ports lists.",
+      "type": "object",
+      "required": [
+        "matches"
+      ],
+      "properties": {
+        "matches": {
+          "description": "Matches specifies the FQDN peers to which egress traffic is allowed. Matches may not be missing or empty - it must contain at least 1 entry.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyMatch"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "ports": {
+          "description": "Ports specifies the destination L4 port and protocol allowed to egress the pod. If ports is missing or empty, all ports and protocols are allowed.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyPort"
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1alpha1.FQDNNetworkPolicyMatch": {
+      "description": "FQDNNetworkPolicyMatch specifies which FQDNs are allowed as peers of the selected pods.Exactly one of the sub-fields of FQDNNetworkPolicyMatch must be set. An empty struct is not allowed. A struct setting both Name and Pattern is not allowed.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Name specifies the literal FQDN to match. If this is specified, no other match types may be specified in the same struct.",
+          "type": "string"
+        },
+        "pattern": {
+          "description": "Pattern allows matching FQDNs using wildcard specifiers. If this is specified, no other match types may be specified in the same struct. \"*\" matches 0 or more DNS valid characters (except for \".\"), and may occur anywhere in the pattern. As a special case, the \"*\" character by itself acts as a wildcard, matching all domain names.\n\nExamples:\n\n  - `*.google.com` matches subdomains of google.com at that level\n    - \"www.google.com\" and \"mail.google.com\" match, however \"google.com\",\n      \"sub.subdomain.google.com\", and \"kubernetes.io\" do not.\n  - `sub*.google.com` matches subdomains of google.com where the subdomain\n    component begins with \"sub\"\n    - \"sub.google.com\" and \"subdomain.google.com\" match, however\n      \"www.google.com\", \"mail.google.com\", and \"google.com do not.\n  - `*.*.google.com` matches subdomains of google.com at that level\n    - \"sub.subdomain.google.com\" matches, however \"google.com\" and\n      \"mail.google.com\" do not.\n  - `*a*.google.com` matches subdomains of google.com that contain an \"a\" at\n    that level\n    - \"mail.google.com\", \"maps.google.com\", and\n      \"subdomain.maps.google.com\" match, however \"google.com\" and\n      \"cloud.google.com\" do not.\n  - `*` by itself is a wild-card that matches all domains\n    - \"www.google.com\", \"kubernetes.io\", and \"sub.subdomain.google.com\"\n      all match",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1alpha1.FQDNNetworkPolicyPort": {
+      "description": "FQDNNetworkPolicyPort specifies which remote port and protocol is a valid peer of the selected pod.",
+      "type": "object",
+      "properties": {
+        "port": {
+          "description": "Port is L4 Port. If Port is missing or empty, it matches all ports.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "protocol": {
+          "description": "Protocol is the L4 protocol. Valid options are \"TCP\", \"UDP\", or \"ALL\". If Protocol is missing or empty, it defaults to allowing all protocols.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v1alpha1.FQDNNetworkPolicySpec": {
+      "type": "object",
+      "required": [
+        "podSelector",
+        "egress"
+      ],
+      "properties": {
+        "egress": {
+          "description": "Egress specifies a list of rules applied to the selected pods. All egress rules are enforced using an implicit deny model (like Kubernetes Network Policies) -- only packets destined for IPs resolving the matching FQDNs and ports are allowed.\n\nEgress may not be missing or empty - it must contain at least 1 entry.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v1alpha1.FQDNNetworkPolicyEgressRule"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "podSelector": {
+          "description": "PodSelector defines which workloads are selected by the Policy. An empty PodSelector selects all pods in the namespace.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.Action": {
+      "description": "Action defines the type and name of the action to be performed on the selected traffic.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "API version of the referent.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description is a human-readable description of this action step.",
+          "type": "string"
+        },
+        "fieldPath": {
+          "description": "If referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: \"spec.containers{name}\" (where \"name\" refers to the name of the container that triggered the event) or if no container name is specified \"spec.containers[2]\" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+          "type": "string"
+        },
+        "resourceVersion": {
+          "description": "Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency",
+          "type": "string"
+        },
+        "uid": {
+          "description": "UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.AllPorts": {
+      "type": "object",
+      "required": [
+        "protocol"
+      ],
+      "properties": {
+        "protocol": {
+          "description": "Protocol is the network protocol (TCP, UDP) which traffic must match.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.NamespacedPodsSubject": {
+      "type": "object",
+      "properties": {
+        "namespaceSelector": {
+          "description": "NamespaceSelector is used to explicitly select namespaces; if empty, it selects all Namespaces.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
+        "nodeSelector": {
+          "description": "NodeSelector restricts the selection to Pods running on Nodes whose labels match this selector. If empty, Pods on all Nodes are eligible for selection.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
+        "podSelector": {
+          "description": "PodSelector is used to explicitly select pods; if empty, it selects all Pods.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.Port": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "port"
+      ],
+      "properties": {
+        "port": {
+          "description": "Port defines a network port value.",
+          "type": "integer",
+          "format": "int32",
+          "default": 0
+        },
+        "protocol": {
+          "description": "Protocol is the network protocol (TCP, UDP) which traffic must match.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.ServiceSelectorSubject": {
+      "description": "ServiceSelectorSubject allows selecting services based on namespace and labels.",
+      "type": "object",
+      "properties": {
+        "namespaceSelector": {
+          "description": "NamespaceSelector is used to explicitly select namespaces; if empty, it selects all Namespaces.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
+        "serviceSelector": {
+          "description": "ServiceSelector is used to explicitly select services; if empty, it selects all Services.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelector": {
+      "description": "TrafficSelector is the Schema for the trafficselectors API",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string",
+          "enum": [
+            "networking.gke.io/v2"
+          ]
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "enum": [
+            "TrafficSelector"
+          ]
+        },
+        "metadata": {
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorSpec"
+        },
+        "status": {
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorStatus"
+        }
+      },
+      "x-kubernetes-group-version-kind": [
+        {
+          "group": "networking.gke.io",
+          "kind": "TrafficSelector",
+          "version": "v2"
+        }
+      ],
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorEgressRule": {
+      "type": "object",
+      "properties": {
+        "ports": {
+          "description": "Ports allow for matching traffic based on port and protocols. If Ports are not set then the rule does not filter traffic via port. Support for port matching depends on the configured action; some actions require at least 1 port while others do not support port filtering.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorPort"
+          }
+        },
+        "to": {
+          "description": "To defines the destination peer from which traffic will be steered by this TrafficSelector. If this field is not present or empty, this rule matches all destination IPs.",
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorPeer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorIPBlock": {
+      "type": "object",
+      "required": [
+        "cidrs"
+      ],
+      "properties": {
+        "cidrs": {
+          "description": "CIDRs is a list of strings representing multiple IP Blocks.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorIngressRule": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "description": "From defines the source peer from which traffic will be steered by this TrafficSelector. If this field is not present or empty, this rule matches all source IPs.",
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorPeer"
+        },
+        "ports": {
+          "description": "Ports allows for matching traffic based on port and protocols. If Ports is not set then the rule does not filter traffic via port. However, this is not currently supported and Ports (with at least 1 item) is required.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorPort"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorPeer": {
+      "type": "object",
+      "properties": {
+        "ipBlock": {
+          "description": "IPBlock selects IP CIDR ranges.",
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorIPBlock"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorPort": {
+      "description": "TrafficSelectorPort describes how to select network ports on pod(s).",
+      "type": "object",
+      "properties": {
+        "allPorts": {
+          "description": "AllPorts selects all ports for the specified protocol.",
+          "$ref": "#/definitions/io.gke.networking.v2.AllPorts"
+        },
+        "portNumber": {
+          "description": "Port selects a port on a pod(s).",
+          "$ref": "#/definitions/io.gke.networking.v2.Port"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorSpec": {
+      "description": "TrafficSelectorSpec defines the desired state of TrafficSelector",
+      "type": "object",
+      "required": [
+        "subject",
+        "action"
+      ],
+      "properties": {
+        "action": {
+          "description": "Action defines the specific behavior applied to matched traffic. This field defines what action should be taken for traffic selected by either Ingress or Egress rules.",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v2.Action"
+        },
+        "egress": {
+          "description": "Egress rule to be applied to the selected objects with subject as the frame of reference. Exactly one of Ingress or Egress must be specified.",
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorEgressRule"
+        },
+        "ingress": {
+          "description": "Ingress rule to be applied to the selected objects with subject as the frame of reference Exactly one of Ingress or Egress must be specified.",
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorIngressRule"
+        },
+        "priority": {
+          "description": "Priority of the TrafficSelector. Lower values have higher precedence. Default value is 1000 if not specified.",
+          "type": "integer",
+          "format": "int32"
+        },
+        "subject": {
+          "description": "Subject defines the objects to which the TrafficSelector applies.",
+          "default": {},
+          "$ref": "#/definitions/io.gke.networking.v2.TrafficSelectorSubject"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorStatus": {
+      "description": "TrafficSelectorStatus defines the observed state of TrafficSelector",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "Conditions describe the current conditions of the TrafficSelector. Implementations should ahere to standard Kubernetes condition conventions.\n\nKnown condition types are:\n\n* \"Accepted\": This condition indicates whether the TrafficSelector\n  resource spec is valid and has been acknowledged by the controller.\n  Reasons for a False status could include syntax errors, invalid\n  references, or unsupported configurations.\n\n* \"Programmed\": This condition indicates whether the desired state\n  specified in the TrafficSelector has been successfully programmed into\n  the underlying dataplane. A True status means the rule and action\n  is active. A False status indicates that the controller was unable to\n  apply the configuration.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.gke.networking.v2.TrafficSelectorSubject": {
+      "description": "Exactly one of {`Pods/VMs`, `Services`} pointers must be set.",
+      "type": "object",
+      "properties": {
+        "network": {
+          "description": "The TrafficSelector will be applicable to only the interfaces that belong to the specified Network. All service functions in the referenced service chain must belong to the same network as the TrafficSelector to maintain network isolation. The default pod network is chosen if not present.",
+          "type": "string"
+        },
+        "pods": {
+          "description": "Pods allows the user to select a given set of pod(s) in selected namespace(s).",
+          "$ref": "#/definitions/io.gke.networking.v2.NamespacedPodsSubject"
+        },
+        "services": {
+          "description": "Services allows the user to select a given set of services in selected namespace(s).",
+          "$ref": "#/definitions/io.gke.networking.v2.ServiceSelectorSubject"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Condition": {
+      "description": "Condition contains details for one aspect of the current state of this API Resource.",
+      "type": "object",
+      "required": [
+        "type",
+        "status",
+        "lastTransitionTime",
+        "reason",
+        "message"
+      ],
+      "properties": {
+        "lastTransitionTime": {
+          "description": "lastTransitionTime is the last time the condition transitioned from one status to another. This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "message": {
+          "description": "message is a human readable message indicating details about the transition. This may be an empty string.",
+          "type": "string",
+          "default": ""
+        },
+        "observedGeneration": {
+          "description": "observedGeneration represents the .metadata.generation that the condition was set based upon. For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date with respect to the current state of the instance.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "description": "reason contains a programmatic identifier indicating the reason for the condition's last transition. Producers of specific condition types may define expected values and meanings for this field, and whether the values are considered a guaranteed API. The value should be a CamelCase string. This field may not be empty.",
+          "type": "string",
+          "default": ""
+        },
+        "status": {
+          "description": "status of the condition, one of True, False, Unknown.",
+          "type": "string",
+          "default": ""
+        },
+        "type": {
+          "description": "type of condition in CamelCase or in foo.example.com/CamelCase.",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1": {
+      "description": "FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.\n\nEach key is either a '.' representing the field itself, and will always map to an empty set, or a string representing a sub-field or item. The string will follow one of these four formats: 'f:<name>', where <name> is the name of a field in a struct, or key in a map 'v:<value>', where <value> is the exact json formatted value of a list item 'i:<index>', where <index> is position of a item in a list 'k:<keys>', where <keys> is a map of  a list item's key fields to their unique values If a key maps to an empty Fields value, the field that key represents is part of the set.\n\nThe exact format is defined in sigs.k8s.io/structured-merge-diff",
+      "type": "object"
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector": {
+      "description": "A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects.",
+      "type": "object",
+      "properties": {
+        "matchExpressions": {
+          "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "matchLabels": {
+          "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "x-kubernetes-map-type": "atomic",
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelectorRequirement": {
+      "description": "A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.",
+      "type": "object",
+      "required": [
+        "key",
+        "operator"
+      ],
+      "properties": {
+        "key": {
+          "description": "key is the label key that the selector applies to.",
+          "type": "string",
+          "default": ""
+        },
+        "operator": {
+          "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+          "type": "string",
+          "default": ""
+        },
+        "values": {
+          "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry": {
+      "description": "ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource that the fieldset applies to.",
+      "type": "object",
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the version of this resource that this field set applies to. The format is \"group/version\" just like the top-level APIVersion field. It is necessary to track the version of a field set because it cannot be automatically converted.",
+          "type": "string"
+        },
+        "fieldsType": {
+          "description": "FieldsType is the discriminator for the different fields format and version. There is currently only one possible value: \"FieldsV1\"",
+          "type": "string"
+        },
+        "fieldsV1": {
+          "description": "FieldsV1 holds the first JSON version format as described in the \"FieldsV1\" type.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.FieldsV1"
+        },
+        "manager": {
+          "description": "Manager is an identifier of the workflow managing these fields.",
+          "type": "string"
+        },
+        "operation": {
+          "description": "Operation is the type of operation which lead to this ManagedFieldsEntry being created. The only valid values for this field are 'Apply' and 'Update'.",
+          "type": "string"
+        },
+        "subresource": {
+          "description": "Subresource is the name of the subresource used to update that object, or empty string if the object was updated through the main resource. The value of this field is used to distinguish between managers, even if they share the same name. For example, a status update will be distinct from a regular update using the same manager name. Note that the APIVersion field is not related to the Subresource field and it always corresponds to the version of the main resource.",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time is the timestamp of when the ManagedFields entry was added. The timestamp will also be updated if a field is added, the manager changes any of the owned fields value or removes a field. The timestamp does not update when a field is removed from the entry because another manager took it over.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta": {
+      "description": "ObjectMeta is metadata that all persisted resources must have, which includes all objects users must create.",
+      "type": "object",
+      "properties": {
+        "annotations": {
+          "description": "Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "creationTimestamp": {
+          "description": "CreationTimestamp is a timestamp representing the server time when this object was created. It is not guaranteed to be set in happens-before order across separate operations. Clients may not set this value. It is represented in RFC3339 form and is in UTC.\n\nPopulated by the system. Read-only. Null for lists. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "deletionGracePeriodSeconds": {
+          "description": "Number of seconds allowed for this object to gracefully terminate before it will be removed from the system. Only set when deletionTimestamp is also set. May only be shortened. Read-only.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "deletionTimestamp": {
+          "description": "DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This field is set by the server when a graceful deletion is requested by the user, and is not directly settable by a client. The resource is expected to be deleted (no longer visible from resource lists, and not reachable by name) after the time in this field, once the finalizers list is empty. As long as the finalizers list contains items, deletion is blocked. Once the deletionTimestamp is set, this value may not be unset or be set further into the future, although it may be shortened or the resource may be deleted prior to this time. For example, a user may request that a pod is deleted in 30 seconds. The Kubelet will react by sending a graceful termination signal to the containers in the pod. After that 30 seconds, the Kubelet will send a hard termination signal (SIGKILL) to the container and after cleanup, remove the pod from the API. In the presence of network partitions, this object may still exist after this timestamp, until an administrator or automated process can determine the resource is fully terminated. If not set, graceful deletion of the object has not been requested.\n\nPopulated by the system when a graceful deletion is requested. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+        },
+        "finalizers": {
+          "description": "Must be empty before the object is deleted from the registry. Each entry is an identifier for the responsible component that will remove the entry from the list. If the deletionTimestamp of the object is non-nil, entries in this list can only be removed. Finalizers may be processed and removed in any order.  Order is NOT enforced because it introduces significant risk of stuck finalizers. finalizers is a shared field, any actor with permission can reorder it. If the finalizer list is processed in order, then this can lead to a situation in which the component responsible for the first finalizer in the list is waiting for a signal (field value, external system, or other) produced by a component responsible for a finalizer later in the list, resulting in a deadlock. Without enforced ordering finalizers are free to order amongst themselves and are not vulnerable to ordering changes in the list.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "default": ""
+          },
+          "x-kubernetes-list-type": "set",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "generateName": {
+          "description": "GenerateName is an optional prefix, used by the server, to generate a unique name ONLY IF the Name field has not been provided. If this field is used, the name returned to the client will be different than the name passed. This value will also be combined with a unique suffix. The provided value has the same validation rules as the Name field, and may be truncated by the length of the suffix required to make the value unique on the server.\n\nIf this field is specified and the generated name exists, the server will return a 409.\n\nApplied only if Name is not specified. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#idempotency",
+          "type": "string"
+        },
+        "generation": {
+          "description": "A sequence number representing a specific generation of the desired state. Populated by the system. Read-only.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "labels": {
+          "description": "Map of string keys and values that can be used to organize and categorize (scope and select) objects. May match selectors of replication controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "managedFields": {
+          "description": "ManagedFields maps workflow-id and version to the set of fields that are managed by that workflow. This is mostly for internal housekeeping, and users typically shouldn't need to set or understand this field. A workflow can be the user's name, a controller's name, or the name of a specific apply path like \"ci-cd\". The set of fields is always in the version that the workflow used when modifying the object.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ManagedFieldsEntry"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "name": {
+          "description": "Name must be unique within a namespace. Is required when creating resources, although some resources may allow a client to request the generation of an appropriate name automatically. Name is primarily intended for creation idempotence and configuration definition. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the \"default\" namespace, but \"default\" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.\n\nMust be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces",
+          "type": "string"
+        },
+        "ownerReferences": {
+          "description": "List of objects depended by this object. If ALL objects in the list have been deleted, this object will be garbage collected. If this object is managed by a controller, then an entry in this list will point to this controller, with the controller field set to true. There cannot be more than one managing controller.",
+          "type": "array",
+          "items": {
+            "default": {},
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference"
+          },
+          "x-kubernetes-list-map-keys": [
+            "uid"
+          ],
+          "x-kubernetes-list-type": "map",
+          "x-kubernetes-patch-merge-key": "uid",
+          "x-kubernetes-patch-strategy": "merge"
+        },
+        "resourceVersion": {
+          "description": "An opaque value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server. They may only be valid for a particular resource or set of resources.\n\nPopulated by the system. Read-only. Value must be treated as opaque by clients and . More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency",
+          "type": "string"
+        },
+        "selfLink": {
+          "description": "Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.",
+          "type": "string"
+        },
+        "uid": {
+          "description": "UID is the unique in time and space value for this object. It is typically generated by the server on successful creation of a resource and is not allowed to change on PUT operations.\n\nPopulated by the system. Read-only. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.OwnerReference": {
+      "description": "OwnerReference contains enough information to let you identify an owning object. An owning object must be in the same namespace as the dependent, or be cluster-scoped, so there is no namespace field.",
+      "type": "object",
+      "required": [
+        "apiVersion",
+        "kind",
+        "name",
+        "uid"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "API version of the referent.",
+          "type": "string",
+          "default": ""
+        },
+        "blockOwnerDeletion": {
+          "description": "If true, AND if the owner has the \"foregroundDeletion\" finalizer, then the owner cannot be deleted from the key-value store until this reference is removed. See https://kubernetes.io/docs/concepts/architecture/garbage-collection/#foreground-deletion for how the garbage collector interacts with this field and enforces the foreground deletion. Defaults to false. To set this field, a user needs \"delete\" permission of the owner, otherwise 422 (Unprocessable Entity) will be returned.",
+          "type": "boolean"
+        },
+        "controller": {
+          "description": "If true, this reference points to the managing controller.",
+          "type": "boolean"
+        },
+        "kind": {
+          "description": "Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string",
+          "default": ""
+        },
+        "name": {
+          "description": "Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names",
+          "type": "string",
+          "default": ""
+        },
+        "uid": {
+          "description": "UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "x-kubernetes-map-type": "atomic",
+      "additionalProperties": false
+    },
+    "io.k8s.apimachinery.pkg.apis.meta.v1.Time": {
+      "description": "Time is a wrapper around time.Time which supports correct marshaling to YAML and JSON.  Wrappers are provided for many of the factory methods that the time package offers.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "io.k8s.apimachinery.pkg.util.intstr.IntOrString": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "io.k8s.apimachinery.pkg.api.resource.Quantity": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    }
+  }
+}

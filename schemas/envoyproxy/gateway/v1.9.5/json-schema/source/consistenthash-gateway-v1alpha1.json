@@ -1,0 +1,67 @@
+{
+  "description": "ConsistentHash defines the configuration related to the consistent hash load balancer policy.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "cookie": {
+      "description": "Cookie configures the cookie hash policy when the consistent hash type is set to Cookie.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Cookie"
+    },
+    "header": {
+      "description": "Header configures the header hash policy when the consistent hash type is set to Header.\n\nDeprecated: use Headers instead",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Header"
+    },
+    "headers": {
+      "description": "Headers configures the header hash policy for each header, when the consistent hash type is set to Headers.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Header"
+      }
+    },
+    "queryParams": {
+      "description": "QueryParams configures the query parameter hash policy when the consistent hash type is set to QueryParams.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.QueryParam"
+      }
+    },
+    "tableSize": {
+      "description": "The table size for consistent hashing, must be prime number limited to 5000011.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "type": {
+      "description": "ConsistentHashType defines the type of input to hash on. Valid Type values are \"SourceIP\", \"Header\", \"Headers\", \"Cookie\". \"QueryParams\".",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "discriminator": "type",
+      "fields-to-discriminateBy": {
+        "cookie": "Cookie",
+        "header": "Header",
+        "headers": "Headers",
+        "queryParams": "QueryParams",
+        "tableSize": "TableSize"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

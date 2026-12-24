@@ -1,0 +1,19 @@
+{
+  "description": "Route defines a routing table entry to a specific subnetwork.",
+  "type": "object",
+  "required": [
+    "to"
+  ],
+  "properties": {
+    "to": {
+      "description": "To defines a destination IPv4 block in CIDR annotation. e.g. 192.168.0.0/24. The CIDR 0.0.0.0/0 will be rejected.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

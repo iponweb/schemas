@@ -1,0 +1,35 @@
+{
+  "description": "ProtocolPort describes the protocol and ports to allow traffic on.",
+  "type": "object",
+  "required": [
+    "protocol"
+  ],
+  "properties": {
+    "endPort": {
+      "description": "EndPort is the last port of the port range that is selected on the firewall rule targets. If StartPort is not specified or greater than this value, then this field is ignored.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "protocol": {
+      "description": "The protocol which the traffic must match.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "startPort": {
+      "description": "StartPort is the starting port of the port range that is selected on the firewall rule targets for the specified protocol. If EndPort is not specified, this is the only port selected. If StartPort is not provided, all ports are matched.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

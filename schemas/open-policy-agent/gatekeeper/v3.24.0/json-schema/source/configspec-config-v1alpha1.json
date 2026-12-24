@@ -1,0 +1,34 @@
+{
+  "description": "ConfigSpec defines the desired state of Config.",
+  "type": "object",
+  "properties": {
+    "match": {
+      "description": "match is the configuration for namespace exclusion",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.config.v1alpha1.MatchEntry"
+      }
+    },
+    "readiness": {
+      "description": "readiness is the configuration for readiness tracker",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.config.v1alpha1.ReadinessSpec"
+    },
+    "sync": {
+      "description": "sync is the configuration for syncing k8s objects",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.config.v1alpha1.Sync"
+    },
+    "validation": {
+      "description": "validation is the configuration for validation",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/sh.gatekeeper.config.v1alpha1.Validation"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

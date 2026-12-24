@@ -1,0 +1,26 @@
+{
+  "description": "AdditionalNetworkInterface defines a secondary network interface on provisioned nodes. Mirrors an entry in GKE node pool network_config.additional_node_network_configs.",
+  "type": "object",
+  "required": [
+    "subnetwork"
+  ],
+  "properties": {
+    "network": {
+      "description": "Network is the VPC network for this interface. When unset, defaults to the cluster's network.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subnetwork": {
+      "description": "Subnetwork is the subnetwork for this interface. Required.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

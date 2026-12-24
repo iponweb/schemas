@@ -1,0 +1,69 @@
+{
+  "description": "ConnectionPodStatusStatus defines the observed state of ConnectionPodStatus.",
+  "type": "object",
+  "properties": {
+    "connectionErrors": {
+      "description": "connectionErrors contains errors from creating or updating the Connection.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1alpha1.ConnectionError"
+      }
+    },
+    "connectionUID": {
+      "description": "connectionUID is the UID of the Connection this status reports on. It is used to ignore statuses that belong to a previous Connection with the same name, for example after the Connection was deleted and recreated.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "description": "id is the unique identifier for the pod that wrote the status",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the Connection that was last processed by this pod.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "operations": {
+      "description": "operations lists the Gatekeeper operations assigned to the pod that generated this status.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "publishStatuses": {
+      "description": "publishStatuses reports publishing health independently for each source.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1alpha1.ConnectionPublishStatus"
+      },
+      "x-kubernetes-list-map-keys": [
+        "source"
+      ],
+      "x-kubernetes-list-type": "map"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,28 @@
+{
+  "description": "ProviderConfigSecondaryRange describes the configuration of a SecondaryRange.",
+  "type": "object",
+  "required": [
+    "name",
+    "cidr"
+  ],
+  "properties": {
+    "cidr": {
+      "description": "The secondary IP range in CIDR notation (e.g.,`10.0.0.0/16`).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "name": {
+      "description": "The name of the secondary range.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

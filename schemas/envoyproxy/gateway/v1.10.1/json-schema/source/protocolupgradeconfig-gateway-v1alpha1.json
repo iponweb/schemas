@@ -1,0 +1,23 @@
+{
+  "description": "ProtocolUpgradeConfig specifies the configuration for protocol upgrades.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "connect": {
+      "description": "Connect specifies the configuration for the CONNECT config. This is allowed only when type is CONNECT.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ConnectConfig"
+    },
+    "type": {
+      "description": "Type is the case-insensitive type of protocol upgrade. e.g. `websocket`, `CONNECT`, `spdy/3.1` etc.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

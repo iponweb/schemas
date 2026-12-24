@@ -1,0 +1,67 @@
+diff --git a/apis/fqdnnetworkpolicy/v1alpha1/doc.go b/apis/fqdnnetworkpolicy/v1alpha1/doc.go
+index 571eb51..2f093aa 100644
+--- a/apis/fqdnnetworkpolicy/v1alpha1/doc.go
++++ b/apis/fqdnnetworkpolicy/v1alpha1/doc.go
+@@ -15,6 +15,7 @@ limitations under the License.
+ */
+ 
+ // +k8s:deepcopy-gen=package
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ 
+ // Package v1alpha1 is the v1alpha1 version of the API.
+diff --git a/apis/gcpfirewall/v1/doc.go b/apis/gcpfirewall/v1/doc.go
+index 3d41042..efa554b 100644
+--- a/apis/gcpfirewall/v1/doc.go
++++ b/apis/gcpfirewall/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/network/v1/doc.go b/apis/network/v1/doc.go
+index 3d41042..efa554b 100644
+--- a/apis/network/v1/doc.go
++++ b/apis/network/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/nodenetworkconfig/v1/doc.go b/apis/nodenetworkconfig/v1/doc.go
+index 83f6ce6..9e12fbf 100644
+--- a/apis/nodenetworkconfig/v1/doc.go
++++ b/apis/nodenetworkconfig/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/nodetopology/v1/doc.go b/apis/nodetopology/v1/doc.go
+index 3d41042..efa554b 100644
+--- a/apis/nodetopology/v1/doc.go
++++ b/apis/nodetopology/v1/doc.go
+@@ -16,5 +16,6 @@ limitations under the License.
+ 
+ // Package v1 is the v1 version of the API.
+ // +kubebuilder:object:generate=true
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v1
+diff --git a/apis/trafficselector/v2/doc.go b/apis/trafficselector/v2/doc.go
+index d735ac5..c4fec28 100644
+--- a/apis/trafficselector/v2/doc.go
++++ b/apis/trafficselector/v2/doc.go
+@@ -17,5 +17,6 @@ limitations under the License.
+ // Package v2 is the v2 version of the API.
+ // +kubebuilder:object:generate=true
+ // +k8s:deepcopy-gen=package
++// +k8s:openapi-gen=true
+ // +groupName=networking.gke.io
+ package v2

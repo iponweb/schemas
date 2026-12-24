@@ -1,0 +1,35 @@
+{
+  "description": "Error represents a single error caught while adding a constraint to engine.",
+  "type": "object",
+  "required": [
+    "code",
+    "message"
+  ],
+  "properties": {
+    "code": {
+      "description": "code is a short identifier for the class of error.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "location": {
+      "description": "location is the resource or component associated with the error.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "description": "message is a human-readable description of the error.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,40 @@
+{
+  "description": "ProviderConfigSubnetInfo defines the subnet configuration.",
+  "type": "object",
+  "required": [
+    "subnetwork",
+    "cidr",
+    "podRanges"
+  ],
+  "properties": {
+    "cidr": {
+      "description": "The primary IP range of the subnet in CIDR notation (e.g.,`10.0.0.0/16`).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "podRanges": {
+      "description": "PodRanges contains the Pod CIDR ranges that are part of this Subnet.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "default": {},
+        "$ref": "_definitions.json#/definitions/io.gke.cloud.v1.ProviderConfigSecondaryRange"
+      }
+    },
+    "subnetwork": {
+      "description": "Subnetwork is the name of the subnetwork in the format projects/{project}/regions/{region}/subnetworks/{subnet}.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

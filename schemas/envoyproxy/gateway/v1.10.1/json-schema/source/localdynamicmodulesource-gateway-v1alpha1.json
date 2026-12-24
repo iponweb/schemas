@@ -1,0 +1,19 @@
+{
+  "description": "LocalDynamicModuleSource defines a dynamic module loaded from the local filesystem.",
+  "type": "object",
+  "required": [
+    "path"
+  ],
+  "properties": {
+    "path": {
+      "description": "Path is the absolute filesystem path to the dynamic module shared library (.so file).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

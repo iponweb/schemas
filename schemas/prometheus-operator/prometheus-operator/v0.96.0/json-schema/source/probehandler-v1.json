@@ -1,0 +1,24 @@
+{
+  "description": "ProbeHandler defines a specific action that should be taken in a probe. One and only one of the fields must be specified.",
+  "type": "object",
+  "properties": {
+    "exec": {
+      "description": "Exec specifies a command to execute in the container.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.ExecAction"
+    },
+    "grpc": {
+      "description": "GRPC specifies a GRPC HealthCheckRequest.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.GRPCAction"
+    },
+    "httpGet": {
+      "description": "HTTPGet specifies an HTTP GET request to perform.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.HTTPGetAction"
+    },
+    "tcpSocket": {
+      "description": "TCPSocket specifies a connection to a TCP port.",
+      "$ref": "_definitions.json#/definitions/io.k8s.api.core.v1.TCPSocketAction"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

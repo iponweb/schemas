@@ -1,0 +1,19 @@
+{
+  "description": "ProxyProtocolSettings configures the Proxy Protocol settings. When configured, the Proxy Protocol header will be interpreted and the Client Address will be added into the X-Forwarded-For header. If both EnableProxyProtocol and ProxyProtocol are set, ProxyProtocol takes precedence.",
+  "type": "object",
+  "properties": {
+    "forwardProtoConfig": {
+      "description": "ForwardProtoConfig infers the x-forwarded-proto header from the PROXY protocol destination port. Only takes effect when PROXY protocol is enabled.\n\nThis is useful when a Layer 4 load balancer (such as AWS NLB) terminates TLS and forwards traffic to Envoy over PROXY protocol, so that Envoy can set the correct scheme for the forwarded request.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ForwardProtoConfig"
+    },
+    "optional": {
+      "description": "Optional allows requests without a Proxy Protocol header to be proxied. If set to true, the listener will accept requests without a Proxy Protocol header. If set to false, the listener will reject requests without a Proxy Protocol header. If not set, the default behavior is to reject requests without a Proxy Protocol header. Warning: Optional breaks conformance with the specification. Only enable if ALL traffic to the listener comes from a trusted source. For more information on security implications, see haproxy.org/download/2.1/doc/proxy-protocol.txt",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

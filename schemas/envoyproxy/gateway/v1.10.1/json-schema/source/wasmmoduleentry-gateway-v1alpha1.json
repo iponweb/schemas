@@ -1,0 +1,25 @@
+{
+  "description": "WasmModuleEntry defines a Wasm module that is registered and allowed for use by EnvoyExtensionPolicy resources.",
+  "type": "object",
+  "required": [
+    "name",
+    "source"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the logical name for this module. EnvoyExtensionPolicy resources reference modules by this name when wasm[].code is omitted.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "source": {
+      "description": "Source defines where the Wasm module code is loaded from.",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.WasmModuleSource"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,35 @@
+{
+  "description": "Compression defines the config of enabling compression. This can help reduce the bandwidth at the expense of higher CPU.",
+  "type": "object",
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "brotli": {
+      "description": "The configuration for Brotli compressor.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BrotliCompressor"
+    },
+    "gzip": {
+      "description": "The configuration for GZIP compressor.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.GzipCompressor"
+    },
+    "minContentLength": {
+      "description": "MinContentLength defines the minimum response size in bytes to apply compression. Responses smaller than this threshold will not be compressed. Must be at least 30 bytes as enforced by Envoy Proxy. Note that when the suffix is not provided, the value is interpreted as bytes. Default: 30 bytes",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+    },
+    "type": {
+      "description": "CompressorType defines the compressor type to use for compression.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "zstd": {
+      "description": "The configuration for Zstd compressor.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ZstdCompressor"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

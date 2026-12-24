@@ -1,0 +1,30 @@
+{
+  "description": "HTTPHeaderWrite defines a header to write and how it should be applied when a header with the same name already exists. It mirrors Envoy's core.v3.HeaderValueOption.",
+  "type": "object",
+  "required": [
+    "header"
+  ],
+  "properties": {
+    "action": {
+      "description": "Action controls how the header value is written when a header with the same name already exists. Defaults to Add.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "header": {
+      "description": "Header is the header name and value to write. The value may contain Envoy substitution format operators such as \"%REQ(x-foo)%\", which are evaluated per request. See https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/io.k8s.networking.gateway.v1.HTTPHeader"
+    },
+    "keepEmptyValue": {
+      "description": "KeepEmptyValue controls whether the header is still written when its value is empty. This matters for values produced by substitution formatters, e.g. \"%REQ(x-foo)%\", which may resolve to an empty string at request time. Envoy drops such headers by default; set this to true to keep them with an empty value.\n\nWhen unset, it defaults to true only if the configured value itself is the empty string, so a literal empty header is always written.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

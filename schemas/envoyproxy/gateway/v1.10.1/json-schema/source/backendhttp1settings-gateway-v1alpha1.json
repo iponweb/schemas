@@ -1,0 +1,22 @@
+{
+  "description": "BackendHTTP1Settings provides HTTP/1 configuration for backend connections. Setting this field to an empty value (http1: {}), or configuring any of its members, forces explicit HTTP/1 for backend connections.",
+  "type": "object",
+  "properties": {
+    "enableTrailers": {
+      "description": "EnableTrailers defines if HTTP/1 trailers should be proxied by Envoy.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "preserveHeaderCase": {
+      "description": "PreserveHeaderCase defines if Envoy should preserve the letter case of headers. By default, Envoy will lowercase all the headers.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

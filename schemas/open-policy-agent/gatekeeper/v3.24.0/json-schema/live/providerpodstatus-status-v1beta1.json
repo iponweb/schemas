@@ -1,0 +1,148 @@
+{
+  "description": "ProviderPodStatus is the Schema for the providerpodstatuses API.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "status.gatekeeper.sh/v1beta1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "ProviderPodStatus"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "status": {
+      "description": "status is the observed state of the provider for this pod.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "active": {
+          "description": "active indicates whether the provider is currently active on this pod, that\nis, it was processed without errors.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "errors": {
+          "description": "errors lists any errors encountered while managing the provider on this pod.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "ProviderError represents a single error caught while managing providers.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "errorTimestamp",
+              "message",
+              "retryable",
+              "type"
+            ],
+            "properties": {
+              "errorTimestamp": {
+                "description": "errorTimestamp is the time at which the error occurred.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "message": {
+                "description": "message is a human-readable description of the error.",
+                "type": "string"
+              },
+              "retryable": {
+                "description": "retryable indicates whether the operation that produced this error can be\nretried.",
+                "type": "boolean"
+              },
+              "type": {
+                "description": "type indicates a specific class of error for use by controller code.\nIf not present, the error should be treated as not matching any known type.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "id": {
+          "description": "id is the name of the pod that generated this status.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastCacheUpdateTime": {
+          "description": "lastCacheUpdateTime is the last time this pod successfully updated its cache\nwith the provider.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastTransitionTime": {
+          "description": "lastTransitionTime is the last time the errors reported for the provider on\nthis pod changed.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "observedGeneration": {
+          "description": "observedGeneration is the generation of the provider that was last processed\nby this pod.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "operations": {
+          "description": "operations lists the Gatekeeper operations assigned to the pod that generated\nthis status.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "providerUID": {
+          "description": "providerUID is the UID of the provider this status reports on. Storing the\nprovider UID allows us to detect drift, such as\nwhen a provider has been recreated after its CRD was deleted\nout from under it, interrupting the watch",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "status.gatekeeper.sh",
+      "kind": "ProviderPodStatus",
+      "version": "v1beta1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,20 @@
+{
+  "description": "ClientIPDetectionSettings provides configuration for determining the original client IP address for requests.\n\nExactly one of XForwardedFor, CustomHeader, or DirectSourceIP must be set.",
+  "type": "object",
+  "properties": {
+    "customHeader": {
+      "description": "CustomHeader provides configuration for determining the client IP address for a request based on a trusted custom HTTP header. This uses the custom_header original IP detection extension. Refer to https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/http/original_ip_detection/custom_header/v3/custom_header.proto for more details.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CustomHeaderExtensionSettings"
+    },
+    "directSourceIP": {
+      "description": "DirectSourceIP configures the geoip filter to use the downstream connection source address (the TCP peer of the connection terminated by Envoy) as the client IP.\n\nUse this in L4-transparent topologies where a load balancer preserves the original client source IP at TCP level and does not populate XFF or a custom header \u2014 for example, AWS NLB with target-type=instance + externalTrafficPolicy=Local, or Azure Standard Load Balancer.\n\nMutually exclusive with XForwardedFor and CustomHeader.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DirectSourceIPSettings"
+    },
+    "xForwardedFor": {
+      "description": "XForwardedForSettings provides configuration for using X-Forwarded-For headers for determining the client IP address.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.XForwardedForSettings"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

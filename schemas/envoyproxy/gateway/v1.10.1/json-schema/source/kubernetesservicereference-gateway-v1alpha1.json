@@ -1,0 +1,29 @@
+{
+  "description": "KubernetesServiceReference references a Kubernetes Service in the same namespace as the Backend.",
+  "type": "object",
+  "required": [
+    "name",
+    "port"
+  ],
+  "properties": {
+    "name": {
+      "description": "Name is the name of the Kubernetes Service.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "port": {
+      "description": "Port is the port of the Kubernetes Service.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32",
+      "default": 0
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

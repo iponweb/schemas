@@ -1,0 +1,24 @@
+{
+  "description": "FaultInjection defines the fault injection policy to be applied. This configuration can be used to inject delays and abort requests to mimic failure scenarios such as service failures and overloads",
+  "type": "object",
+  "properties": {
+    "abort": {
+      "description": "If specified, the request will be aborted if it meets the configuration criteria.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjectionAbort"
+    },
+    "delay": {
+      "description": "If specified, a delay will be injected into the request.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.FaultInjectionDelay"
+    }
+  },
+  "x-kubernetes-unions": [
+    {
+      "fields-to-discriminateBy": {
+        "abort": "Abort",
+        "delay": "Delay"
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

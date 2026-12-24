@@ -1,0 +1,69 @@
+{
+  "description": "ProviderPodStatusStatus defines the observed state of ProviderPodStatus.",
+  "type": "object",
+  "properties": {
+    "active": {
+      "description": "active indicates whether the provider is currently active on this pod, that is, it was processed without errors.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "errors lists any errors encountered while managing the provider on this pod.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1beta1.ProviderError"
+      }
+    },
+    "id": {
+      "description": "id is the name of the pod that generated this status.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastCacheUpdateTime": {
+      "description": "lastCacheUpdateTime is the last time this pod successfully updated its cache with the provider.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "lastTransitionTime": {
+      "description": "lastTransitionTime is the last time the errors reported for the provider on this pod changed.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the provider that was last processed by this pod.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "operations": {
+      "description": "operations lists the Gatekeeper operations assigned to the pod that generated this status.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": ""
+      }
+    },
+    "providerUID": {
+      "description": "providerUID is the UID of the provider this status reports on. Storing the provider UID allows us to detect drift, such as when a provider has been recreated after its CRD was deleted out from under it, interrupting the watch",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,240 @@
+{
+  "description": "ExpansionTemplate is the Schema for the ExpansionTemplate API.",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "expansion.gatekeeper.sh/v1beta1"
+      ]
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "ExpansionTemplate"
+      ]
+    },
+    "metadata": {
+      "description": "Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+    },
+    "spec": {
+      "description": "spec defines the desired state of ExpansionTemplate.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "applyTo": {
+          "description": "applyTo lists the specific groups, versions and kinds of generator resources\nwhich will be expanded.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "ApplyTo determines what GVKs the resource applies to.\nGlobs are not allowed.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "groups": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "kinds": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "versions": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "enforcementAction": {
+          "description": "enforcementAction specifies the enforcement action to be used for resources\nmatching the ExpansionTemplate. Specifying an empty value will use the\nenforcement action specified by the Constraint in violation.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generatedGVK": {
+          "description": "generatedGVK specifies the GVK of the resources which the generator\nresource creates.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "group": {
+              "description": "group is the API group of the generated resource.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "description": "kind is the kind of the generated resource.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "description": "version is the API version of the generated resource.",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "templateSource": {
+          "description": "templateSource specifies the source field on the generator resource to\nuse as the base for expanded resource. For Pod-creating generators, this\nis usually spec.template",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "status": {
+      "description": "status is the observed state of ExpansionTemplate.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "byPod": {
+          "description": "byPod lists the observed status of this ExpansionTemplate for each pod.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "description": "ExpansionTemplatePodStatusStatus defines the observed state of ExpansionTemplatePodStatus.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "errors": {
+                "description": "errors lists any errors encountered while processing the ExpansionTemplate.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "message": {
+                      "description": "message is a human-readable description of the error.",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "type indicates a specific class of error for use by controller code. If not\npresent, the error should be treated as not matching any known type.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "id": {
+                "description": "id is the name of the pod that generated this status.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "observedGeneration": {
+                "description": "observedGeneration is the generation of the ExpansionTemplate that was last\nprocessed by this pod.",
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int64"
+              },
+              "operations": {
+                "description": "operations lists the Gatekeeper operations assigned to the pod that generated\nthis status.",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "templateUID": {
+                "description": "templateUID is the UID of the ExpansionTemplate this status reports on. It is\nused to ignore statuses that belong to a previous ExpansionTemplate with the\nsame name, for example after it was deleted and recreated.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-kubernetes-group-version-kind": [
+    {
+      "group": "expansion.gatekeeper.sh",
+      "kind": "ExpansionTemplate",
+      "version": "v1beta1"
+    }
+  ],
+  "x-kubernetes-selectable-fields": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

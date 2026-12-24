@@ -1,0 +1,25 @@
+{
+  "description": "GCECustomMachineTypeSpec registers a GCE custom machine type (e.g. n2-custom-8-24576) so it joins the instance type catalog alongside predefined shapes. GCP does not enumerate custom shapes through machineTypes.aggregatedList (the API Karpenter otherwise uses to discover instance types), so a shape must be registered here before it can be scheduled onto.",
+  "type": "object",
+  "required": [
+    "machineType",
+    "prices"
+  ],
+  "properties": {
+    "machineType": {
+      "description": "MachineType is the real GCE custom machine type name, e.g. \"n2-custom-8-24576\". Immutable after creation; create a new object to register a different shape.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "prices": {
+      "description": "Prices are the hourly prices Karpenter uses for scheduling and consolidation decisions. GCP does not publish prices for custom shapes (unlike predefined ones), so they must be supplied explicitly until the pricing provider can compute them (see proposals/0009).",
+      "default": {},
+      "$ref": "_definitions.json#/definitions/gcp.k8s.karpenter.v1alpha1.GCECustomMachineTypePrices"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

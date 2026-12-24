@@ -1,0 +1,16 @@
+{
+  "description": "ServiceSelectorSubject allows selecting services based on namespace and labels.",
+  "type": "object",
+  "properties": {
+    "namespaceSelector": {
+      "description": "NamespaceSelector is used to explicitly select namespaces; if empty, it selects all Namespaces.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    },
+    "serviceSelector": {
+      "description": "ServiceSelector is used to explicitly select services; if empty, it selects all Services.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

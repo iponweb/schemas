@@ -1,0 +1,16 @@
+{
+  "description": "TrafficSelectorPort describes how to select network ports on pod(s).",
+  "type": "object",
+  "properties": {
+    "allPorts": {
+      "description": "AllPorts selects all ports for the specified protocol.",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.AllPorts"
+    },
+    "portNumber": {
+      "description": "Port selects a port on a pod(s).",
+      "$ref": "_definitions.json#/definitions/io.gke.networking.v2.Port"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

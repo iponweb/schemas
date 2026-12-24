@@ -1,0 +1,29 @@
+{
+  "description": "JSONPrintOptions defines how the gRPC response is printed as JSON.",
+  "type": "object",
+  "properties": {
+    "addWhitespace": {
+      "description": "AddWhitespace adds spaces, line breaks and indentation to the JSON output.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "alwaysPrintPrimitiveFields": {
+      "description": "AlwaysPrintPrimitiveFields prints the primitive fields even when they have default values.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "preserveProtoFieldNames": {
+      "description": "PreserveProtoFieldNames uses the field names in the proto file instead of lowerCamelCase names.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,48 @@
+{
+  "description": "ClusterSettings provides the various knobs that can be set to control how traffic to a given backend will be configured.",
+  "type": "object",
+  "properties": {
+    "circuitBreaker": {
+      "description": "Circuit Breaker settings for the upstream connections and requests. If not set, circuit breakers will be enabled with the default thresholds",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.CircuitBreaker"
+    },
+    "connection": {
+      "description": "Connection includes backend connection settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.BackendConnection"
+    },
+    "dns": {
+      "description": "DNS includes dns resolution settings.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.DNS"
+    },
+    "healthCheck": {
+      "description": "HealthCheck allows gateway to perform active health checking on backends.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HealthCheck"
+    },
+    "http2": {
+      "description": "HTTP2 provides HTTP/2 configuration for backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.HTTP2Settings"
+    },
+    "loadBalancer": {
+      "description": "LoadBalancer policy to apply when routing traffic from the gateway to the backend endpoints. Defaults to `LeastRequest`.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.LoadBalancer"
+    },
+    "proxyProtocol": {
+      "description": "ProxyProtocol enables the Proxy Protocol when communicating with the backend.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.ProxyProtocol"
+    },
+    "retry": {
+      "description": "Retry provides more advanced usage, allowing users to customize the number of retries, retry fallback strategy, and retry triggering conditions. If not set, retry will be disabled.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Retry"
+    },
+    "tcpKeepalive": {
+      "description": "TcpKeepalive settings associated with the upstream client connection. Disabled by default.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.TCPKeepalive"
+    },
+    "timeout": {
+      "description": "Timeout settings for the backend connections.",
+      "$ref": "_definitions.json#/definitions/io.envoyproxy.gateway.v1alpha1.Timeout"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

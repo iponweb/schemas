@@ -1,0 +1,44 @@
+{
+  "description": "ConnectionPublishStatus reports publishing health for one producer.",
+  "type": "object",
+  "required": [
+    "source"
+  ],
+  "properties": {
+    "active": {
+      "description": "active indicates that the source completed at least one publish in its latest reporting window.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "errors": {
+      "description": "errors contains publish failures reported by this source.",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "_definitions.json#/definitions/sh.gatekeeper.status.v1alpha1.ConnectionError"
+      }
+    },
+    "lastAttemptTime": {
+      "description": "lastAttemptTime is the most recent publish attempt represented by this status.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "lastSuccessTime": {
+      "description": "lastSuccessTime is the most recent successful publish by this source.",
+      "$ref": "_definitions.json#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
+    },
+    "source": {
+      "description": "source identifies the producer that owns this status.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

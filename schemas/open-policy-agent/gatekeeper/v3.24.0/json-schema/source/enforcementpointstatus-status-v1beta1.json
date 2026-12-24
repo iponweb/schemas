@@ -1,0 +1,43 @@
+{
+  "description": "EnforcementPointStatus represents the status of a single enforcement point.",
+  "type": "object",
+  "required": [
+    "enforcementPoint",
+    "state"
+  ],
+  "properties": {
+    "enforcementPoint": {
+      "description": "enforcementPoint identifies the enforcement point this status applies to.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
+    "message": {
+      "description": "message provides additional detail about the enforcement point state.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "observedGeneration": {
+      "description": "observedGeneration is the generation of the Constraint that was last processed for this enforcement point.",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "state": {
+      "description": "state is the current enforcement state for this enforcement point.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}
