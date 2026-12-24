@@ -36,3 +36,9 @@ host_conversion_rules:
   "github.com/aws/karpenter/pkg/apis/v1alpha1": "karpenter.k8s.aws"
   "github.com/aws/karpenter/pkg/apis/v1beta1": "karpenter.k8s.aws"
   "github.com/aws/karpenter-core": "karpenter.sh"
+
+# NillableDuration is a struct in Go but marshals to a string ("720h" or "Never").
+# patch-vendor.diff excludes it from openapi-gen, so we reuse the metav1.Duration
+# schema, which is a string.
+type_aliases:
+  "github.com/aws/karpenter-core/pkg/apis/v1beta1.NillableDuration": "k8s.io/apimachinery/pkg/apis/meta/v1.Duration"

@@ -1212,24 +1212,8 @@
       "additionalProperties": false
     },
     "sh.karpenter.v1.NillableDuration": {
-      "description": "NillableDuration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. It uses the value \"Never\" to signify that the duration is disabled and sets the inner duration as nil",
-      "type": "object",
-      "required": [
-        "Duration",
-        "Raw"
-      ],
-      "properties": {
-        "Duration": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "Raw": {
-          "description": "Raw is used to ensure we remarshal the NillableDuration in the same format it was specified. This ensures tools like Flux and ArgoCD don't mistakenly detect drift due to our conversion webhooks.",
-          "type": "string",
-          "format": "byte"
-        }
-      },
-      "additionalProperties": false
+      "description": "Duration is a wrapper around time.Duration which supports correct marshaling to YAML and JSON. In particular, it marshals into strings, which can be used as map keys in json.",
+      "type": "string"
     },
     "sh.karpenter.v1.NodeClaim": {
       "description": "NodeClaim is the Schema for the NodeClaims API",
